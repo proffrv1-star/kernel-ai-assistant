@@ -5475,7 +5475,6 @@ class ChatViewModel @Inject constructor(
                         maxHistoryTokens = 0,
                         reservedPromptTokens = maxOf(currentPromptTokens, retryPromptTokens),
                     )
-                    requestHistoryReplay("blankResponseRetryShrink")
                 }
                 if (blankRetry &&
                     ContextWindowManager.promptFitHeadroom(activeContextWindowSize, estimatedTokensUsed, retryPromptTokens) < 0
