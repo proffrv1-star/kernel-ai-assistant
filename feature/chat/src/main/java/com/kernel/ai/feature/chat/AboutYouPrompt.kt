@@ -22,7 +22,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-/** What the "Introduce yourself to Jandal" card shows. [modelReady] gates the button. */
+/** What the "Introduce yourself to VIER" card shows. [modelReady] gates the button. */
 data class AboutYouPromptState(val modelReady: Boolean)
 
 /** Pure rules for the About you card and its intro chat (#2530). */
@@ -128,7 +128,7 @@ internal object IntroChat {
 }
 
 /**
- * The "Introduce yourself to Jandal" card on the Chats welcome (#2530). The button opens an intro chat and is enabled
+ * The "Introduce yourself to VIER" card on the Chats welcome (#2530). The button opens an intro chat and is enabled
  * only once the conversation model is ready. "Not now" hides the card for good.
  */
 @Composable
@@ -150,12 +150,12 @@ internal fun AboutYouCard(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "Introduce yourself to Jandal",
+                text = "Introduce yourself to VIER",
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() },
             )
             Text(
-                text = "Tell Jandal your name and a bit about you. It stays on this phone.",
+                text = "Tell VIER your name and a bit about you. It stays on this phone.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
