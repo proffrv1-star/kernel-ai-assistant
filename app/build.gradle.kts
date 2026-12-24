@@ -243,7 +243,7 @@ android {
         // 64-bit native libraries only (ADR-0016, #2259). The module-level ndk filters in core:memory and core:voice stay for their own native builds.
         // Removing them makes CMake emit 32-bit libc++_shared.so and `mergeDebugNativeLibs` fails on the duplicate with fbjni.
         ndk {
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            abiFilters += listOf("arm64-v8a")
         }
         buildConfigField("String", "DEBUG_APPLICATION_ID", "\"$baseApplicationId.debug\"")
         buildConfigField("String", "PROBE_APPLICATION_ID", "\"$baseApplicationId.debug.inflectprobe\"")
@@ -287,7 +287,13 @@ android {
         }
 
         debug {
-            isMinifyEnabled = false
+            // Keep the installable phone build compact; debug retains the same R8 rules as release.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             applicationIdSuffix = if (isolatedInflectProbe) ".debug.inflectprobe" else ".debug"
             signingConfig = signingConfigs.getByName("debugSigning")
             buildConfigField("boolean", "IS_INFLECT_PROBE", isolatedInflectProbe.toString())
