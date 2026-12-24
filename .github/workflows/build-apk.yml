@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/build-apk.yml'
       - 'app/src/main/res/values/strings.xml'
+      - 'app/src/debug/res/values/strings.xml'
       - 'feature/chat/src/main/java/com/kernel/ai/feature/chat/ChatViewModel.kt'
       - 'feature/chat/src/main/java/com/kernel/ai/feature/chat/AboutYouPrompt.kt'
   workflow_dispatch:
