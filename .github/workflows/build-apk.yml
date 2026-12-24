@@ -6,6 +6,9 @@ on:
     branches: [dev]
     paths:
       - '.github/workflows/build-apk.yml'
+      - 'app/src/main/res/values/strings.xml'
+      - 'feature/chat/src/main/java/com/kernel/ai/feature/chat/ChatViewModel.kt'
+      - 'feature/chat/src/main/java/com/kernel/ai/feature/chat/AboutYouPrompt.kt'
   workflow_dispatch:
 
 permissions:
@@ -51,7 +54,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: rav-assistant-debug-apk
+          name: vier-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
