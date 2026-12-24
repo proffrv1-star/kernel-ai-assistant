@@ -3010,7 +3010,7 @@ class ChatViewModelRetryStateMachineTest {
         val viewModel = createViewModel(SavedStateHandle(mapOf("conversationId" to "conv-restored")))
         viewModel.uiState.launchIn(backgroundScope)
         advanceUntilIdle()
-        viewModel.onInputChanged("Please explain this text " + "w ".repeat(2600))
+        viewModel.onInputChanged("Please explain this text " + "w ".repeat(1800))
         viewModel.sendMessage()
         advanceUntilIdle()
 
