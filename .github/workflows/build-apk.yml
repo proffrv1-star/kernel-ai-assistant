@@ -1,0 +1,56 @@
+name: Build APK
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699
+        with:
+          packages: platform-tools ndk;28.2.13676358
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Restore core:voice CMake sources
+        uses: ./.github/actions/cmake-fetch-cache
+
+      - name: Download Sherpa-ONNX AAR
+        run: |
+          mkdir -p third_party/sherpa-onnx
+          curl -fL --retry 3 -o third_party/sherpa-onnx/sherpa-onnx-1.13.0.aar \
+            https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.0/sherpa-onnx-1.13.0.aar
+
+      - name: Build debug APK
+        run: bash scripts/retry_gradle_on_429.sh ./gradlew :app:assembleDebug -PversionCode=${{ github.run_number }}
+
+      - name: Upload APK
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: rav-assistant-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
