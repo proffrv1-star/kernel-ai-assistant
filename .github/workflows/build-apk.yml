@@ -1,3 +1,4 @@
+# Dedicated debug APK build; model weights remain separate downloads.
 name: Build APK
 
 on:
