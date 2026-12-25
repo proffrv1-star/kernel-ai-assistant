@@ -44,9 +44,9 @@ class HeyJandalCardTest {
         assertEquals(HeyJandalAction.TurnOn, c.primary)
         assertNull(c.secondary)
         assertEquals("Uses a little battery.", c.caveat)
-        assertEquals("Say \"Hey Jandal\" to start talking, hands-free.", c.description)
+        assertEquals("Use voice activation to start talking hands-free.", c.description)
         assertNotNull(c.why)
-        assertTrue(c.why!!.contains("Whisper tiny.en verifies the wake phrase."))
+        assertTrue(c.why!!.contains("The current wake phrase model has not yet been retrained for Тор and Китти."))
     }
 
     @Test
@@ -86,7 +86,7 @@ class HeyJandalCardTest {
         assertNull(c.primary)
         assertNull(c.secondary)
         assertNull(c.caveat)
-        assertEquals("This phone has no microphone, so Hey Jandal can't listen.", c.description)
+        assertEquals("This phone has no microphone, so voice activation can't listen.", c.description)
         assertNotNull(c.why)
     }
 
@@ -116,7 +116,7 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.NeedsAccess, c.status)
         assertEquals(HeyJandalAction.AllowMicrophone, c.primary)
         assertEquals(HeyJandalAction.TurnOff, c.secondary)
-        assertEquals("Hey Jandal needs microphone access. Stays off until this is fixed.", c.caveat)
+        assertEquals("Voice activation needs microphone access. Stays off until this is fixed.", c.caveat)
         assertNull(c.why)
     }
 
@@ -126,7 +126,7 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.Off, c.status)
         assertEquals(HeyJandalAction.AllowMicrophone, c.primary)
         assertNull(c.secondary)
-        assertEquals("Hey Jandal needs microphone access.", c.caveat)
+        assertEquals("Voice activation needs microphone access.", c.caveat)
         assertNotNull(c.why)
     }
 
