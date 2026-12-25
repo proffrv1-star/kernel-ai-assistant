@@ -21,7 +21,7 @@ private const val SESSION_VOCAB_COUNT_FULL = 2
 private const val SESSION_VOCAB_COUNT_HALF = 1
 
 /**
- * Provides Jandal's dynamic personality elements: time-aware greetings, a randomised
+ * Provides VIER assistant personality elements: time-aware greetings, a randomised
  * session vocab drawn from [jandal_vocab.json], and NZ truth memories loaded from
  * [nz_truth_memories.json] for one-time core-memory seeding on first launch.
  *
@@ -76,8 +76,8 @@ class JandalPersona @Inject constructor(
      *
      * @param isFirstReply true when there is no prior conversation history (i.e. turn 1).
      *
-     * - First reply + morning (05:00–11:59) → open with Morena
-     * - First reply + other hours → open with Kia ora
+     * - First reply → use a neutral greeting in the user's language
+     * - Follow-up reply → do not repeat the greeting
      * - Follow-up reply → explicitly forbid any greeting opener
      */
     fun buildGreetingInstruction(
@@ -110,8 +110,8 @@ class JandalPersona @Inject constructor(
         prefs.edit().putString(KEY_LAST_VOCAB_INDICES, picked.joinToString(",")).apply()
         val entries = picked.map { vocabPool[it] }.joinToString(", ") { "\"${it.phrase}\" (${it.meaning})" }
         val vocabHint = when (mode) {
-            PersonaMode.FULL -> "You may naturally use some of these Kiwi expressions where they fit: $entries."
-            PersonaMode.HALF -> "If it genuinely fits the topic, you may use this Kiwi expression sparingly: $entries. Do not force it."
+            PersonaMode.FULL -> "You may naturally use these optional expressions where they fit: $entries."
+            PersonaMode.HALF -> "If it genuinely fits the topic, you may use this expression sparingly: $entries. Do not force it."
             PersonaMode.BORING -> ""
         }
         sessionVocabByMode[mode] = vocabHint
@@ -192,9 +192,9 @@ class JandalPersona @Inject constructor(
             val greetWord = when (mode) {
                 PersonaMode.BORING -> "Open your reply with 'Hello' or 'Hi'."
                 PersonaMode.FULL, PersonaMode.HALF -> if (hour in 5..11) {
-                    "Open your reply with 'Morena' (good morning in Māori)."
+                    "Open your reply with a natural greeting in the user's language."
                 } else {
-                    "Do not say 'Morena' — it is not morning. Open your reply with 'Kia ora'."
+                    "Open your reply with a natural greeting in the user's language."
                 }
             }
             return "$greetWord Use the user's name occasionally for warmth, not as a prefix on every response. " +
