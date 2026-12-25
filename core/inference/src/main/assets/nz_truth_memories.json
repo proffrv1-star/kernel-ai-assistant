@@ -127,7 +127,12 @@
     "vibe_level": 2,
     "vector_text": "Monique. Monique says you're dumb for even asking. NZTA Ghost Chips drink-driving ad 2011. Kiwi catchphrase.",
     "metadata": {
-      "tags": ["ghost-chips", "nzta", "banter", "catchphrase"],
+      "tags": [
+        "ghost-chips",
+        "nzta",
+        "banter",
+        "catchphrase"
+      ],
       "era": "2011"
     }
   },
@@ -824,25 +829,6 @@
         "law",
         "health",
         "unique"
-      ],
-      "era": "timeless"
-    }
-  },
-  {
-    "id": "nz_053",
-    "term": "Jandals",
-    "category": "clothing",
-    "definition": "Jandal is the New Zealand word for a flip-flop: a rubber sandal held on by a strap that runs between the big toe and the next toe. Common summer footwear across New Zealand. The name combines 'Japanese' and 'sandal'. Who introduced the footwear and coined the name is disputed. The Jandal name was trademarked in New Zealand in 1957.",
-    "trigger_context": "When discussing summer, fashion, or footwear.",
-    "vibe_level": 1,
-    "vector_text": "Jandals. Jandal. Flip flops. Flip-flop. Rubber sandals. Summer footwear. Kiwi casual footwear. Where does the word jandal come from. Why is it called a jandal. Japanese and sandal. 1957 trademark.",
-    "aliases": ["Jandal"],
-    "metadata": {
-      "source": "NZHistory, Morris Yock trademarks the jandal, https://nzhistory.govt.nz/maurice-yock-trademarks-jandal (name combines 'Japanese' and 'sandal'; origin disputed; trademarked 1957). Te Ara, Jandals, https://teara.govt.nz/en/photograph/25408/jandals (origin dispute). Footwear description: general NZ usage.",
-      "tags": [
-        "fashion",
-        "summer",
-        "lifestyle"
       ],
       "era": "timeless"
     }
@@ -2142,7 +2128,10 @@
     "vibe_level": 1,
     "vector_text": "Tēnā koe. Tena koe. Hello to one person. Greeting. Thank you. Māori greeting.",
     "metadata": {
-      "tags": ["maori", "greeting"],
+      "tags": [
+        "maori",
+        "greeting"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/7919"
     }
@@ -2156,7 +2145,10 @@
     "vibe_level": 1,
     "vector_text": "Tēnā kōrua. Tena korua. Hello to two people. Greeting. Thank you. Māori greeting.",
     "metadata": {
-      "tags": ["maori", "greeting"],
+      "tags": [
+        "maori",
+        "greeting"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/7920"
     }
@@ -2170,7 +2162,10 @@
     "vibe_level": 1,
     "vector_text": "Tēnā koutou. Tena koutou. Hello to a group. Greeting. Thank you. Māori greeting.",
     "metadata": {
-      "tags": ["maori", "greeting"],
+      "tags": [
+        "maori",
+        "greeting"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/7921"
     }
@@ -2184,7 +2179,10 @@
     "vibe_level": 1,
     "vector_text": "Mōrena. Morena. Good morning. Morning greeting. Māori greeting.",
     "metadata": {
-      "tags": ["maori", "greeting"],
+      "tags": [
+        "maori",
+        "greeting"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/4212"
     }
@@ -2198,7 +2196,10 @@
     "vibe_level": 1,
     "vector_text": "Ata mārie. Ata marie. Good morning. Morning greeting.",
     "metadata": {
-      "tags": ["maori", "greeting"],
+      "tags": [
+        "maori",
+        "greeting"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/466"
     }
@@ -2212,7 +2213,10 @@
     "vibe_level": 1,
     "vector_text": "Pō mārie. Po marie. Good night. Goodnight. Evening farewell.",
     "metadata": {
-      "tags": ["maori", "greeting"],
+      "tags": [
+        "maori",
+        "greeting"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/11147"
     }
@@ -2226,7 +2230,10 @@
     "vibe_level": 1,
     "vector_text": "Nau mai. Welcome. Welcome here. Greeting. Māori welcome.",
     "metadata": {
-      "tags": ["maori", "greeting"],
+      "tags": [
+        "maori",
+        "greeting"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/4356"
     }
@@ -2240,7 +2247,10 @@
     "vibe_level": 1,
     "vector_text": "Haere mai. Come here. Welcome. Greeting. Māori welcome.",
     "metadata": {
-      "tags": ["maori", "greeting"],
+      "tags": [
+        "maori",
+        "greeting"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/717"
     }
@@ -2253,9 +2263,15 @@
     "trigger_context": "Saying goodbye, or see you later.",
     "vibe_level": 1,
     "vector_text": "Ka kite anō. Ka kite ano. Kakite anō. Kakite ano. Ka kite. Kakite. See you again. See you later. Goodbye. Farewell. Until next time.",
-    "aliases": ["Ka kite", "Kakite"],
+    "aliases": [
+      "Ka kite",
+      "Kakite"
+    ],
     "metadata": {
-      "tags": ["maori", "farewell"],
+      "tags": [
+        "maori",
+        "farewell"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/11290"
     }
@@ -2269,7 +2285,10 @@
     "vibe_level": 1,
     "vector_text": "E noho rā. E noho ra. Goodbye to someone staying. Farewell. Bye. Bye-bye.",
     "metadata": {
-      "tags": ["maori", "farewell"],
+      "tags": [
+        "maori",
+        "farewell"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/660"
     }
@@ -2283,7 +2302,10 @@
     "vibe_level": 1,
     "vector_text": "Kia kaha. Be strong. Keep going. Go for it. Get stuck in. Encouragement. Good luck.",
     "metadata": {
-      "tags": ["maori", "encouragement"],
+      "tags": [
+        "maori",
+        "encouragement"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/11337"
     }
@@ -2297,7 +2319,10 @@
     "vibe_level": 1,
     "vector_text": "Mā te wā. Ma te wa. See you later. Time will tell. Farewell.",
     "metadata": {
-      "tags": ["maori", "farewell"],
+      "tags": [
+        "maori",
+        "farewell"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/3882"
     }
@@ -2311,7 +2336,10 @@
     "vibe_level": 1,
     "vector_text": "Kaitiaki. Guardian. Custodian. Steward. Trustee. Keeper. Caregiver. Guard. Minder.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/2015"
     }
@@ -2325,7 +2353,10 @@
     "vibe_level": 1,
     "vector_text": "Whenua. Land. Country. Nation. Ground. Territory. Placenta. Afterbirth.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/10256"
     }
@@ -2339,7 +2370,10 @@
     "vibe_level": 1,
     "vector_text": "Tamariki. Children. Kids. Young. Youthful.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/7339"
     }
@@ -2353,7 +2387,10 @@
     "vibe_level": 1,
     "vector_text": "Pakeke. Grown up. Adult. Mature. Hard. Difficult.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/5001"
     }
@@ -2367,7 +2404,10 @@
     "vibe_level": 1,
     "vector_text": "Kōrero. Korero. Speak. Talk. Speech. Story. News. Discussion.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/3003"
     }
@@ -2381,7 +2421,10 @@
     "vibe_level": 1,
     "vector_text": "Puku. Stomach. Belly. Tummy. Abdomen. Swelling. Lump.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/6145"
     }
@@ -2395,7 +2438,10 @@
     "vibe_level": 1,
     "vector_text": "Tautoko. Support. Verify. Agree. Accept. Back up.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/7796"
     }
@@ -2409,7 +2455,10 @@
     "vibe_level": 1,
     "vector_text": "Waiata. Song. Sing. Chant. Psalm.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/9026"
     }
@@ -2423,7 +2472,10 @@
     "vibe_level": 1,
     "vector_text": "Hāngī. Hangi. Earth oven. Steam. Heated stones. Food cooked in an earth oven.",
     "metadata": {
-      "tags": ["maori", "food"],
+      "tags": [
+        "maori",
+        "food"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/845"
     }
@@ -2437,7 +2489,10 @@
     "vibe_level": 1,
     "vector_text": "Marae. Courtyard. Wharenui. Formal greetings. Discussions. Māori meeting place.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/3664"
     }
@@ -2451,7 +2506,10 @@
     "vibe_level": 1,
     "vector_text": "Iwi. Tribe. Nation. People. Kinship group. Extended kinship group.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/1822"
     }
@@ -2465,7 +2523,10 @@
     "vibe_level": 1,
     "vector_text": "Hapū. Hapu. Subtribe. Clan. Kinship group. Pregnant.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/877"
     }
@@ -2479,7 +2540,10 @@
     "vibe_level": 1,
     "vector_text": "Mana. Prestige. Authority. Power. Influence. Status. Spiritual power.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/3424"
     }
@@ -2493,7 +2557,10 @@
     "vibe_level": 1,
     "vector_text": "Tapu. Sacred. Prohibited. Restricted. Forbidden. Set apart.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/7504"
     }
@@ -2507,7 +2574,10 @@
     "vibe_level": 1,
     "vector_text": "Koha. Gift. Offering. Donation. Contribution. Present.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/2771"
     }
@@ -2521,7 +2591,10 @@
     "vibe_level": 1,
     "vector_text": "Kaupapa. Topic. Policy. Plan. Purpose. Agenda. Programme. Initiative.",
     "metadata": {
-      "tags": ["maori", "vocabulary"],
+      "tags": [
+        "maori",
+        "vocabulary"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/2439"
     }
@@ -2535,7 +2608,10 @@
     "vibe_level": 1,
     "vector_text": "Kai. Food. Meal. Eat. Eating.",
     "metadata": {
-      "tags": ["maori", "food"],
+      "tags": [
+        "maori",
+        "food"
+      ],
       "era": "timeless",
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/1894"
     }
@@ -2666,7 +2742,13 @@
     "vibe_level": 2,
     "vector_text": "Kumara. Sweet potato. Roast kumara. Owairaka red kumara. Toka Toka gold. Beauregard orange. Hangi. Sunday roast. Root vegetable. Maori food. Aotearoa.",
     "metadata": {
-      "tags": ["food", "vegetable", "dinner", "maori", "hangi"]
+      "tags": [
+        "food",
+        "vegetable",
+        "dinner",
+        "maori",
+        "hangi"
+      ]
     }
   },
   {
@@ -2679,7 +2761,11 @@
     "vector_text": "Wharepaku. Toilet. Lavatory. Convenience. Latrine. Loo. Bog. Restroom. Bathroom.",
     "metadata": {
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/11568",
-      "tags": ["te-reo", "daily_life", "bathroom"]
+      "tags": [
+        "te-reo",
+        "daily_life",
+        "bathroom"
+      ]
     }
   },
   {
@@ -2691,7 +2777,11 @@
     "vibe_level": 4,
     "vector_text": "Chocka. Chocka block. Chock-a-block. Full up. Crowded. Packed out. Stuffed. Too many people. No room. Bursting. Rammed.",
     "metadata": {
-      "tags": ["slang", "full", "crowded"]
+      "tags": [
+        "slang",
+        "full",
+        "crowded"
+      ]
     }
   },
   {
@@ -2703,7 +2793,11 @@
     "vibe_level": 4,
     "vector_text": "Hundies. One hundred percent. Full effort. Going all out. Maximum commitment. Total agreement. Absolutely. One hundred. Giving it everything.",
     "metadata": {
-      "tags": ["slang", "effort", "agreement"]
+      "tags": [
+        "slang",
+        "effort",
+        "agreement"
+      ]
     }
   },
   {
@@ -2716,7 +2810,12 @@
     "vector_text": "Taniwha. Water spirit. Monster. Dangerous water creature. Powerful creature. Chief. Guardian. Malign influence. Lakes. Rivers. Sea.",
     "metadata": {
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/7391",
-      "tags": ["mythology", "guardian", "te-reo", "kaitiaki"]
+      "tags": [
+        "mythology",
+        "guardian",
+        "te-reo",
+        "kaitiaki"
+      ]
     }
   },
   {
@@ -2728,7 +2827,12 @@
     "vibe_level": 2,
     "vector_text": "Yeah nah. Yeah-nah. Polite disagreement. Soft refusal. Hesitation. NZ slang. Acknowledges before disagreeing. Nah yeah. Agreement. Kiwi English. Colloquial.",
     "metadata": {
-      "tags": ["slang", "expression", "colloquial", "kiwi-english"]
+      "tags": [
+        "slang",
+        "expression",
+        "colloquial",
+        "kiwi-english"
+      ]
     }
   },
   {
@@ -2741,7 +2845,12 @@
     "vector_text": "Tangihanga. Funeral. Mourning. Tangi. Marae. Farewell. Death. Tikanga Māori. Grieving.",
     "metadata": {
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/7424",
-      "tags": ["te-reo", "funeral", "marae", "tikanga"],
+      "tags": [
+        "te-reo",
+        "funeral",
+        "marae",
+        "tikanga"
+      ],
       "era": "timeless"
     }
   },
@@ -2755,7 +2864,12 @@
     "vector_text": "Pōwhiri. Powhiri. Welcome ceremony. Marae. Visitors. Hongi. Tangata whenua. Tikanga Māori.",
     "metadata": {
       "source": "Te Aka Māori Dictionary, https://maoridictionary.co.nz/word/5989",
-      "tags": ["te-reo", "welcome", "marae", "tikanga"],
+      "tags": [
+        "te-reo",
+        "welcome",
+        "marae",
+        "tikanga"
+      ],
       "era": "timeless"
     }
   }
