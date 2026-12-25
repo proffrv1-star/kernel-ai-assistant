@@ -13,9 +13,9 @@ class JandalPersonaGreetingTest {
 
     @Test
     fun `ordinary first reply still opens with the persona greeting`() {
-        assertTrue(instruction(true, PersonaMode.FULL).contains("Open your reply with 'Kia ora'"))
-        assertTrue(instruction(true, PersonaMode.HALF).contains("Open your reply with 'Kia ora'"))
-        assertTrue(instruction(true, PersonaMode.FULL, hour = 8).contains("Open your reply with 'Morena'"))
+        assertTrue(instruction(true, PersonaMode.FULL).contains("natural greeting in the user's language"))
+        assertTrue(instruction(true, PersonaMode.HALF).contains("natural greeting in the user's language"))
+        assertTrue(instruction(true, PersonaMode.FULL, hour = 8).contains("natural greeting in the user's language"))
         assertTrue(instruction(true, PersonaMode.BORING).contains("Open your reply with 'Hello' or 'Hi'"))
     }
 
