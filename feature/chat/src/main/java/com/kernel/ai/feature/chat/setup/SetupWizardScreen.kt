@@ -522,13 +522,13 @@ private fun WelcomeStep(
         )
     }
     StepHeading(
-        title = "Kia ora, welcome to Jandal",
+        title = "Welcome to VIER",
         subtitle = "A private assistant that runs on your phone.",
     )
     WelcomeRow(
         icon = Icons.Outlined.Lock,
         title = "Private by default",
-        body = "Your chats and what you tell Jandal stay on this phone.",
+        body = "Your chats and what you tell VIER stay on this phone.",
     )
     WelcomeRow(
         icon = Icons.Outlined.Bolt,
