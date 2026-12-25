@@ -20,7 +20,7 @@ class ChatsDownloadBannerTest {
     @Test
     fun `shows running percentage while the preferred model downloads`() {
         val b = banner(ConversationModelReadiness.Preparing(KernelModel.GEMMA_4_E4B, 0.42f))
-        assertEquals("Getting Jandal ready: 42%", b?.text)
+        assertEquals("Getting VIER ready: 42%", b?.text)
     }
 
     @Test
@@ -32,14 +32,14 @@ class ChatsDownloadBannerTest {
                 progress = 0.3f,
             ),
         )
-        assertEquals("Getting a better Jandal: 30%", b?.text)
+        assertEquals("Getting a better VIER: 30%", b?.text)
     }
 
     @Test
     fun `unknown, zero, negative, and NaN progress show an indeterminate title, never 0 percent`() {
         listOf(null, 0f, -1f, Float.NaN).forEach { raw ->
             val b = banner(ConversationModelReadiness.Preparing(KernelModel.GEMMA_4_E4B, raw))
-            assertEquals("Getting Jandal ready…", b?.text, "raw=$raw")
+            assertEquals("Getting VIER ready…", b?.text, "raw=$raw")
             assertNull(b?.progress, "raw=$raw")
         }
     }
@@ -48,14 +48,14 @@ class ChatsDownloadBannerTest {
     fun `never reports 100 percent while still downloading`() {
         listOf(1f, 1.5f, 0.995f).forEach { raw ->
             val b = banner(ConversationModelReadiness.Preparing(KernelModel.GEMMA_4_E4B, raw))
-            assertEquals("Getting Jandal ready: 99%", b?.text, "raw=$raw")
+            assertEquals("Getting VIER ready: 99%", b?.text, "raw=$raw")
         }
     }
 
     @Test
     fun `tiny progress shows 1 percent rather than 0`() {
         val b = banner(ConversationModelReadiness.Preparing(KernelModel.GEMMA_4_E4B, 0.001f))
-        assertEquals("Getting Jandal ready: 1%", b?.text)
+        assertEquals("Getting VIER ready: 1%", b?.text)
     }
 
     @Test
@@ -106,7 +106,7 @@ class ChatsDownloadBannerTest {
         val running = ConversationModelReadiness.Preparing(KernelModel.GEMMA_4_E4B, progress = 0.5f)
         val b = banner(running)
         assertFalse(b?.waitingForWifi == true)
-        assertEquals("Getting Jandal ready: 50%", b?.text)
+        assertEquals("Getting VIER ready: 50%", b?.text)
     }
 
     @Test
