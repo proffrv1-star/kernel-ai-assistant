@@ -165,9 +165,9 @@ internal object MakeYoursRows {
         if (platform.exactAlarmAllowed) MakeYoursStatus.On else MakeYoursStatus.Off
 
     private fun blockText(block: HeyJandalBlock): String = when (block) {
-        HeyJandalBlock.NoMicrophone -> "This phone has no microphone, so Hey Jandal can't listen."
-        HeyJandalBlock.MicrophoneNotGranted -> "Hey Jandal needs microphone access."
-        HeyJandalBlock.ModelNotInstalled -> "The Hey Jandal model isn't on this phone yet, so it can't listen."
+        HeyJandalBlock.NoMicrophone -> "This phone has no microphone, so voice activation can't listen."
+        HeyJandalBlock.MicrophoneNotGranted -> "Voice activation needs microphone access."
+        HeyJandalBlock.ModelNotInstalled -> "The voice activation model isn't on this phone yet, so it can't listen."
         HeyJandalBlock.UsageAccessNeeded ->
             "On this phone it needs Usage Access, so it can pause while the camera's in use."
     }
