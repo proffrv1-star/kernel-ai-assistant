@@ -104,9 +104,9 @@ private data class Quad(
 )
 
 private fun defaultLabel(status: ChipStatus): String = when (status) {
-    ChipStatus.On -> "On"
-    ChipStatus.OnAtFinish -> "On at Finish"
-    ChipStatus.Off -> "Off"
-    ChipStatus.NotAvailable -> "Not available"
-    ChipStatus.NeedsAccess -> "Needs access"
+    ChipStatus.On -> "Вкл."
+    ChipStatus.OnAtFinish -> "После завершения"
+    ChipStatus.Off -> "Выкл."
+    ChipStatus.NotAvailable -> "Недоступно"
+    ChipStatus.NeedsAccess -> "Нужен доступ"
 }

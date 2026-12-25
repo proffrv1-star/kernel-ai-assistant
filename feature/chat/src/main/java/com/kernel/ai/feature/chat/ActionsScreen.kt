@@ -859,7 +859,7 @@ fun ActionsScreen(
                 "Android will not show the Phone permission prompt. Open system settings to allow hands-free calling, " +
                     "or use the dialer for this call."
             } else {
-                "Jandal needs Phone permission to place calls directly. You can open the dialer for this call " +
+                "VIER needs Phone permission to place calls directly. You can open the dialer for this call " +
                     "without granting permission."
             },
             actions = if (state.isPermanentlyDenied) {
@@ -934,10 +934,10 @@ fun ActionsScreen(
                 "Allow Do Not Disturb control?"
             },
             body = if (state.isAccessBlocked) {
-                "Jandal still does not have Do Not Disturb access. Grant access in Android settings, then return " +
-                    "to Jandal to continue."
+                "VIER still does not have Do Not Disturb access. Grant access in Android settings, then return " +
+                    "to VIER to continue."
             } else {
-                "Android requires special access before Jandal can turn Do Not Disturb on or off."
+                "Android requires special access before VIER can turn Do Not Disturb on or off."
             },
             actions = listOf(
                 PermissionDialogAction(
@@ -966,9 +966,9 @@ fun ActionsScreen(
                 "Allow settings changes?"
             },
             body = if (state.isAccessBlocked) {
-                "Jandal still does not have access to modify system settings."
+                "VIER still does not have access to modify system settings."
             } else {
-                "Android requires special access before Jandal can change settings such as screen brightness."
+                "Android requires special access before VIER can change settings such as screen brightness."
             },
             actions = listOf(
                 PermissionDialogAction(
@@ -1009,7 +1009,7 @@ fun ActionsScreen(
                 "Android will not show the Location permission prompt. Open system settings to allow local weather, " +
                     "or ask for weather in a named place instead."
             } else {
-                "Jandal can use approximate location to answer weather questions for where you are now. " +
+                "VIER can use approximate location to answer weather questions for where you are now. " +
                     "You can also type a place instead."
             },
             actions = if (state.isPermanentlyDenied) {
@@ -1077,7 +1077,7 @@ fun ActionsScreen(
                 "Android will not show the Contacts permission prompt. Open system settings to allow contact lookup, " +
                     "or enter the details manually."
             } else {
-                "Jandal needs Contacts access to find people by name. You can also enter the phone number or " +
+                "VIER needs Contacts access to find people by name. You can also enter the phone number or " +
                     "email address manually."
             },
             actions = if (state.isPermanentlyDenied) {
@@ -1136,7 +1136,7 @@ fun ActionsScreen(
                 "Android will not show the Calendar permission prompt. Open system settings to allow calendar lookup, " +
                     "or add the date manually."
             } else {
-                "Jandal can read your calendar to find synced birthdays and important dates. You can also add " +
+                "VIER can read your calendar to find synced birthdays and important dates. You can also add " +
                     "important dates manually."
             },
             actions = if (state.isPermanentlyDenied) {
@@ -1226,7 +1226,7 @@ fun ActionsScreen(
                 "Android will not show the Microphone permission prompt. Open system settings to allow voice input, " +
                     "or keep typing."
             } else {
-                "Jandal needs Microphone permission to listen for voice input. You can keep typing instead."
+                "VIER needs Microphone permission to listen for voice input. You can keep typing instead."
             },
             actions = if (state.isPermanentlyDenied) {
                 listOf(

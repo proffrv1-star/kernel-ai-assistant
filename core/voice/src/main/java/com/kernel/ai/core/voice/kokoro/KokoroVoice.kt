@@ -13,9 +13,9 @@ enum class KokoroVoice(
     val locale: String,
     val description: String,
 ) {
-    EMMA("bf_emma", "Emma", LOCALE_EN_GB, "British woman"),
-    DANIEL("bm_daniel", "Daniel", LOCALE_EN_GB, "British man"),
-    HEART("af_heart", "Heart", LOCALE_EN_US, "American woman"),
+    EMMA("bf_emma", "Emma", LOCALE_EN_GB, "британский женский голос"),
+    DANIEL("bm_daniel", "Daniel", LOCALE_EN_GB, "британский мужской голос"),
+    HEART("af_heart", "Heart", LOCALE_EN_US, "американский женский голос"),
     ;
 
     companion object {

@@ -31,7 +31,7 @@ object LiveTurnRegistry {
 }
 
 /** Saved as the reply to a turn that process death cut off. Not indexed, not spoken, not replayed to the model (#2389). */
-const val INTERRUPTED_TURN_NOTICE = "Jandal was closed before it could answer. Ask again to retry."
+const val INTERRUPTED_TURN_NOTICE = "VIER was closed before it could answer. Ask again to retry."
 
 /** True for the notice itself, so the embedding rebuild, distillation and history replay can skip it (#2389). */
 fun isInterruptedTurnNotice(role: String, content: String): Boolean =

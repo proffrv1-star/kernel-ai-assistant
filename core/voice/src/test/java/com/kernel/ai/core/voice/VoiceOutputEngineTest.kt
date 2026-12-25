@@ -16,7 +16,7 @@ class VoiceOutputEngineTest {
 
     @Test
     fun `Kokoro card description quotes the same pack size as the chip`() {
-        assertTrue(VoiceOutputCopy.body(VoiceOutputEngine.KokoroExperimental).contains("about ${KokoroSetup.approxSizeText()};"))
+        assertTrue(VoiceOutputCopy.body(VoiceOutputEngine.KokoroExperimental).contains("около ${KokoroSetup.approxSizeText().replace(" MB", " МБ")}."))
     }
 
     @Test

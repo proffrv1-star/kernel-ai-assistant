@@ -80,7 +80,7 @@ private data class ExampleSearchEntry(
 
 /** All Tools destinations as searchable entries. */
 private val allToolSearchEntries = listOf(
-    ToolSearchEntry("learn", "Learn what Jandal can do", "Example prompts for actions, planning, weather, maps, media, and more", "Learn",
+    ToolSearchEntry("learn", "Learn what VIER can do", "Example prompts for actions, planning, weather, maps, media, and more", "Learn",
         keywords = listOf("examples", "prompts", "tutorial", "guide", "help", "ideas")),
     ToolSearchEntry("lists", "Lists", "Shopping, tasks, and reusable lists", "Productivity",
         keywords = listOf("shopping", "tasks", "grocery", "checklist", "todo")),
@@ -92,11 +92,11 @@ private val allToolSearchEntries = listOf(
         keywords = listOf("timer", "alarm", "stopwatch", "time")),
     ToolSearchEntry("important_dates", "Important dates", "Birthdays, anniversaries, and recurring dates", "Time & planning",
         keywords = listOf("birthday", "anniversary", "recurring", "reminder")),
-    ToolSearchEntry("people_contacts", "People & Contacts", "Contact aliases and people Jandal can recognise", "People",
+    ToolSearchEntry("people_contacts", "People & Contacts", "Contact aliases and people VIER can recognise", "People",
         keywords = listOf("contacts", "people", "aliases", "address book")),
     ToolSearchEntry("convert", "Convert", "Currency, units, and cooking conversions", "Utilities",
         keywords = listOf("unit", "currency", "measurement", "cooking", "calculate")),
-    ToolSearchEntry("user_profile", "User Profile", "Tell Jandal about yourself", "Personalisation",
+    ToolSearchEntry("user_profile", "User Profile", "Tell VIER about yourself", "Personalisation",
         keywords = listOf("profile", "name", "about me", "preferences")),
     ToolSearchEntry("memory", "Memory", "Manage stored memories", "Personalisation",
         keywords = listOf("remember", "memories", "storage")),
@@ -108,7 +108,7 @@ private val allToolSearchEntries = listOf(
         keywords = listOf("preferences", "configuration", "options")),
     ToolSearchEntry("models", "Models", "Downloads, availability, and inference preferences", "App setup",
         keywords = listOf("ai", "llm", "download", "inference", "gemma", "mobile data", "wi-fi", "wifi", "metered")),
-    ToolSearchEntry("permissions", "Permissions", "Review Android permissions used by Jandal", "App setup",
+    ToolSearchEntry("permissions", "Permissions", "Review Android permissions used by VIER", "App setup",
         keywords = listOf("android", "privacy", "security", "access")),
     ToolSearchEntry("about", "About", "Build info and debug tools", "App setup",
         keywords = listOf("version", "build", "debug", "info", "licence")),
@@ -208,7 +208,7 @@ fun ToolsHubScreen(
                 ToolsListItem(
                     testTag = "tools_row_learn",
                     icon = Icons.AutoMirrored.Filled.MenuBook,
-                    title = "Learn what Jandal can do",
+                    title = "Learn what VIER can do",
                     subtitle = "Example prompts to get started",
                     onClick = { onNavigateToRoute(ROUTE_TOOLS_LEARN) },
                 )
@@ -357,7 +357,7 @@ fun ToolsHubScreen(
                     testTag = "tools_row_people_contacts",
                     icon = Icons.Default.People,
                     title = "People & Contacts",
-                    subtitle = "Contact aliases and people Jandal can recognise",
+                    subtitle = "Contact aliases and people VIER can recognise",
                     onClick = { onNavigateToRoute(ROUTE_CONTACT_ALIASES) },
                     canFavourite = peopleCanFav,
                     isFavourite = peopleIsFav,
@@ -438,7 +438,7 @@ fun ToolsHubScreen(
                     testTag = "tools_row_user_profile",
                     icon = Icons.Default.Person,
                     title = "User Profile",
-                    subtitle = "Tell Jandal about yourself",
+                    subtitle = "Tell VIER about yourself",
                     onClick = { onNavigateToRoute(ROUTE_USER_PROFILE) },
                 )
                 HorizontalDivider()
@@ -495,7 +495,7 @@ fun ToolsHubScreen(
                     testTag = "tools_row_permissions",
                     icon = Icons.Default.Security,
                     title = "Permissions",
-                    subtitle = "Review Android permissions used by Jandal",
+                    subtitle = "Review Android permissions used by VIER",
                     onClick = { onNavigateToRoute(ROUTE_APP_PERMISSIONS) },
                 )
                 HorizontalDivider()

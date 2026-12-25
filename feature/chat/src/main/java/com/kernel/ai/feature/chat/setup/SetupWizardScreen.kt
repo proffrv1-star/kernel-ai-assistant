@@ -107,7 +107,6 @@ import com.kernel.ai.core.voice.VoiceOutputEngine
 import com.kernel.ai.core.voice.kokoro.KokoroVoice
 import com.kernel.ai.core.voice.onlineSpeechToggleVisible
 import com.kernel.ai.feature.chat.R
-import com.kernel.ai.feature.chat.formatBytesShort
 
 private const val FINISH_ID = "finish"
 private const val SKIP_ID = "skip"
@@ -312,9 +311,9 @@ internal fun SetupWizardContent(
     onKokoroSampleToggled: () -> Unit = {},
 ) {
     val stepNumber = state.step.ordinal + 1
-    val primaryLabel = if (state.step == SetupStep.entries.last()) "Finish" else "Continue"
-    val skipLabel = if (state.step == SetupStep.MAKE_JANDAL_YOURS) "Skip these" else "Skip setup"
-    val backLabel = if (state.step == SetupStep.HOW_IT_WORKS) "Exit" else "Back"
+    val primaryLabel = if (state.step == SetupStep.entries.last()) "Завершить" else "Продолжить"
+    val skipLabel = if (state.step == SetupStep.MAKE_JANDAL_YOURS) "Пропустить" else "Пропустить настройку"
+    val backLabel = if (state.step == SetupStep.HOW_IT_WORKS) "Выйти" else "Назад"
     var termsOpen by rememberSaveable { mutableStateOf(false) }
     val openTerms: () -> Unit = { termsOpen = true }
     val scrollState = rememberSaveable(state.step, saver = ScrollState.Saver) { ScrollState(0) }
@@ -417,8 +416,8 @@ private fun StepContent(
 }
 
 private fun skipNote(choice: DownloadNetworkChoice): String = when (choice) {
-    DownloadNetworkChoice.WIFI_ONLY -> "Skipped. Models will download on Wi-Fi only. Change this in Model Management."
-    DownloadNetworkChoice.MOBILE_DATA_ALLOWED -> "Skipped. Models will download on mobile data too. Change this in Model Management."
+    DownloadNetworkChoice.WIFI_ONLY -> "Настройка пропущена. Модели загрузятся только по Wi-Fi. Это можно изменить в управлении моделями."
+    DownloadNetworkChoice.MOBILE_DATA_ALLOWED -> "Настройка пропущена. Модели могут загружаться и через мобильную сеть. Это можно изменить в управлении моделями."
 }
 
 /** Shared step heading: a semantic title and a secondary subtitle. */
@@ -481,24 +480,24 @@ internal enum class WelcomeDownloadIcon { Download, Ready }
 internal data class WelcomeDownloadCopy(val title: String, val body: String?, val icon: WelcomeDownloadIcon)
 
 /**
- * The third welcome row for [totalBytes] still to download: the spec's "Chat needs a one-time download" with the
- * size while anything is left, otherwise just the title "Chat is ready" with no body and a check icon (owner
+ * The third welcome row for [totalBytes] still to download: the spec's "Для чата нужно один раз загрузить модель" with the
+ * size while anything is left, otherwise just the title "Чат готов" with no body and a check icon (owner
  * decision on #1957).
  */
 internal fun welcomeDownloadCopy(totalBytes: Long): WelcomeDownloadCopy =
     if (totalBytes > 0L) {
         WelcomeDownloadCopy(
-            title = "Chat needs a one-time download",
-            body = "About ${formatBytesShort(totalBytes)}. You choose Wi-Fi or mobile data in step 3.",
+            title = "Для чата нужно один раз загрузить модель",
+            body = "Около ${formatSetupBytes(totalBytes)}. На шаге 3 можно выбрать Wi-Fi или мобильную сеть.",
             icon = WelcomeDownloadIcon.Download,
         )
     } else {
-        WelcomeDownloadCopy(title = "Chat is ready", body = null, icon = WelcomeDownloadIcon.Ready)
+        WelcomeDownloadCopy(title = "Чат готов", body = null, icon = WelcomeDownloadIcon.Ready)
     }
 
 /**
  * Step 1. [totalBytes] is what is still to download: the default plan for this phone on a first run, or what is
- * left on a re-run from Settings. Nothing left shows "Chat is ready" ([welcomeDownloadCopy]).
+ * left on a re-run from Settings. Nothing left shows "Чат готов" ([welcomeDownloadCopy]).
  */
 @Composable
 private fun WelcomeStep(
@@ -522,18 +521,18 @@ private fun WelcomeStep(
         )
     }
     StepHeading(
-        title = "Welcome to VIER",
-        subtitle = "A private assistant that runs on your phone.",
+        title = "Добро пожаловать в VIER",
+        subtitle = "Персональный помощник, работающий на вашем телефоне.",
     )
     WelcomeRow(
         icon = Icons.Outlined.Lock,
-        title = "Private by default",
-        body = "Your chats and what you tell VIER stay on this phone.",
+        title = "Конфиденциальность по умолчанию",
+        body = "Ваши чаты и данные, которыми вы делитесь с VIER, остаются на этом телефоне.",
     )
     WelcomeRow(
         icon = Icons.Outlined.Bolt,
-        title = "Timers, weather and lists work now",
-        body = "No download needed for these.",
+        title = "Таймеры, погода и списки уже работают",
+        body = "Для них загрузка не нужна.",
     )
     val download = welcomeDownloadCopy(totalBytes)
     WelcomeRow(
@@ -569,10 +568,10 @@ private fun VoiceStep(
     DisposableEffect(player) { onDispose { player.release() } }
 
     StepHeading(
-        title = "How should VIER hear and talk to you?",
-        subtitle = "Nothing downloads until the last step.",
+        title = "Как VIER будет вас слушать и отвечать?",
+        subtitle = "Загрузка начнётся только на последнем шаге.",
     )
-    SectionLabel(text = "Listening", icon = Icons.Outlined.Mic)
+    SectionLabel(text = "Распознавание речи", icon = Icons.Outlined.Mic)
     state.inputReason?.let { reason ->
         Text(text = reason, style = MaterialTheme.typography.bodySmall)
     }
@@ -581,7 +580,7 @@ private fun VoiceStep(
     ChoiceGroup(count = inputCards.size) {
         inputCards.forEachIndexed { index, engine ->
             ChoiceCard(
-                title = if (engine == state.extraInputEngine) "Current: ${inputTitle(engine)}" else inputTitle(engine),
+                title = if (engine == state.extraInputEngine) "Сейчас: ${inputTitle(engine)}" else inputTitle(engine),
                 description = inputBody(engine, state),
                 selected = selectedInput == engine,
                 onSelect = { onInputSelected(engine) },
@@ -605,7 +604,7 @@ private fun VoiceStep(
         }
     }
 
-    SectionLabel(text = "Speaking", icon = Icons.AutoMirrored.Outlined.VolumeUp)
+    SectionLabel(text = "Озвучивание ответов", icon = Icons.AutoMirrored.Outlined.VolumeUp)
     val outputCards = state.outputOptions + listOfNotNull(state.extraOutputEngine)
     val selectedOutput = outputEngine ?: state.extraOutputEngine
     ChoiceGroup(count = outputCards.size) {
@@ -613,7 +612,7 @@ private fun VoiceStep(
             val clip = sampleClipFor(engine)
             val kokoroCard = engine == VoiceOutputEngine.KokoroExperimental && state.kokoroReady
             ChoiceCard(
-                title = if (engine == state.extraOutputEngine) "Current: ${VoiceOutputCopy.title(engine)}" else VoiceOutputCopy.title(engine),
+                title = if (engine == state.extraOutputEngine) "Сейчас: ${VoiceOutputCopy.title(engine)}" else VoiceOutputCopy.title(engine),
                 description = outputBody(engine, state),
                 selected = selectedOutput == engine,
                 onSelect = { onOutputSelected(engine) },
@@ -668,7 +667,7 @@ private fun OnlineSpeechRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit
         checked = checked,
         onCheckedChange = onCheckedChange,
         onMore = { showExplanation = true },
-        moreDescription = "More about online speech recognition",
+        moreDescription = "Подробнее о распознавании речи через интернет",
     )
     if (showExplanation) {
         ExplanationSheet(
@@ -679,39 +678,39 @@ private fun OnlineSpeechRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit
     }
 }
 
-/** Size or status tag for a speech output: "Downloaded" at 0 bytes, the size when needed, none otherwise. */
+/** Size or status tag for a speech output: "Загружено" at 0 bytes, the size when needed, none otherwise. */
 private fun outputTag(bytes: Long?): (@Composable () -> Unit)? {
     if (bytes == null) return null
     return {
         if (bytes <= 0L) {
-            InfoTag(text = "Downloaded", style = InfoTagStyle.Success)
+            InfoTag(text = "Загружено", style = InfoTagStyle.Success)
         } else {
-            InfoTag(text = formatBytesShort(bytes), style = InfoTagStyle.Neutral)
+            InfoTag(text = formatSetupBytes(bytes), style = InfoTagStyle.Neutral)
         }
     }
 }
 
 private fun inputTitle(engine: VoiceInputEngine): String = when (engine) {
-    VoiceInputEngine.AndroidNative -> "Android's own listener"
-    VoiceInputEngine.Asr4all -> VoiceInputEngine.Asr4all.displayName
-    VoiceInputEngine.Auto -> "Automatic"
+    VoiceInputEngine.AndroidNative -> "Распознавание речи Android"
+    VoiceInputEngine.Asr4all -> "asr4all (потоковое)"
+    VoiceInputEngine.Auto -> "Автоматически"
     else -> engine.displayName
 }
 
 private fun inputBody(engine: VoiceInputEngine, state: SetupWizardUiState): String = when (engine) {
-    VoiceInputEngine.AndroidNative -> "Your phone's built-in speech recognition."
+    VoiceInputEngine.AndroidNative -> "Встроенное распознавание речи телефона."
     VoiceInputEngine.Asr4all ->
-        "Offline. Shows words as you speak. Size ${state.asr4allSize.name}, about ${formatBytesShort(state.asr4allBytes)}."
+        "Без интернета. Показывает слова, пока вы говорите. Размер ${state.asr4allSize.name}, около ${formatSetupBytes(state.asr4allBytes)}."
     VoiceInputEngine.Auto -> VoiceInputEngine.AUTOMATIC_SUMMARY
     else -> engine.description
 }
 
 private fun outputBody(engine: VoiceOutputEngine, state: SetupWizardUiState): String = when (engine) {
     VoiceOutputEngine.KokoroExperimental -> {
-        val base = "${VoiceOutputCopy.body(engine)} British and American voices."
+        val base = "${VoiceOutputCopy.body(engine)} Британские и американские голоса."
         // The stays sentence is about the current voice, so it shows only while Kokoro is the chosen output with no pass.
         if (state.outputEngine == VoiceOutputEngine.KokoroExperimental && !state.kokoroCheckPassed) {
-            "$base Your current voice stays until the check passes."
+            "$base Текущий голос будет использоваться до успешной проверки."
         } else {
             base
         }
@@ -742,13 +741,13 @@ private fun KokoroDetails(
     }
 }
 
-private fun recommendedTag(): (@Composable () -> Unit) = { InfoTag(text = "Recommended", style = InfoTagStyle.Success) }
+private fun recommendedTag(): (@Composable () -> Unit) = { InfoTag(text = "Рекомендуется", style = InfoTagStyle.Success) }
 
 private fun asr4allStatusTag(downloaded: Boolean): (@Composable () -> Unit) = {
     if (downloaded) {
-        InfoTag(text = "Downloaded", style = InfoTagStyle.Success)
+        InfoTag(text = "Загружено", style = InfoTagStyle.Success)
     } else {
-        InfoTag(text = "Not downloaded", style = InfoTagStyle.Neutral)
+        InfoTag(text = "Не загружено", style = InfoTagStyle.Neutral)
     }
 }
 
@@ -761,8 +760,8 @@ private fun DownloadStep(
     val rows = downloadRows(state.plannedModels, state.plannedVoices)
     val totalBytes = rows.sumOf { it.bytes }
     StepHeading(
-        title = "Download VIER's models",
-        subtitle = "A one-time download. Timers, weather and lists work while it runs.",
+        title = "Загрузка моделей VIER",
+        subtitle = "Модели загружаются один раз. Таймеры, погода и списки работают и во время загрузки.",
     )
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -770,15 +769,15 @@ private fun DownloadStep(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            // A FlowRow, so at large font the value moves under "Total" instead of squeezing it.
+            // A FlowRow, so at large font the value moves under "Всего" instead of squeezing it.
             FlowRow(
                 modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                 horizontalArrangement = Arrangement.SpaceBetween,
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = "Total", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(end = 12.dp))
+                Text(text = "Всего", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(end = 12.dp))
                 Text(
-                    text = if (totalBytes > 0L) formatBytesShort(totalBytes) else "Already downloaded",
+                    text = if (totalBytes > 0L) formatSetupBytes(totalBytes) else "Уже загружено",
                     style = MaterialTheme.typography.headlineMedium,
                 )
             }
@@ -788,7 +787,7 @@ private fun DownloadStep(
             }
             if (state.isRerun) {
                 Text(
-                    text = "Your network choice applies to downloads already in progress.",
+                    text = "Выбор сети применяется и к текущим загрузкам.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -796,23 +795,23 @@ private fun DownloadStep(
         }
     }
     Text(
-        text = "Which network should downloads use?",
+        text = "Через какую сеть загружать модели?",
         style = MaterialTheme.typography.titleSmall,
         modifier = Modifier.semantics { heading() },
     )
     ChoiceGroup(count = 2) {
         ChoiceCard(
-            title = "Wi-Fi only",
-            description = "Waits until you're on Wi-Fi.",
+            title = "Только Wi-Fi",
+            description = "Загрузка начнётся при подключении к Wi-Fi.",
             selected = state.choice == DownloadNetworkChoice.WIFI_ONLY,
             onSelect = { onChoiceSelected(DownloadNetworkChoice.WIFI_ONLY) },
             index = 0,
             leadingIcon = Icons.Outlined.Wifi,
-            tag = { InfoTag(text = "Recommended", style = InfoTagStyle.Success) },
+            tag = { InfoTag(text = "Рекомендуется", style = InfoTagStyle.Success) },
         )
         ChoiceCard(
-            title = "Wi-Fi or mobile data",
-            description = "Can use your mobile data plan.",
+            title = "Wi-Fi или мобильная сеть",
+            description = "Может расходовать мобильный интернет.",
             selected = state.choice == DownloadNetworkChoice.MOBILE_DATA_ALLOWED,
             onSelect = { onChoiceSelected(DownloadNetworkChoice.MOBILE_DATA_ALLOWED) },
             index = 1,
@@ -849,7 +848,7 @@ private fun DownloadRow(row: DownloadRowItem, onOpenTerms: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Text(text = formatBytesShort(row.bytes), style = MaterialTheme.typography.bodyMedium)
+                Text(text = formatSetupBytes(row.bytes), style = MaterialTheme.typography.bodyMedium)
             }
             TermsOfUseLink(onClick = onOpenTerms)
         }
@@ -876,39 +875,39 @@ private fun MakeYoursStep(state: SetupWizardUiState, actions: MakeYoursActions) 
     val exactStatus = MakeYoursRows.exactAlarm(platform)
 
     StepHeading(
-        title = "Make VIER yours",
-        subtitle = "All optional. Change any of these later in Settings.",
+        title = "Настройте VIER под себя",
+        subtitle = "Все параметры необязательны. Их можно изменить позже в настройках.",
     )
     HeyJandalCard(state, actions)
     SettingCard(
         id = "default_assistant",
         icon = Icons.Outlined.AutoAwesome,
-        title = "Default assistant",
+        title = "Помощник по умолчанию",
         status = assistantStatus.toChipStatus(),
-        description = "Opens VIER from your phone's assistant button or gesture. With this on, voice activation also opens with the screen off or locked.",
-        primary = CardAction("Open settings", actions.onOpenDefaultAssistant)
+        description = "Открывает VIER кнопкой или жестом помощника. При включении голосовая активация работает и с выключенным или заблокированным экраном.",
+        primary = CardAction("Открыть настройки", actions.onOpenDefaultAssistant)
             .takeIf { assistantStatus == MakeYoursStatus.Off },
-        secondary = CardAction("Change", actions.onOpenDefaultAssistant)
+        secondary = CardAction("Изменить", actions.onOpenDefaultAssistant)
             .takeIf { assistantStatus == MakeYoursStatus.On },
         why = defaultAssistantWhy(assistantStatus),
     )
     SettingCard(
         id = "notifications",
         icon = Icons.Outlined.Notifications,
-        title = "Notifications",
+        title = "Уведомления",
         status = notificationStatus.toChipStatus(),
-        description = "Download progress, alarms and reminders. Downloads keep going either way.",
-        primary = CardAction("Allow", actions.onAllowNotifications)
+        description = "Ход загрузки, будильники и напоминания. Загрузки продолжаются независимо от разрешения.",
+        primary = CardAction("Разрешить", actions.onAllowNotifications)
             .takeIf { notificationStatus == MakeYoursStatus.Off },
         why = notificationsWhy(notificationStatus),
     )
     SettingCard(
         id = "exact_alarms",
         icon = Icons.Outlined.Alarm,
-        title = "Alarms and timers",
+        title = "Будильники и таймеры",
         status = exactStatus.toChipStatus(),
-        description = "So timers ring on time. Without this, Android can delay them.",
-        primary = CardAction("Open settings", actions.onOpenExactAlarm)
+        description = "Чтобы таймеры срабатывали вовремя. Без этого Android может их задерживать.",
+        primary = CardAction("Открыть настройки", actions.onOpenExactAlarm)
             .takeIf { exactStatus == MakeYoursStatus.Off },
         why = exactAlarmWhy(exactStatus),
     )
@@ -923,22 +922,22 @@ private fun MakeYoursStatus.toChipStatus(): ChipStatus = when (this) {
 
 /** Why? text for a card: today's inline reason, plus the status note that row showed. */
 private fun defaultAssistantWhy(status: MakeYoursStatus): String = listOfNotNull(
-    "Makes VIER the app that opens when you use your phone's assistant button or gesture. " +
-        "Voice activation works most reliably with this set. The wake phrase model still needs retraining for Тор and Китти. Pick VIER on the system page, then come back. " +
-        "This row updates by itself.",
-    "This phone has no default assistant setting.".takeIf { status == MakeYoursStatus.NotAvailable },
+    "Назначает VIER приложением, которое открывается кнопкой или жестом помощника. " +
+        "Голосовая активация работает надёжнее с этой настройкой. Модель ключевых фраз «Тор» и «Китти» ещё нужно дообучить. Выберите VIER в системных настройках и вернитесь. " +
+        "Статус обновится автоматически.",
+    "На этом телефоне нет настройки помощника по умолчанию.".takeIf { status == MakeYoursStatus.NotAvailable },
 ).joinToString(" ")
 
 private fun notificationsWhy(status: MakeYoursStatus): String = listOfNotNull(
-    "Lets VIER show download progress, alarms and reminders. Downloads keep going either way.",
-    "If Android won't ask again, VIER opens App info so you can turn it on there.".takeIf {
+    "Позволяет VIER показывать ход загрузки, будильники и напоминания. Загрузки продолжаются независимо от разрешения.",
+    "Если Android больше не запрашивает разрешение, VIER откроет сведения о приложении, где его можно включить.".takeIf {
         status == MakeYoursStatus.Off
     },
 ).joinToString(" ")
 
 private fun exactAlarmWhy(status: MakeYoursStatus): String = listOfNotNull(
-    "So timers ring on time. Without this, Android can delay them.",
-    "Open Alarms & reminders, find VIER, and turn on Allow. Then come back. This row updates by itself."
+    "Чтобы таймеры срабатывали вовремя. Без этого Android может их задерживать.",
+    "Откройте «Будильники и напоминания», найдите VIER и включите разрешение. Вернитесь — статус обновится автоматически."
         .takeIf { status == MakeYoursStatus.Off },
 ).joinToString(" ")
 
@@ -957,7 +956,7 @@ private fun HeyJandalCard(state: SetupWizardUiState, actions: MakeYoursActions) 
     SettingCard(
         id = "hey_jandal",
         icon = Icons.Outlined.Mic,
-        title = "Voice activation",
+        title = "Голосовая активация",
         status = card.status,
         description = card.description,
         caveat = card.caveat,
@@ -968,10 +967,10 @@ private fun HeyJandalCard(state: SetupWizardUiState, actions: MakeYoursActions) 
 }
 
 private fun HeyJandalAction.cardAction(actions: MakeYoursActions): CardAction = when (this) {
-    HeyJandalAction.TurnOn -> CardAction("Turn on") { actions.onWakeWordChoiceChanged(true) }
-    HeyJandalAction.TurnOff -> CardAction("Turn off") { actions.onWakeWordChoiceChanged(false) }
-    HeyJandalAction.AllowMicrophone -> CardAction("Allow microphone", actions.onAllowMicrophone)
-    HeyJandalAction.OpenUsageAccess -> CardAction("Open Usage Access", actions.onOpenUsageAccess)
+    HeyJandalAction.TurnOn -> CardAction("Включить") { actions.onWakeWordChoiceChanged(true) }
+    HeyJandalAction.TurnOff -> CardAction("Выключить") { actions.onWakeWordChoiceChanged(false) }
+    HeyJandalAction.AllowMicrophone -> CardAction("Разрешить микрофон", actions.onAllowMicrophone)
+    HeyJandalAction.OpenUsageAccess -> CardAction("Открыть доступ к истории использования", actions.onOpenUsageAccess)
 }
 
 /** Calls [onResume] on every ON_RESUME, so the phone is re-read after each system page or prompt. */

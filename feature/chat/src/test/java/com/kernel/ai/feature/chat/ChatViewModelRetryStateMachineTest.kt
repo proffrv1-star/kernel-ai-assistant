@@ -1909,7 +1909,7 @@ class ChatViewModelRetryStateMachineTest {
             val text = firstArg<String>()
             when {
                 text.contains("Run the load_skill native continuation probe.") -> 1_495
-                text.startsWith("You are Jandal") -> 2_400
+                text.startsWith("You are VIER") -> 2_400
                 else -> (text.length / 4).coerceAtLeast(1)
             }
         }

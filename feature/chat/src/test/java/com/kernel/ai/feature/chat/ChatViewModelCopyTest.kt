@@ -14,7 +14,7 @@ class ChatViewModelCopyTest {
 
     private fun formatMessages(messages: List<ChatMessage>): String =
         messages.joinToString("\n") { msg ->
-            val prefix = if (msg.role == ChatMessage.Role.USER) "You" else "Jandal"
+            val prefix = if (msg.role == ChatMessage.Role.USER) "You" else "VIER"
             "$prefix: ${msg.content}"
         }
 
@@ -27,7 +27,7 @@ class ChatViewModelCopyTest {
             buildMessage(ChatMessage.Role.ASSISTANT, "Done."),
         )
         val result = formatMessages(messages)
-        val expected = "You: Hello\nJandal: Hi there!\nYou: How are you?\nJandal: Done."
+        val expected = "You: Hello\nVIER: Hi there!\nYou: How are you?\nVIER: Done."
         assertEquals(expected, result)
     }
 
@@ -45,7 +45,7 @@ class ChatViewModelCopyTest {
     @Test
     fun getConversationAsText_singleAssistantMessage() {
         val messages = listOf(buildMessage(ChatMessage.Role.ASSISTANT, "Hello!"))
-        assertEquals("Jandal: Hello!", formatMessages(messages))
+        assertEquals("VIER: Hello!", formatMessages(messages))
     }
 
 

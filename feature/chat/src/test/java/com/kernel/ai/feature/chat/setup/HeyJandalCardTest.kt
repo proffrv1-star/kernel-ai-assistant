@@ -43,10 +43,10 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.Off, c.status)
         assertEquals(HeyJandalAction.TurnOn, c.primary)
         assertNull(c.secondary)
-        assertEquals("Uses a little battery.", c.caveat)
-        assertEquals("Use voice activation to start talking hands-free.", c.description)
+        assertEquals("Немного расходует заряд батареи.", c.caveat)
+        assertEquals("Начинайте разговор голосом, не касаясь телефона.", c.description)
         assertNotNull(c.why)
-        assertTrue(c.why!!.contains("The current wake phrase model has not yet been retrained for Тор and Китти."))
+        assertTrue(c.why!!.contains("Модель ключевых фраз «Тор» и «Китти» ещё не дообучена."))
     }
 
     @Test
@@ -55,7 +55,7 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.OnAtFinish, c.status)
         assertNull(c.primary)
         assertEquals(HeyJandalAction.TurnOff, c.secondary)
-        assertTrue(c.description.endsWith("Turns on when you tap Finish."))
+        assertTrue(c.description.endsWith("Включится после нажатия «Завершить»."))
         assertNull(c.why)
     }
 
@@ -65,7 +65,7 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.On, c.status)
         assertNull(c.primary)
         assertEquals(HeyJandalAction.TurnOff, c.secondary)
-        assertFalse(c.description.contains("Finish"))
+        assertFalse(c.description.contains("Завершить"))
         assertNull(c.why)
     }
 
@@ -75,7 +75,7 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.Off, c.status)
         assertEquals(HeyJandalAction.TurnOn, c.primary)
         assertNull(c.secondary)
-        assertTrue(c.description.endsWith("Turns off when you tap Finish."))
+        assertTrue(c.description.endsWith("Выключится после нажатия «Завершить»."))
         assertNotNull(c.why)
     }
 
@@ -86,7 +86,7 @@ class HeyJandalCardTest {
         assertNull(c.primary)
         assertNull(c.secondary)
         assertNull(c.caveat)
-        assertEquals("This phone has no microphone, so voice activation can't listen.", c.description)
+        assertEquals("На этом телефоне нет микрофона, поэтому голосовая активация недоступна.", c.description)
         assertNotNull(c.why)
     }
 
@@ -96,7 +96,7 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.NotAvailable, c.status)
         assertNull(c.primary)
         assertEquals(HeyJandalAction.TurnOff, c.secondary)
-        assertEquals("Stays off until this is fixed.", c.caveat)
+        assertEquals("Останется выключенной до устранения проблемы.", c.caveat)
         assertNull(c.why)
     }
 
@@ -106,8 +106,8 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.NotAvailable, c.status)
         assertNull(c.primary)
         assertEquals(HeyJandalAction.TurnOff, c.secondary)
-        assertEquals("Stays off until this is fixed.", c.caveat)
-        assertTrue(c.description.contains("model"))
+        assertEquals("Останется выключенной до устранения проблемы.", c.caveat)
+        assertTrue(c.description.contains("Модель"))
     }
 
     @Test
@@ -116,7 +116,7 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.NeedsAccess, c.status)
         assertEquals(HeyJandalAction.AllowMicrophone, c.primary)
         assertEquals(HeyJandalAction.TurnOff, c.secondary)
-        assertEquals("Voice activation needs microphone access. Stays off until this is fixed.", c.caveat)
+        assertEquals("Для голосовой активации нужен доступ к микрофону. Останется выключенной до устранения проблемы.", c.caveat)
         assertNull(c.why)
     }
 
@@ -126,7 +126,7 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.Off, c.status)
         assertEquals(HeyJandalAction.AllowMicrophone, c.primary)
         assertNull(c.secondary)
-        assertEquals("Voice activation needs microphone access.", c.caveat)
+        assertEquals("Для голосовой активации нужен доступ к микрофону.", c.caveat)
         assertNotNull(c.why)
     }
 
@@ -136,8 +136,8 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.NeedsAccess, c.status)
         assertEquals(HeyJandalAction.OpenUsageAccess, c.primary)
         assertEquals(HeyJandalAction.TurnOff, c.secondary)
-        assertTrue(c.caveat!!.contains("Usage Access"))
-        assertTrue(c.caveat!!.endsWith("Stays off until this is fixed."))
+        assertTrue(c.caveat!!.contains("доступ к истории использования"))
+        assertTrue(c.caveat!!.endsWith("Останется выключенной до устранения проблемы."))
         assertNull(c.why)
     }
 
@@ -147,8 +147,8 @@ class HeyJandalCardTest {
         assertEquals(ChipStatus.Off, c.status)
         assertEquals(HeyJandalAction.OpenUsageAccess, c.primary)
         assertNull(c.secondary)
-        assertTrue(c.caveat!!.contains("Usage Access"))
-        assertFalse(c.caveat!!.contains("Stays off"))
+        assertTrue(c.caveat!!.contains("доступ к истории использования"))
+        assertFalse(c.caveat!!.contains("Останется выключенной"))
     }
 
     @Test
@@ -162,7 +162,7 @@ class HeyJandalCardTest {
         for (platform in blocked) {
             for (choice in listOf(true, false)) {
                 val c = card(stored = false, choice = choice, platform = platform)
-                assertFalse(c.description.contains("Turns on when you tap Finish."), "choice=$choice on $platform")
+                assertFalse(c.description.contains("Включится после нажатия «Завершить»."), "choice=$choice on $platform")
             }
         }
     }

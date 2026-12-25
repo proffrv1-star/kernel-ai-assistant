@@ -1,11 +1,9 @@
 package com.kernel.ai.feature.chat.setup
 
 import com.kernel.ai.core.inference.download.KernelModel
-import com.kernel.ai.core.model.availability.ModelRoleCopy
 import com.kernel.ai.core.voice.InflectMicroSetup
 import com.kernel.ai.core.voice.SherpaPiperVoice
 import com.kernel.ai.core.voice.VoiceDefaultsProvisioner
-import com.kernel.ai.core.voice.VoiceInputEngine
 
 /** What a step 3 row is for; the screen maps each kind to its icon. */
 internal enum class DownloadRowKind { Chat, Memory, SpeechInput, Voice, Other }
@@ -32,29 +30,30 @@ internal fun downloadRows(
     plannedVoices: List<SherpaPiperVoice>,
 ): List<DownloadRowItem> = buildList {
     plannedModels.filter { it in CHAT_MODELS }.forEach { model ->
-        add(DownloadRowItem(DownloadRowKind.Chat, "Chat and answers", model.displayName, model.approxSizeBytes))
+        add(DownloadRowItem(DownloadRowKind.Chat, "Чат и ответы", model.displayName, model.approxSizeBytes))
     }
     group(plannedModels, MEMORY_MODELS) { bytes ->
-        DownloadRowItem(DownloadRowKind.Memory, "Memory and search", KernelModel.ARCTIC_EMBED_M_V1_5.displayName, bytes)
+        DownloadRowItem(DownloadRowKind.Memory, "Память и поиск", KernelModel.ARCTIC_EMBED_M_V1_5.displayName, bytes)
     }
     group(plannedModels, VoiceDefaultsProvisioner.asr4allFilesOfAnySize().toSet()) { bytes ->
         DownloadRowItem(
             DownloadRowKind.SpeechInput,
-            "Offline speech recognition",
-            VoiceInputEngine.Asr4all.displayName,
+            "Офлайн-распознавание речи",
+            "asr4all",
             bytes,
         )
     }
     plannedVoices.forEach { voice ->
-        add(DownloadRowItem(DownloadRowKind.Voice, "${voice.displayName} natural voice", "Piper voice", voice.approxDownloadBytes))
+        add(DownloadRowItem(DownloadRowKind.Voice, "Естественный голос ${voice.displayName}", "Голос Piper", voice.approxDownloadBytes))
     }
     group(plannedModels, InflectMicroSetup.kernelModels().toSet()) { bytes ->
-        DownloadRowItem(DownloadRowKind.Voice, "Inflect Micro", "Inflect Micro v2 voice", bytes)
+        DownloadRowItem(DownloadRowKind.Voice, "Inflect Micro", "Голос Inflect Micro v2", bytes)
     }
     val grouped = CHAT_MODELS + MEMORY_MODELS + VoiceDefaultsProvisioner.asr4allFilesOfAnySize() +
         InflectMicroSetup.kernelModels()
     plannedModels.filterNot { it in grouped }.forEach { model ->
-        add(DownloadRowItem(DownloadRowKind.Other, ModelRoleCopy.purpose(model), model.displayName, model.approxSizeBytes))
+        val purpose = if (model == KernelModel.MINI_LM) "Быстрые команды без интернета" else model.displayName
+        add(DownloadRowItem(DownloadRowKind.Other, purpose, model.displayName, model.approxSizeBytes))
     }
 }
 

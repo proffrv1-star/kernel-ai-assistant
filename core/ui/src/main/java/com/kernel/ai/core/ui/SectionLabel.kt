@@ -88,7 +88,7 @@ fun ExplanationSheet(
                 onClick = onDismiss,
                 colors = ButtonDefaults.textButtonColors(contentColor = JandalTheme.colors.accent),
             ) {
-                Text("Done")
+                Text("Готово")
             }
         }
     }
@@ -96,7 +96,7 @@ fun ExplanationSheet(
 
 /**
  * A switch with a title and a one-line description, used as sub-content of a choice card. The whole row toggles.
- * [onMore] adds a "More" text button; [moreDescription] is its accessible name.
+ * [onMore] adds a "Подробнее" text button; [moreDescription] is its accessible name.
  */
 @Composable
 fun SwitchSubSetting(
@@ -106,7 +106,7 @@ fun SwitchSubSetting(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     onMore: (() -> Unit)? = null,
-    moreDescription: String = "More",
+    moreDescription: String = "Подробнее",
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -135,7 +135,7 @@ fun SwitchSubSetting(
                     .semantics { contentDescription = moreDescription },
                 colors = ButtonDefaults.textButtonColors(contentColor = JandalTheme.colors.accent),
             ) {
-                Text("More")
+                Text("Подробнее")
             }
         }
     }

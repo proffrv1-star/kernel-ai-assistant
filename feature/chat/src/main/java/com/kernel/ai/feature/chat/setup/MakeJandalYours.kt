@@ -8,7 +8,6 @@ import androidx.core.content.ContextCompat
 import com.kernel.ai.core.ui.ChipStatus
 import com.kernel.ai.core.permissions.MicrophonePermissionReadiness
 import com.kernel.ai.core.permissions.MicrophoneReadiness
-import com.kernel.ai.feature.chat.formatBytesShort
 import com.kernel.ai.core.permissions.canScheduleExactAlarms
 import com.kernel.ai.core.voice.HeyJandalBlock
 import com.kernel.ai.core.voice.HeyJandalGate
@@ -74,11 +73,11 @@ internal object MakeYoursRows {
         extraBytes: Long,
     ): HeyJandalCard {
         val pending = choice != stored
-        val base = "Use voice activation to start talking hands-free."
+        val base = "Начинайте разговор голосом, не касаясь телефона."
         val sizeLine = if (extraBytes > 0L) {
-            "Adds a ${formatBytesShort(extraBytes)} download. Uses a little battery."
+            "Дополнительная загрузка: ${formatSetupBytes(extraBytes)}. Немного расходует заряд батареи."
         } else {
-            "Uses a little battery."
+            "Немного расходует заряд батареи."
         }
         val status: ChipStatus
         val description: String
@@ -91,7 +90,7 @@ internal object MakeYoursRows {
                 when {
                     choice && pending -> {
                         status = ChipStatus.OnAtFinish
-                        description = "$base Turns on when you tap Finish."
+                        description = "$base Включится после нажатия «Завершить»."
                         primary = null
                         secondary = HeyJandalAction.TurnOff
                     }
@@ -103,7 +102,7 @@ internal object MakeYoursRows {
                     }
                     pending -> {
                         status = ChipStatus.Off
-                        description = "$base Turns off when you tap Finish."
+                        description = "$base Выключится после нажатия «Завершить»."
                         primary = HeyJandalAction.TurnOn
                         secondary = null
                     }
@@ -144,12 +143,12 @@ internal object MakeYoursRows {
         )
     }
 
-    private const val STAYS_OFF = "Stays off until this is fixed."
+    private const val STAYS_OFF = "Останется выключенной до устранения проблемы."
 
     private fun heyJandalWhy(): String =
-        "Voice activation starts listening hands-free. The current wake phrase model has not yet been retrained for Тор and Китти. " +
-            "The microphone stays active for wake-word detection, so it uses a little battery. It works most reliably once VIER is " +
-            "your default assistant, which is the next row."
+        "Голосовая активация запускает прослушивание без касания телефона. Модель ключевых фраз «Тор» и «Китти» ещё не дообучена. " +
+            "Микрофон остаётся активным для распознавания ключевой фразы, поэтому немного расходуется заряд батареи. Надёжнее всего это работает, когда VIER " +
+            "назначен помощником по умолчанию (следующая настройка)."
 
     /** Default assistant: On when Jandal holds the role; Not available when the phone has no assistant role. */
     fun defaultAssistant(platform: MakeYoursPlatform): MakeYoursStatus = when {
@@ -165,11 +164,11 @@ internal object MakeYoursRows {
         if (platform.exactAlarmAllowed) MakeYoursStatus.On else MakeYoursStatus.Off
 
     private fun blockText(block: HeyJandalBlock): String = when (block) {
-        HeyJandalBlock.NoMicrophone -> "This phone has no microphone, so voice activation can't listen."
-        HeyJandalBlock.MicrophoneNotGranted -> "Voice activation needs microphone access."
-        HeyJandalBlock.ModelNotInstalled -> "The voice activation model isn't on this phone yet, so it can't listen."
+        HeyJandalBlock.NoMicrophone -> "На этом телефоне нет микрофона, поэтому голосовая активация недоступна."
+        HeyJandalBlock.MicrophoneNotGranted -> "Для голосовой активации нужен доступ к микрофону."
+        HeyJandalBlock.ModelNotInstalled -> "Модель голосовой активации ещё не установлена на этом телефоне."
         HeyJandalBlock.UsageAccessNeeded ->
-            "On this phone it needs Usage Access, so it can pause while the camera's in use."
+            "На этом телефоне нужен доступ к истории использования, чтобы приостанавливать активацию во время работы камеры."
     }
 }
 

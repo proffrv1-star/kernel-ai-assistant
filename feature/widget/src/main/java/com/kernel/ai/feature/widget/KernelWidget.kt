@@ -76,7 +76,7 @@ private fun KernelWidgetContent(packageName: String) {
                 contentAlignment = Alignment.CenterStart,
             ) {
                 Text(
-                    text = "Ask Jandal…",
+                    text = "Ask VIER…",
                     style = TextStyle(
                         color = DayNightColorProvider(
                             day = CharcoalDark.copy(alpha = 0.87f),

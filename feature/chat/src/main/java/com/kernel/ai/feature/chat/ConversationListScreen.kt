@@ -240,7 +240,7 @@ fun ConversationListScreen(
                 // ── Normal TopAppBar ────────────────────────────────────────
                 TopAppBar(
                     title = {
-                        if (showArchived) Text("Archived") else Text("Jandal")
+                        if (showArchived) Text("Archived") else Text("VIER")
                     },
                     navigationIcon = {
                         IconButton(onClick = onOpenDrawer) {

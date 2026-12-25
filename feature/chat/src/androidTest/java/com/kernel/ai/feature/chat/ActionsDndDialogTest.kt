@@ -66,7 +66,7 @@ class ActionsDndDialogTest {
         composeTestRule.onNodeWithText("Allow Jandal to control Do Not Disturb?")
             .assertIsDisplayed()
         composeTestRule.onNodeWithText(
-            "Android requires special access before Jandal can turn Do Not Disturb on or off."
+            "Android requires special access before VIER can turn Do Not Disturb on or off."
         ).assertIsDisplayed()
         composeTestRule.onNodeWithText("Open DND access settings")
             .assertIsDisplayed()
@@ -94,7 +94,7 @@ class ActionsDndDialogTest {
             .assertIsDisplayed()
         composeTestRule.onNodeWithText(
             "Grant Do Not Disturb access in Android settings, " +
-                "then return to Jandal to continue."
+                "then return to VIER to continue."
         ).assertIsDisplayed()
         composeTestRule.onNodeWithText("Open DND access settings")
             .assertIsDisplayed()
@@ -243,9 +243,9 @@ class ActionsDndDialogTest {
                 },
                 body = if (state.isAccessBlocked) {
                     "Grant Do Not Disturb access in Android settings, " +
-                        "then return to Jandal to continue."
+                        "then return to VIER to continue."
                 } else {
-                    "Android requires special access before Jandal can " +
+                    "Android requires special access before VIER can " +
                         "turn Do Not Disturb on or off."
                 },
                 actions = listOf(

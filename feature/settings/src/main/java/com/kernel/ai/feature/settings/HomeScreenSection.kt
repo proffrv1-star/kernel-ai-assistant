@@ -111,7 +111,7 @@ private fun HomeItemPreview(item: HomeItem) {
                 Icon(Icons.Default.Mic, contentDescription = null, tint = CharcoalDark, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(
-                    text = "Ask Jandal",
+                    text = "Ask VIER",
                     style = MaterialTheme.typography.labelSmall,
                     color = CharcoalDark,
                     maxLines = 1,

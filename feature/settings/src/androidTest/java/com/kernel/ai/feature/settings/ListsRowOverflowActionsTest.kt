@@ -105,7 +105,7 @@ class ListsRowOverflowActionsTest {
         showMenu(NextcloudRowActions(state = null), onExport = { exported = true })
         composeTestRule.onNodeWithText("Share as text").assertIsDisplayed()
         composeTestRule.onNodeWithText("Copy to clipboard").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Export Jandal file").assertIsDisplayed().performClick()
+        composeTestRule.onNodeWithText("Export VIER file").assertIsDisplayed().performClick()
 
         assertEquals(true, exported)
         composeTestRule.onNodeWithText("Export encrypted package").assertDoesNotExist()

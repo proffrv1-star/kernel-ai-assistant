@@ -14,25 +14,25 @@ enum class VoiceInputEngine(
     AndroidNative(
         displayName = "Android native",
         description = "Uses Android's speech recognition: on-device, or your phone's speech service when online speech recognition is on. May work better for some accents or devices.",
-        warning = "Android native speech recognition depends on device support and installed language packs. With online speech recognition on, Jandal uses your phone's speech service straight away when on-device recognition isn't confirmed for your language. With it off, voice input stays on the phone.",
+        warning = "Android native speech recognition depends on device support and installed language packs. With online speech recognition on, VIER uses your phone's speech service straight away when on-device recognition isn't confirmed for your language. With it off, voice input stays on the phone.",
     ),
     SherpaSenseVoice(
         displayName = "Sherpa-ONNX SenseVoice",
-        description = "Local offline batch speech recognition via Sherpa-ONNX SenseVoice int8. ~240 MB. Final result only — no streaming partials.",
+        description = "Локальное распознавание речи Sherpa-ONNX SenseVoice int8 без интернета. Около 240 МБ. Только итоговый результат.",
         warning = "SenseVoice processes the complete utterance after recording stops. No partial/streaming results.",
         isSherpaFamily = true,
         debugOnly = true,
     ),
     SherpaWhisper(
         displayName = "Sherpa-ONNX Whisper tiny.en",
-        description = "Local offline batch speech recognition via Sherpa-ONNX Whisper tiny.en int8. ~104 MB. Final result only — no streaming partials.",
+        description = "Локальное распознавание речи Sherpa-ONNX Whisper tiny.en int8 без интернета. Около 104 МБ. Только итоговый результат.",
         warning = "Whisper processes the complete utterance after recording stops. No partial/streaming results.",
         isSherpaFamily = true,
         debugOnly = true,
     ),
     SherpaParaformer(
         displayName = "Sherpa-ONNX Paraformer",
-        description = "Local streaming speech recognition via Sherpa-ONNX Paraformer int8. ~237 MB. Streaming partial results.",
+        description = "Локальное потоковое распознавание речи Sherpa-ONNX Paraformer int8. Около 237 МБ. Промежуточные результаты.",
         isSherpaFamily = true,
         debugOnly = true,
     ),
@@ -62,7 +62,7 @@ enum class VoiceInputEngine(
 
         /** Automatic's one-line summary, shared by the setup wizard and the Settings card (#1980). */
         const val AUTOMATIC_SUMMARY =
-            "Uses the offline speech model once it has downloaded, and your phone's own speech recognition until then."
+            "Использует офлайн-модель распознавания речи после её загрузки, а до этого — встроенное распознавание речи телефона."
 
         /**
          * Release drops the debug and Sherpa engines: a stored choice of one of them, or a missing or unknown value,

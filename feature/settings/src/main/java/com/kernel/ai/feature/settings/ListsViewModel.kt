@@ -1486,7 +1486,7 @@ internal fun formatListShareText(listName: String, items: List<ListItemEntity>):
                 ListPackageImportState.Failed(e.reason.explanation())
             } catch (e: Exception) {
                 inspectedPackage = null
-                ListPackageImportState.Failed("That file could not be read as a Jandal shared list.")
+                ListPackageImportState.Failed("That file could not be read as a VIER shared list.")
             }
         }
     }
@@ -1577,9 +1577,9 @@ private const val MAX_PACKAGE_BYTES = 8 * 1024 * 1024
 
 private fun ListPackageFailure.explanation(): String = when (this) {
     ListPackageFailure.UNSUPPORTED_VERSION ->
-        "This shared list was created by a newer version of Jandal."
+        "This shared list was created by a newer version of VIER."
     ListPackageFailure.MALFORMED ->
-        "That file is not a valid Jandal shared list package."
+        "That file is not a valid VIER shared list package."
     ListPackageFailure.UNAUTHENTICATED ->
         "That shared list package failed its security check. Ask the sender to export it again."
     ListPackageFailure.IDENTITY_MISMATCH ->

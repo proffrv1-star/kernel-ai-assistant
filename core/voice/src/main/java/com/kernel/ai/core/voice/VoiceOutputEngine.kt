@@ -19,7 +19,7 @@ enum class VoiceOutputEngine(
     ),
     KokoroExperimental(
         displayName = "Kokoro (experimental)",
-        description = "Experimental Kokoro-82M speech on this device. Optional download of about ${KokoroSetup.approxSizeText()}; falls back to Inflect Micro, then Android TTS.",
+        description = "Экспериментальный синтез речи Kokoro-82M на телефоне. Необязательная загрузка около ${KokoroSetup.approxSizeText().replace(" MB", " МБ")}. При недоступности используются Inflect Micro, затем голос Android.",
         debugOnly = false,
     ),
     InflectMicroExperimental(

@@ -225,9 +225,9 @@ val releaseSigningProperties = releaseSigningPropertiesFile
         properties
     }
 
-val baseVersionName = "0.1.0"
-// Release outputs are "<prefix>.<versionCode>"; the prefix is baseVersionName without its patch.
-val releaseVersionPrefix = baseVersionName.substringBeforeLast('.')
+val baseVersionName = "9.3"
+// Release outputs append the CI-assigned versionCode to the VIER major.minor version.
+val releaseVersionPrefix = baseVersionName
 
 android {
     namespace = "com.kernel.ai"

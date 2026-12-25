@@ -22,7 +22,7 @@ class JandalEventExportSectionTest {
     fun `section header is present and events are listed`() {
         val section = renderJandalEventSection(listOf("ts|service|wake_word|outcome=STOPPED"), scrub = { it })
 
-        assertTrue(section.startsWith("Recent Jandal events (in-app log, last 24 hours)"))
+        assertTrue(section.startsWith("Recent VIER events (in-app log, last 24 hours)"))
         assertTrue(section.contains("ts|service|wake_word|outcome=STOPPED"))
     }
 
@@ -30,7 +30,7 @@ class JandalEventExportSectionTest {
     fun `empty log says so`() {
         val section = renderJandalEventSection(emptyList(), scrub = { it })
 
-        assertTrue(section.contains("No Jandal events recorded."))
+        assertTrue(section.contains("No VIER events recorded."))
     }
 
     @Test

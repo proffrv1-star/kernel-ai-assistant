@@ -30,7 +30,7 @@ data class SupportDeviceInfo(
 }
 
 internal fun supportEmailSubject(buildInfo: DiagnosticBuildInfo): String =
-    "Jandal AI v${buildInfo.versionName} (${buildInfo.versionCode}) feedback"
+    "VIER AI v${buildInfo.versionName} (${buildInfo.versionCode}) feedback"
 
 internal fun supportEmailBody(
     buildInfo: DiagnosticBuildInfo,

@@ -115,7 +115,7 @@ class WidgetTextInputActivity : ComponentActivity() {
                                     .weight(1f)
                                     .focusRequester(focusRequester),
                                 placeholder = {
-                                    androidx.compose.material3.Text("Ask Jandal…")
+                                    androidx.compose.material3.Text("Ask VIER…")
                                 },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),

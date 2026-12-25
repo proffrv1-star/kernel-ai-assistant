@@ -1971,7 +1971,7 @@ class ActionsViewModelVoiceTest {
         viewModel.executeAction("tell me about jandals", InputMode.Voice, holdSeq = 7)
         advanceUntilIdle()
 
-        assertStreamedReplyOnce { it == "Sending to Jandal. The answer will be in chat." }
+        assertStreamedReplyOnce { it == "Sending to VIER. The answer will be in chat." }
         assertEquals(
             listOf(ActionsViewModel.UiEvent.NavigateToChat("tell me about jandals", speakResponse = true, holdSeq = 7)),
             events.filterIsInstance<ActionsViewModel.UiEvent.NavigateToChat>(),
@@ -1986,7 +1986,7 @@ class ActionsViewModelVoiceTest {
         viewModel.executeAction("tell me about jandals", InputMode.Voice, holdSeq = 7)
         advanceUntilIdle()
 
-        assertStreamedReplyOnce { it == "Sending to Jandal for processing." }
+        assertStreamedReplyOnce { it == "Sending to VIER for processing." }
     }
 
     /** What the streamed hand-off line sent to the controller ([entered]) and what finished after the gate ([finished]). */
@@ -2065,7 +2065,7 @@ class ActionsViewModelVoiceTest {
         viewModel.executeAction("plan my meals", InputMode.Voice, holdSeq = 7)
         advanceUntilIdle()
 
-        assertStreamedReplyOnce { it == "Opening Jandal for meal planning. It will continue in chat." }
+        assertStreamedReplyOnce { it == "Opening VIER for meal planning. It will continue in chat." }
     }
 
     @Test
@@ -2341,7 +2341,7 @@ class ActionsViewModelVoiceTest {
             quickActionDao.insert(
                 match {
                     it.skillName == "make_call" &&
-                        it.resultText == "I need phone access to make calls. Turn it on in Jandal Settings, under App Permissions." &&
+                        it.resultText == "I need phone access to make calls. Turn it on in VIER Settings, under App Permissions." &&
                         !it.isSuccess
                 }
             )
@@ -3103,7 +3103,7 @@ class ActionsViewModelVoiceTest {
             quickActionDao.insert(
                 match {
                     it.skillName == "set_brightness" &&
-                        it.resultText == "I need permission to change settings to do that. Turn it on in Jandal Settings, under App Permissions." &&
+                        it.resultText == "I need permission to change settings to do that. Turn it on in VIER Settings, under App Permissions." &&
                         !it.isSuccess
                 }
             )
@@ -3137,7 +3137,7 @@ class ActionsViewModelVoiceTest {
             quickActionDao.insert(
                 match {
                     it.skillName == "set_brightness" &&
-                        it.resultText == "I need permission to change settings to do that. Turn it on in Jandal Settings, under App Permissions." &&
+                        it.resultText == "I need permission to change settings to do that. Turn it on in VIER Settings, under App Permissions." &&
                         !it.isSuccess
                 }
             )
@@ -3197,7 +3197,7 @@ class ActionsViewModelVoiceTest {
             quickActionDao.insert(
                 match {
                     it.skillName == "set_brightness" &&
-                        it.resultText == "I need permission to change settings to do that. Turn it on in Jandal Settings, under App Permissions." &&
+                        it.resultText == "I need permission to change settings to do that. Turn it on in VIER Settings, under App Permissions." &&
                         !it.isSuccess
                 }
             )

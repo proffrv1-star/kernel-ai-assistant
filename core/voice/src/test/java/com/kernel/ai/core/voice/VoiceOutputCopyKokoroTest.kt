@@ -20,8 +20,8 @@ class VoiceOutputCopyKokoroTest {
         val line = VoiceOutputCopy.kokoroSampleFailure(KOKORO_LOW_MEMORY_MESSAGE, aiModelLoaded = true)
 
         assertEquals(VoiceOutputCopy.KOKORO_SAMPLE_MEMORY_MESSAGE, line)
-        assertTrue(line.contains("while the AI model is loaded"))
-        assertFalse(line.contains("closing other apps"))
+        assertTrue(line.contains("при загруженной ИИ-модели"))
+        assertFalse(line.contains("закройте другие приложения"))
     }
 
     @Test
@@ -29,7 +29,7 @@ class VoiceOutputCopyKokoroTest {
         val line = VoiceOutputCopy.kokoroSampleFailure(KOKORO_LOW_MEMORY_MESSAGE, aiModelLoaded = false)
 
         assertEquals(VoiceOutputCopy.KOKORO_SAMPLE_MEMORY_IDLE_MESSAGE, line)
-        assertFalse(line.contains("AI model"))
+        assertFalse(line.contains("ИИ-модели"))
     }
 
     @Test

@@ -171,7 +171,7 @@ class AppPermissionsViewModel @Inject constructor(
             ),
             AppPermissionItem(
                 label = "Microphone",
-                description = "Voice input for Quick Actions and Hey Jandal",
+                description = "Voice input for Quick Actions and voice activation",
                 permission = Manifest.permission.RECORD_AUDIO,
             ),
             AppPermissionItem(

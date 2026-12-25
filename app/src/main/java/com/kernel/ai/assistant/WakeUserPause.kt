@@ -33,7 +33,7 @@ internal const val NOTIFICATION_TEXT_CAMERA_PAUSED = "Paused while Camera is in 
 internal const val NOTIFICATION_TEXT_PHONE_CALL = "Paused during a call"
 internal const val NOTIFICATION_TEXT_RECORDER_OPEN = "Paused while Voice Recorder is open"
 internal const val NOTIFICATION_TEXT_OTHER_APP_RECORDING = "Paused while another app records"
-internal const val NOTIFICATION_TEXT_USER_PAUSED = "Paused. Tap Resume to listen for Hey Jandal."
+internal const val NOTIFICATION_TEXT_USER_PAUSED = "Paused. Tap Resume to enable voice activation."
 
 /**
  * The wake notification text for the current state. The most specific reason wins: the user's own pause,

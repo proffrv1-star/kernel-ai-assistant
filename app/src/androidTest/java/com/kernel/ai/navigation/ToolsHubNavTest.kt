@@ -175,7 +175,7 @@ class ToolsHubNavTest {
 
         // tools_row_learn should be visible without scrolling
         composeTestRule.onNodeWithTag("tools_row_learn").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Learn what Jandal can do").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Learn what VIER can do").assertIsDisplayed()
         composeTestRule.onNodeWithText("Example prompts to get started").assertIsDisplayed()
     }
 
@@ -932,7 +932,7 @@ private fun NavigationHarness() {
                         onClick = { navController.navigate("tools/learn") { launchSingleTop = true } },
                         modifier = Modifier.testTag("btn_nav_learn"),
                     ) {
-                        Text("Learn what Jandal can do")
+                        Text("Learn what VIER can do")
                     }
                     Button(
                         onClick = {

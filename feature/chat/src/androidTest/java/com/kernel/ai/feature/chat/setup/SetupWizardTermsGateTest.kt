@@ -44,11 +44,11 @@ class SetupWizardTermsGateTest {
             )
         }
 
-        composeRule.onNodeWithText("Continue").assertIsNotEnabled()
-        composeRule.onNodeWithText("Skip setup").assertIsNotEnabled()
+        composeRule.onNodeWithText("Продолжить").assertIsNotEnabled()
+        composeRule.onNodeWithText("Пропустить настройку").assertIsNotEnabled()
         composeRule.onNodeWithText(TERMS_CHECKBOX_LABEL).performClick()
-        composeRule.onNodeWithText("Continue").assertIsEnabled()
-        composeRule.onNodeWithText("Skip setup").assertIsEnabled()
+        composeRule.onNodeWithText("Продолжить").assertIsEnabled()
+        composeRule.onNodeWithText("Пропустить настройку").assertIsEnabled()
         assertEquals(1, changes)
     }
 
@@ -71,10 +71,10 @@ class SetupWizardTermsGateTest {
         }
 
         composeRule.onNodeWithText(TERMS_LINK_LABEL).performClick()
-        composeRule.onNodeWithText("Done").performClick()
+        composeRule.onNodeWithText("Готово").performClick()
 
-        composeRule.onNodeWithText("Continue").assertIsNotEnabled()
-        composeRule.onNodeWithText("Skip setup").assertIsNotEnabled()
+        composeRule.onNodeWithText("Продолжить").assertIsNotEnabled()
+        composeRule.onNodeWithText("Пропустить настройку").assertIsNotEnabled()
         assertEquals(0, changes)
     }
 

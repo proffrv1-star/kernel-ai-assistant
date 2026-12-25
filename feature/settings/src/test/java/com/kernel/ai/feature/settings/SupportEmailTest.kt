@@ -17,7 +17,7 @@ class SupportEmailTest {
 
     @Test
     fun `subject names the app version and code`() {
-        assertEquals("Jandal AI v1.0.4 (4) feedback", supportEmailSubject(buildInfo))
+        assertEquals("VIER AI v1.0.4 (4) feedback", supportEmailSubject(buildInfo))
     }
 
     @Test

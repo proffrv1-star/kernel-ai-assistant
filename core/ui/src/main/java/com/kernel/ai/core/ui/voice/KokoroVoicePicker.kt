@@ -25,7 +25,7 @@ fun KokoroVoicePicker(
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = "Voice",
+            text = "Голос",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.primary,
         )

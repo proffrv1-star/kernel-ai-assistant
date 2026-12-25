@@ -67,7 +67,7 @@ class ActionsWriteSettingsDialogTest {
         composeTestRule.onNodeWithText("Allow Jandal to modify system settings?")
             .assertIsDisplayed()
         composeTestRule.onNodeWithText(
-            "Android requires special access before Jandal can change settings such as screen brightness."
+            "Android requires special access before VIER can change settings such as screen brightness."
         ).assertIsDisplayed()
         composeTestRule.onNodeWithText("Open settings access")
             .assertIsDisplayed()
@@ -97,7 +97,7 @@ class ActionsWriteSettingsDialogTest {
         composeTestRule.onNodeWithText("Jandal still needs settings access")
             .assertIsDisplayed()
         composeTestRule.onNodeWithText(
-            "Jandal still does not have access to modify system settings."
+            "VIER still does not have access to modify system settings."
         ).assertIsDisplayed()
         composeTestRule.onNodeWithText("Open settings access")
             .assertIsDisplayed()
@@ -253,10 +253,10 @@ class ActionsWriteSettingsDialogTest {
                     "Allow Jandal to modify system settings?"
                 },
                 body = if (state.isAccessBlocked) {
-                    "Jandal still does not have access to modify " +
+                    "VIER still does not have access to modify " +
                         "system settings."
                 } else {
-                    "Android requires special access before Jandal can " +
+                    "Android requires special access before VIER can " +
                         "change settings such as screen brightness."
                 },
                 actions = listOf(

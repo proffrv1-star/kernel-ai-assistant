@@ -304,7 +304,7 @@ class AboutViewModelTest {
 
         assertTrue(viewModel.uiState.value.exportState is ExportState.Ready)
         val content = exportContent()
-        assertTrue(content.contains("Recent Jandal events"))
+        assertTrue(content.contains("Recent VIER events"))
         assertTrue(content.contains("service generation_fg outcome=REFUSED held=false"))
         assertTrue(content.contains("No recent process exit records found."))
         assertTrue(content.contains("No current-process logcat captured"))
@@ -605,7 +605,7 @@ class AboutViewModelTest {
         )
 
         val content = exportContent()
-        assertTrue(content.contains("Jandal diagnostic export"))
+        assertTrue(content.contains("VIER diagnostic export"))
         assertTrue(content.contains("Version: 0.1.0"))
         assertTrue(content.contains("Version code: 2916"))
         assertTrue(content.contains("Build type: release"))

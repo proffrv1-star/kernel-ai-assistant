@@ -161,7 +161,7 @@ internal fun AboutYouCard(
             )
             if (!prompt.modelReady) {
                 Text(
-                    text = "Available once Jandal's model is ready.",
+                    text = "Available once VIER's model is ready.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.testTag("about_you_not_ready"),

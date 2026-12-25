@@ -306,7 +306,7 @@ class AboutViewModel @Inject constructor(
         }
 
         return buildString {
-            appendLine("Jandal diagnostic export")
+            appendLine("VIER diagnostic export")
             appendLine()
             appendLine("App/build information")
             appendLine("---------------------")

@@ -28,7 +28,7 @@ class HomeScreenSectionTest {
     fun showsAllThreeRowsWithTheirTitles() {
         setSection(PinResult.Requested)
 
-        composeTestRule.onNodeWithText("Add Jandal widget").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Add VIER widget").assertIsDisplayed()
         composeTestRule.onNodeWithText("Add Lists widget").assertIsDisplayed()
         composeTestRule.onNodeWithText("Add Lists shortcut").assertIsDisplayed()
     }

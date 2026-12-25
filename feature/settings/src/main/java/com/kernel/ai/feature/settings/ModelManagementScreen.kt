@@ -281,7 +281,7 @@ fun ModelManagementScreen(
 
             item {
                 Text(
-                    text = "Half a Jandal is the default: still Kiwi, but less likely to force slang or extra NZ context into ordinary chat.",
+                    text = "Balanced personality is the default: clear and warm, with fewer cultural references in ordinary chat.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(16.dp),
@@ -321,8 +321,8 @@ private fun voiceStatusText(status: VoiceSectionStatus): String = when (status) 
 }
 
 private fun modeTitle(mode: PersonaMode): String = when (mode) {
-    PersonaMode.FULL -> "Full Jandal"
-    PersonaMode.HALF -> "Half a Jandal"
+    PersonaMode.FULL -> "Full personality"
+    PersonaMode.HALF -> "Balanced personality"
     PersonaMode.BORING -> "Boring AI Mode"
 }
 

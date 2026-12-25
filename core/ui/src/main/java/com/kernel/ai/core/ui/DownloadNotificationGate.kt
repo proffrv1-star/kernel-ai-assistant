@@ -72,11 +72,11 @@ fun rememberDownloadNotificationGate(onProceed: (pendingId: String?) -> Unit): (
                 showReason = false
                 proceed()
             },
-            title = { Text("Show download progress?") },
+            title = { Text("Показывать ход загрузки?") },
             text = {
                 Text(
-                    "Jandal can show a notification while models download, so you can see progress " +
-                        "from anywhere. Downloads continue either way.",
+                    "VIER может показывать уведомление о загрузке моделей, чтобы вы могли видеть ход загрузки " +
+                        "в любое время. Загрузки продолжатся независимо от разрешения.",
                 )
             },
             confirmButton = {
@@ -84,13 +84,13 @@ fun rememberDownloadNotificationGate(onProceed: (pendingId: String?) -> Unit): (
                     showReason = false
                     requestedAt = System.currentTimeMillis()
                     launcher.launch(NOTIFICATION_PERMISSION)
-                }) { Text("Allow") }
+                }) { Text("Разрешить") }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showReason = false
                     proceed()
-                }) { Text("Not now") }
+                }) { Text("Не сейчас") }
             },
         )
     }

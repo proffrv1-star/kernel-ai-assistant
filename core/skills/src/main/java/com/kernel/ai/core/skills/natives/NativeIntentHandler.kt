@@ -616,7 +616,7 @@ class NativeIntentHandler @Inject constructor(
             is SchedulingResult.ExactAlarmBlocked ->
                 SkillResult.Failure("run_intent", "Exact alarm scheduling is unavailable right now. Please grant exact alarm permission in system settings.")
             is SchedulingResult.NotificationBlocked ->
-                SkillResult.Failure("run_intent", "Notifications are disabled. Jandal needs notification access to alert you. You can enable it in Settings.")
+                SkillResult.Failure("run_intent", "Notifications are disabled. VIER needs notification access to alert you. You can enable it in Settings.")
             is SchedulingResult.SchedulingFailed ->
                 SkillResult.Failure("run_intent", result.message ?: "Could not schedule the alarm.")
         }
@@ -661,7 +661,7 @@ class NativeIntentHandler @Inject constructor(
             is SchedulingResult.ExactAlarmBlocked ->
                 SkillResult.Failure("run_intent", "Exact alarm scheduling is unavailable right now. Please grant exact alarm permission.")
             is SchedulingResult.NotificationBlocked ->
-                SkillResult.Failure("run_intent", "Notifications are disabled. Jandal needs notification access to alert you.")
+                SkillResult.Failure("run_intent", "Notifications are disabled. VIER needs notification access to alert you.")
             is SchedulingResult.SchedulingFailed ->
                 SkillResult.Failure("run_intent", result.message ?: "Could not schedule the timer.")
         }
@@ -1241,18 +1241,18 @@ class NativeIntentHandler @Inject constructor(
             }
             Log.w(TAG, "NativeIntentHandler: Do Not Disturb on not applied: $detail")
             val error = if (after == before) {
-                "Jandal could not turn Do Not Disturb on, so it is unchanged and still off. Open Do Not Disturb settings to change it."
+                "VIER could not turn Do Not Disturb on, so it is unchanged and still off. Open Do Not Disturb settings to change it."
             } else {
-                "Jandal could not turn Do Not Disturb on. Open Do Not Disturb settings to change it."
+                "VIER could not turn Do Not Disturb on. Open Do Not Disturb settings to change it."
             }
             return SkillResult.Failure(skillName, error, technicalDetail = detail)
         }
         if (after == NotificationManager.INTERRUPTION_FILTER_ALL) return SkillResult.Success("Do Not Disturb is off")
         Log.w(TAG, "NativeIntentHandler: Do Not Disturb off not applied: $detail")
         val error = if (after == before) {
-            "Do Not Disturb is still on (${modeLabel(after)}). Jandal can only turn off Do Not Disturb that it turned on itself. Open Do Not Disturb settings to change it."
+            "Do Not Disturb is still on (${modeLabel(after)}). VIER can only turn off Do Not Disturb that it turned on itself. Open Do Not Disturb settings to change it."
         } else {
-            "Jandal turned off its own Do Not Disturb, but another mode or schedule is still keeping it on (${modeLabel(after)}). Open Do Not Disturb settings to change it."
+            "VIER turned off its own Do Not Disturb, but another mode or schedule is still keeping it on (${modeLabel(after)}). Open Do Not Disturb settings to change it."
         }
         return SkillResult.Failure(skillName, error, technicalDetail = detail)
     }

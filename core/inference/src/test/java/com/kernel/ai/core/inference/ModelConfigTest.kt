@@ -1,5 +1,6 @@
 package com.kernel.ai.core.inference
 
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -10,6 +11,19 @@ import org.junit.jupiter.api.Test
  * Run with: ./gradlew :core:inference:testDebugUnitTest --tests "*.ModelConfigTest"
  */
 class ModelConfigTest {
+    @Test
+    fun `all system prompt variants identify VIER without legacy brand greetings`() {
+        val prompts = listOf(
+            DEFAULT_SYSTEM_PROMPT, HALF_JANDAL_SYSTEM_PROMPT, BORING_AI_SYSTEM_PROMPT,
+            MINIMAL_SYSTEM_PROMPT, BORING_MINIMAL_SYSTEM_PROMPT,
+        )
+        for (prompt in prompts) {
+            assertTrue(prompt.startsWith("You are VIER —"))
+            assertFalse(prompt.contains("Jandal", ignoreCase = true))
+            assertFalse(prompt.contains("Kia ora", ignoreCase = true))
+        }
+    }
+
     @Test
     fun `ModelConfig enables speculative decoding by default`() {
         assertTrue(ModelConfig(modelPath = "model.litertlm").speculativeDecodingEnabled)

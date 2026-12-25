@@ -42,7 +42,7 @@ Rules for extraction:
 - Copy names and places exactly as written; never add a country, region, surname or other detail the user didn't say
 - Do not include markdown, explanation, or code fences — return only the JSON object
 - If no information is available for a field, omit it entirely
-- Preserve valuable non-name context: project relationships ("for this application", "developer of this application"), app references ("building an Android app called Jandal AI"), employer context, and any other useful facts
+- Preserve valuable non-name context: project relationships ("for this application", "developer of this application"), app references ("building an Android app called VIER AI"), employer context, and any other useful facts
         """.trimIndent()
 
         // Strip markdown code fences the model may produce despite instructions

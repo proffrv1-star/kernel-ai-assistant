@@ -318,7 +318,7 @@ data class SharedCollectionPackageFile(
         fun decode(raw: String): SharedCollectionPackageFile {
             val lines = raw.trim().split('\n').map { it.trim() }
             if (lines.size != RECORD_COUNT + 1 || lines[0] != FILE_FORMAT_VERSION.toString()) {
-                fail(ListPackageFailure.MALFORMED, "Not a Jandal shared list package")
+                fail(ListPackageFailure.MALFORMED, "Not a VIER shared list package")
             }
             val records = lines.drop(1)
             val inviteRecord = records.firstOrNull { it.startsWith(SharedCollectionInvite.RECORD) }

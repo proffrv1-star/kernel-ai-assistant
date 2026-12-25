@@ -3554,7 +3554,7 @@ class ChatViewModelVoiceTest {
             conversationRepository.addMessage(
                 "conv-existing",
                 "assistant",
-                "I couldn't finish that in the background. Ask me again with Jandal open.",
+                "I couldn't finish that in the background. Ask me again with VIER open.",
                 any(),
                 any(), any()
             )
@@ -3562,7 +3562,7 @@ class ChatViewModelVoiceTest {
         assertTrue(streamedChunks.joinToString(" ") { it.first }.contains("couldn't finish that in the background"))
         verify(exactly = 0) { InferenceGenerationService.endVoiceHandoff(turnHandoffSeq) }
 
-        voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStarted("I couldn't finish that in the background. Ask me again with Jandal open."))
+        voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStarted("I couldn't finish that in the background. Ask me again with VIER open."))
         voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStopped)
         advanceUntilIdle()
         verify(exactly = 1) { InferenceGenerationService.endVoiceHandoff(turnHandoffSeq) }

@@ -46,10 +46,10 @@ internal fun formatConversationForClipboard(
                 blocks += formatToolCallForClipboard(msg.toolCall)
             }
             if (blocks.isEmpty()) {
-                "Jandal: ${stripMarkdownForClipboard(msg.content)}"
+                "VIER: ${stripMarkdownForClipboard(msg.content)}"
             } else {
                 buildString {
-                    append("Jandal:")
+                    append("VIER:")
                     blocks.forEach { append('\n').append(it) }
                     if (msg.content.isNotBlank()) {
                         append('\n').append(stripMarkdownForClipboard(msg.content))

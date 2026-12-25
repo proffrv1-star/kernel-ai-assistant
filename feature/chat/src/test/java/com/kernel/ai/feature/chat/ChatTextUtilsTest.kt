@@ -2233,14 +2233,14 @@ class ChatTextUtilsTest {
                 assistant("hi there", thinking = "secret", tool = null),
             )
             val result = formatConversationForClipboard(messages, includeThinking = false, includeToolCalls = false)
-            assertEquals("You: hello\nJandal: hi there", result)
+            assertEquals("You: hello\nVIER: hi there", result)
         }
 
         @Test
         fun `includes thinking block when enabled`() {
             val messages = listOf(assistant("answer", thinking = "my reasoning"))
             val result = formatConversationForClipboard(messages, includeThinking = true, includeToolCalls = false)
-            assertEquals("Jandal:\n[Thinking]\nmy reasoning\n[End Thinking]\nanswer", result)
+            assertEquals("VIER:\n[Thinking]\nmy reasoning\n[End Thinking]\nanswer", result)
         }
 
         @Test
@@ -2254,7 +2254,7 @@ class ChatTextUtilsTest {
             val messages = listOf(assistant("here you go", tool = tool))
             val result = formatConversationForClipboard(messages, includeThinking = false, includeToolCalls = true)
             assertEquals(
-                "Jandal:\n[Tool Call: search_memory — success]\n" +
+                "VIER:\n[Tool Call: search_memory — success]\n" +
                     "Request: {\"query\":\"x\"}\nResult: found it\n[End Tool Call]\nhere you go",
                 result,
             )
@@ -2264,7 +2264,7 @@ class ChatTextUtilsTest {
         fun `thinking not included when flag off`() {
             val messages = listOf(assistant("answer", thinking = "hidden"))
             val result = formatConversationForClipboard(messages, includeThinking = false, includeToolCalls = false)
-            assertEquals("Jandal: answer", result)
+            assertEquals("VIER: answer", result)
         }
 
         @Test

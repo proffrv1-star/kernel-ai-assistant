@@ -154,7 +154,7 @@ fun ToolsLearnScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Learn what Jandal can do") },
+                title = { Text("Learn what VIER can do") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("back_from_tools_learn")) {
                         Icon(

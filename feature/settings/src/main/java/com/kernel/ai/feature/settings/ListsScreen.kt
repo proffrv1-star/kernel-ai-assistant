@@ -150,7 +150,7 @@ fun ListsScreen(
     val handleExportJandalFile: (ListNameEntity) -> Unit = { entity ->
         scope.launch {
             runCatching { viewModel.exportPackageIntent(entity.id) }
-                .onSuccess { context.startActivity(Intent.createChooser(it, "Export Jandal file")) }
+                .onSuccess { context.startActivity(Intent.createChooser(it, "Export VIER file")) }
                 .onFailure { snackbarHostState.showSnackbar("Could not export this list") }
         }
     }
@@ -392,7 +392,7 @@ fun ListsScreen(
                     if (!showArchived && listEntities.isEmpty()) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Tap + to create a list, or ask Jandal — e.g. \"Add milk to my shopping list\".",
+                            text = "Tap + to create a list, or ask VIER — e.g. \"Add milk to my shopping list\".",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -941,7 +941,7 @@ private fun SortFilterMenu(
             modifier = Modifier.testTag("lists_add_home_widget"),
         )
         DropdownMenuItem(
-            text = { Text("Import Jandal file") },
+            text = { Text("Import VIER file") },
             leadingIcon = { Icon(Icons.Default.Download, contentDescription = null) },
             onClick = { onDismiss(); onImportSharedList() },
             modifier = Modifier.testTag("lists_import_shared_list"),

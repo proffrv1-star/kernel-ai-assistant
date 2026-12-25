@@ -769,7 +769,7 @@ fun ChatScreen(
                         "Android will not show the Location permission prompt. Open system settings to allow local weather, " +
                             "or ask for weather in a named place instead."
                     } else {
-                        "Jandal can use approximate location to answer weather questions for where you are now. " +
+                        "VIER can use approximate location to answer weather questions for where you are now. " +
                             "You can also type a place instead."
                     },
                     actions = if (weatherState.isPermanentlyDenied) {
@@ -1006,7 +1006,7 @@ private fun ChatContent(
             TopAppBar(
                 title = {
                     Text(
-                        text = state.conversationTitle ?: "Jandal",
+                        text = state.conversationTitle ?: "VIER",
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -2114,7 +2114,7 @@ private fun InputBar(
                             draftValue = newValue
                             onTextChanged(newValue.text)
                         },
-                        placeholder = { Text("Message Jandal…") },
+                        placeholder = { Text("Message VIER…") },
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 5,
                         shape = RoundedCornerShape(12.dp),
@@ -2306,7 +2306,7 @@ private fun EmptyConversationHint(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.displayMedium,
             )
             Text(
-                text = "Kia ora. What can I do for ya?",
+                text = "Hello. How can I help?",
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(top = 8.dp),
             )
@@ -2453,7 +2453,7 @@ internal fun OnboardingContent(
         ) {
             Text(text = "🩴", style = MaterialTheme.typography.displayLarge)
             Text(
-                text = "Kia ora, welcome to Jandal",
+                text = "Welcome to VIER",
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(top = 16.dp),
             )
@@ -2468,7 +2468,7 @@ internal fun OnboardingContent(
                         modifier = Modifier.padding(top = 12.dp),
                     )
                     Text(
-                        text = "Chat needs a conversation model before you can start talking to Jandal.",
+                        text = "Chat needs a conversation model before you can start talking to VIER.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,

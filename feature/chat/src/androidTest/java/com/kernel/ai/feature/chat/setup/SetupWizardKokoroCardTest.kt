@@ -138,7 +138,7 @@ class SetupWizardKokoroCardTest {
     private companion object {
         val EMMA_ROW = "${KokoroVoice.EMMA.displayName}: ${KokoroVoice.EMMA.description}"
         val HEART_ROW = "${KokoroVoice.HEART.displayName}: ${KokoroVoice.HEART.description}"
-        val SAMPLE = "Hear a sample of ${VoiceOutputCopy.title(VoiceOutputEngine.KokoroExperimental)}"
-        const val STAYS_LINE = "Your current voice stays until the check passes."
+        val SAMPLE = "Послушать образец: ${VoiceOutputCopy.title(VoiceOutputEngine.KokoroExperimental)}"
+        const val STAYS_LINE = "Текущий голос будет использоваться до успешной проверки."
     }
 }

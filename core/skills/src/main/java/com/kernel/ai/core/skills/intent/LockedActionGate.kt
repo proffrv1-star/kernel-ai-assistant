@@ -502,7 +502,7 @@ object LockedActionGate {
 object LockedActionReplies {
     const val CANCELLED = "Okay, I won't do that."
     const val FAILED = "Sorry, I couldn't do that."
-    const val OPEN_CHAT = "Open Jandal chat to confirm that."
+    const val OPEN_CHAT = "Open VIER chat to confirm that."
     /** A yes after the held question lapsed or was cancelled (#2837): nothing ran, so the reply says so. */
     const val LAPSED = "That request timed out, so I didn't do it. Ask me again."
 }

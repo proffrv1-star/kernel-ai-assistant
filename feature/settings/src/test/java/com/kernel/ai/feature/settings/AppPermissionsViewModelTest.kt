@@ -103,7 +103,7 @@ class AppPermissionsViewModelTest {
         val vm = createViewModel()
         val perms = vm.uiState.value.permissions
         assertEquals("Hands-free calling", perms.first { it.label == "Phone" }.description)
-        assertEquals("Voice input for Quick Actions and Hey Jandal", perms.first { it.label == "Microphone" }.description)
+        assertEquals("Voice input for Quick Actions and voice activation", perms.first { it.label == "Microphone" }.description)
         assertEquals("Alarms, timers, and download notifications", perms.first { it.label == "Notifications" }.description)
         assertEquals("Local weather", perms.first { it.label == "Location" }.description)
         assertEquals("Contact lookup for calls, SMS, and email", perms.first { it.label == "Contacts" }.description)

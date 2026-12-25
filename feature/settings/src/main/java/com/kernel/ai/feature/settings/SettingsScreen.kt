@@ -117,8 +117,8 @@ fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onNavigateToSetupWizard() },
-                headlineContent = { Text("Set up Jandal again") },
-                supportingContent = { Text("How Jandal works and download options") },
+                headlineContent = { Text("Set up VIER again") },
+                supportingContent = { Text("How VIER works and download options") },
                 leadingContent = { Icon(Icons.Default.Info, contentDescription = null) },
             )
             HorizontalDivider()
@@ -200,7 +200,7 @@ fun SettingsScreen(
                     .fillMaxWidth()
                     .clickable { onNavigateToUserProfile() },
                 headlineContent = { Text("User Profile") },
-                supportingContent = { Text("Tell Jandal about yourself") },
+                supportingContent = { Text("Tell VIER about yourself") },
                 leadingContent = { Icon(Icons.Default.Person, contentDescription = null) },
                 trailingContent = { Icon(Icons.Default.ChevronRight, contentDescription = null) },
             )

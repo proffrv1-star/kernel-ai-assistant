@@ -154,7 +154,7 @@ internal fun ListRowOverflowMenu(
             modifier = Modifier.testTag("lists_row_copy"),
         )
         DropdownMenuItem(
-            text = { Text("Export Jandal file") },
+            text = { Text("Export VIER file") },
             onClick = { onDismiss(); onExport() },
             modifier = Modifier.testTag("lists_row_export"),
         )

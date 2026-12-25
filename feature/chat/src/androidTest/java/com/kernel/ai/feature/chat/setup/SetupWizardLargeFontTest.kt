@@ -45,7 +45,7 @@ import org.junit.Test
  * so cannot show content pushed outside the window. Each button must be at least 48 dp tall and lie inside the
  * forced window (a box of the forced size at the root origin). In pinned portrait the content container must end
  * above the footer, the last item of each step must be fully visible above the footer once scrolled to the end, and
- * the "More below" hint must show while content is hidden. In compact landscape the whole page scrolls, so each
+ * the "Ещё ниже" hint must show while content is hidden. In compact landscape the whole page scrolls, so each
  * button is scrolled into view first.
  */
 @OptIn(ExperimentalTestApi::class)
@@ -62,8 +62,8 @@ class SetupWizardLargeFontTest {
         setWizard(step = SetupStep.HOW_IT_WORKS, size = PORTRAIT)
 
         composeRule.onNodeWithTag(SETUP_WIZARD_CONTENT_TAG)
-            .performScrollToNode(hasText("Chat needs a one-time download", substring = true))
-        val paragraph = composeRule.onNodeWithText("Chat needs a one-time download", substring = true)
+            .performScrollToNode(hasText("Для чата нужно один раз загрузить модель", substring = true))
+        val paragraph = composeRule.onNodeWithText("Для чата нужно один раз загрузить модель", substring = true)
         paragraph.assertIsDisplayed()
         assertInside(paragraph.unclippedBounds(), contentBounds())
     }
@@ -72,7 +72,7 @@ class SetupWizardLargeFontTest {
     fun step1ButtonsReachableAtLargeFontPortrait() {
         setWizard(step = SetupStep.HOW_IT_WORKS, size = PORTRAIT)
 
-        assertButtonsReachable(primary = "Continue", skip = "Skip setup", back = "Exit", size = PORTRAIT, compact = false)
+        assertButtonsReachable(primary = "Продолжить", skip = "Пропустить настройку", back = "Выйти", size = PORTRAIT, compact = false)
     }
 
     @Test
@@ -80,25 +80,25 @@ class SetupWizardLargeFontTest {
         setWizard(step = SetupStep.DOWNLOAD, size = PORTRAIT)
 
         composeRule.onNodeWithTag(SETUP_WIZARD_CONTENT_TAG)
-            .performScrollToNode(hasText("Wi-Fi or mobile data"))
-        val option = composeRule.onNodeWithText("Wi-Fi or mobile data")
+            .performScrollToNode(hasText("Wi-Fi или мобильная сеть"))
+        val option = composeRule.onNodeWithText("Wi-Fi или мобильная сеть")
         option.assertIsDisplayed()
         assertInside(option.unclippedBounds(), contentBounds())
-        assertButtonsReachable(primary = "Continue", skip = "Skip setup", size = PORTRAIT, compact = false)
+        assertButtonsReachable(primary = "Продолжить", skip = "Пропустить настройку", size = PORTRAIT, compact = false)
     }
 
     @Test
     fun step2ButtonsReachableAtLargeFontLandscape() {
         setWizard(step = SetupStep.DOWNLOAD, size = LANDSCAPE)
 
-        assertButtonsReachable(primary = "Continue", skip = "Skip setup", size = LANDSCAPE, compact = true)
+        assertButtonsReachable(primary = "Продолжить", skip = "Пропустить настройку", size = LANDSCAPE, compact = true)
     }
 
     @Test
     fun step2WithNothingLeftShowsAlreadyDownloaded() {
         setWizard(step = SetupStep.DOWNLOAD, size = PORTRAIT)
 
-        composeRule.onNodeWithText("Already downloaded", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("Уже загружено", substring = true).assertIsDisplayed()
         assertTrue(
             "About 0 B must never be shown",
             composeRule.onAllNodesWithText("About 0 B", substring = true).fetchSemanticsNodes().isEmpty(),
@@ -108,33 +108,33 @@ class SetupWizardLargeFontTest {
     @Test
     fun voiceStepButtonsReachableAtLargeFontPortrait() {
         setWizard(SetupStep.VOICE, PORTRAIT)
-        assertButtonsReachable(primary = "Continue", skip = "Skip setup", size = PORTRAIT, compact = false)
+        assertButtonsReachable(primary = "Продолжить", skip = "Пропустить настройку", size = PORTRAIT, compact = false)
     }
 
     @Test
     fun voiceStepButtonsReachableAtLargeFontLandscape() {
         setWizard(SetupStep.VOICE, LANDSCAPE)
-        assertButtonsReachable(primary = "Continue", skip = "Skip setup", size = LANDSCAPE, compact = true)
+        assertButtonsReachable(primary = "Продолжить", skip = "Пропустить настройку", size = LANDSCAPE, compact = true)
     }
 
     @Test
     fun makeJandalYoursButtonsReachableAtLargeFontPortrait() {
         setWizard(SetupStep.MAKE_JANDAL_YOURS, PORTRAIT)
-        assertButtonsReachable(primary = "Finish", skip = "Skip these", size = PORTRAIT, compact = false)
+        assertButtonsReachable(primary = "Завершить", skip = "Пропустить", size = PORTRAIT, compact = false)
     }
 
     @Test
     fun makeJandalYoursButtonsReachableAtLargeFontLandscape() {
         setWizard(SetupStep.MAKE_JANDAL_YOURS, LANDSCAPE)
-        assertButtonsReachable(primary = "Finish", skip = "Skip these", size = LANDSCAPE, compact = true)
+        assertButtonsReachable(primary = "Завершить", skip = "Пропустить", size = LANDSCAPE, compact = true)
     }
 
     @Test
     fun makeJandalYoursLastRowScrollsIntoViewAtLargeFont() {
         setWizard(SetupStep.MAKE_JANDAL_YOURS, PORTRAIT)
         composeRule.onNodeWithTag(SETUP_WIZARD_CONTENT_TAG)
-            .performScrollToNode(hasText("Alarms and timers"))
-        val row = composeRule.onNodeWithText("Alarms and timers", useUnmergedTree = true)
+            .performScrollToNode(hasText("Будильники и таймеры"))
+        val row = composeRule.onNodeWithText("Будильники и таймеры", useUnmergedTree = true)
         row.assertIsDisplayed()
         assertInside(row.unclippedBounds(), contentBounds())
     }
@@ -143,19 +143,19 @@ class SetupWizardLargeFontTest {
     fun makeJandalYoursTallestStateButtonsReachableAtLargeFontPortrait() {
         setWizard(SetupStep.MAKE_JANDAL_YOURS, PORTRAIT, tallMakeYours = true)
         composeRule.onNodeWithTag(SETUP_WIZARD_CONTENT_TAG)
-            .performScrollToNode(hasText("Alarms and timers"))
-        assertButtonsReachable(primary = "Finish", skip = "Skip these", size = PORTRAIT, compact = false)
+            .performScrollToNode(hasText("Будильники и таймеры"))
+        assertButtonsReachable(primary = "Завершить", skip = "Пропустить", size = PORTRAIT, compact = false)
     }
 
     @Test
     fun makeJandalYoursTallestStateButtonsReachableAtLargeFontLandscape() {
         setWizard(SetupStep.MAKE_JANDAL_YOURS, LANDSCAPE, tallMakeYours = true)
         composeRule.onNodeWithTag(SETUP_WIZARD_CONTENT_TAG)
-            .performScrollToNode(hasText("Alarms and timers"))
-        assertButtonsReachable(primary = "Finish", skip = "Skip these", size = LANDSCAPE, compact = true)
+            .performScrollToNode(hasText("Будильники и таймеры"))
+        assertButtonsReachable(primary = "Завершить", skip = "Пропустить", size = LANDSCAPE, compact = true)
     }
 
-    // ── Last item above the footer, "More below" and scroll reset (#1936, #1929) ──
+    // ── Last item above the footer, "Ещё ниже" and scroll reset (#1936, #1929) ──
 
     // The third welcome row has scrolled out of view by the end of the scroll. The last item is the Terms of Use
     // link under the checkbox, the last child of the content.
@@ -175,15 +175,15 @@ class SetupWizardLargeFontTest {
     fun lastItemFullyVisibleAboveFooter_makeJandalYours() =
         assertLastItemAboveFooter(SetupStep.MAKE_JANDAL_YOURS, tallMakeYours = true)
 
-    /** Needs access is the widest chip; the title must stay on one line, with the chip moving under it if needed. */
+    /** The translated title may wrap at large font, but it must never be clipped. */
     @Test
-    fun heyJandalTitleStaysOnOneLineWithNeedsAccessAtLargeFont() {
+    fun voiceActivationTitleDoesNotOverflowAtLargeFont() {
         setWizard(SetupStep.MAKE_JANDAL_YOURS, PORTRAIT, tallMakeYours = true)
 
-        val title = composeRule.onNode(hasText("Hey Jandal"), useUnmergedTree = true).fetchSemanticsNode()
+        val title = composeRule.onNode(hasText("Голосовая активация"), useUnmergedTree = true).fetchSemanticsNode()
         val layouts = mutableListOf<TextLayoutResult>()
         title.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
-        assertTrue("Hey Jandal must lay out on one line, got ${layouts.firstOrNull()?.lineCount}", layouts.single().lineCount == 1)
+        assertTrue("Voice activation title must not be clipped", !layouts.single().hasVisualOverflow)
     }
 
     @Test
@@ -202,7 +202,7 @@ class SetupWizardLargeFontTest {
         state.value = wizardState(SetupStep.DOWNLOAD, tallMakeYours = true)
         composeRule.waitForIdle()
 
-        val heading = composeRule.onNodeWithText("Download Jandal's models")
+        val heading = composeRule.onNodeWithText("Загрузка моделей VIER")
         heading.assertIsDisplayed()
         val top = heading.unclippedBounds().top
         val contentTop = contentBounds().top
@@ -259,7 +259,7 @@ class SetupWizardLargeFontTest {
      * the scrolling content must end at or above the footer's top. Compact layout: scroll each button into view
      * first, since the whole page scrolls and the content container includes the buttons.
      */
-    private fun assertButtonsReachable(primary: String, skip: String, size: DpSize, compact: Boolean, back: String = "Back") {
+    private fun assertButtonsReachable(primary: String, skip: String, size: DpSize, compact: Boolean, back: String = "Назад") {
         val window = Rect(0f, 0f, size.width.value * layoutDensity, size.height.value * layoutDensity)
         if (!compact) {
             val content = contentBounds()
@@ -329,7 +329,7 @@ class SetupWizardLargeFontTest {
             VoiceOutputEngine.InflectMicroExperimental to 0L,
         ),
         heyJandalExtraBytes = 0L,
-        // A download still needed: the taller "Chat needs a one-time download" + size welcome row.
+        // A download still needed: the taller "Для чата нужно один раз загрузить модель" + size welcome row.
         welcomeTotalBytes = KernelModel.GEMMA_4_E4B.approxSizeBytes,
     )
 

@@ -1,15 +1,15 @@
 package com.kernel.ai.core.voice
 
-/** Copy for the "Use online speech recognition" switch, shared by setup and Settings > Voice (#1936, #1937). */
+/** Copy for the "Распознавать речь через интернет" switch, shared by setup and Settings > Voice (#1936, #1937). */
 object OnlineSpeechCopy {
-    const val TITLE = "Use online speech recognition"
-    const val LINE = "Sends your voice to your phone's speech service (usually Google)."
+    const val TITLE = "Распознавать речь через интернет"
+    const val LINE = "Передаёт ваш голос сервису распознавания речи телефона (обычно Google)."
     const val EXPLANATION =
-        "Off: voice input never leaves this phone. On: Jandal uses Android speech recognition, which is " +
-            "usually more accurate. When your phone's on-device recognition is confirmed ready for your " +
-            "language, voice commands use it first and retry with your phone's speech service (usually Google) " +
-            "if that fails. Otherwise, and for Hey Jandal and alarm commands, Jandal uses that service straight " +
-            "away. That service may send your audio off the phone."
+        "Выключено: голосовой ввод остаётся на телефоне. Включено: VIER использует распознавание речи Android, которое " +
+            "обычно точнее. Если локальное распознавание для вашего " +
+            "языка доступно, сначала используется оно, а при неудаче — сервис распознавания телефона (обычно Google). " +
+            "В остальных случаях, а также для голосовой активации и команд будильника, VIER сразу " +
+            "использует этот сервис. Он может передавать аудио за пределы телефона."
 }
 
 /**
