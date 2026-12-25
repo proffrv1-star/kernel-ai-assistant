@@ -125,7 +125,7 @@ internal const val SETUP_MORE_BELOW_TAG = "setup_wizard_more_below"
 private val COMPACT_HEIGHT = 480.dp
 
 /**
- * Button callbacks of the Make Jandal yours step (#1855 part 3). Each one runs only on a tap. The screen decides
+ * Button callbacks of the Make VIER yours step (#1855 part 3). Each one runs only on a tap. The screen decides
  * which system prompt or page to open; the view model records choices and reads state.
  */
 data class MakeYoursActions(
@@ -139,7 +139,7 @@ data class MakeYoursActions(
 
 /**
  * First-run setup wizard (#1855). Step 1 explains how Jandal works; step 2 chooses speech input and output;
- * step 3 is download consent; step 4 is optional Make Jandal yours rows. [onExit] leaves without completing
+ * step 3 is download consent; step 4 is optional Make VIER yours rows. [onExit] leaves without completing
  * (back on the first step); [onDone] runs after finishing or skipping.
  */
 @Composable
@@ -569,7 +569,7 @@ private fun VoiceStep(
     DisposableEffect(player) { onDispose { player.release() } }
 
     StepHeading(
-        title = "How should Jandal hear and talk to you?",
+        title = "How should VIER hear and talk to you?",
         subtitle = "Nothing downloads until the last step.",
     )
     SectionLabel(text = "Listening", icon = Icons.Outlined.Mic)
@@ -761,7 +761,7 @@ private fun DownloadStep(
     val rows = downloadRows(state.plannedModels, state.plannedVoices)
     val totalBytes = rows.sumOf { it.bytes }
     StepHeading(
-        title = "Download Jandal's models",
+        title = "Download VIER's models",
         subtitle = "A one-time download. Timers, weather and lists work while it runs.",
     )
     Surface(
@@ -865,7 +865,7 @@ private fun DownloadRowKind.icon(): ImageVector = when (this) {
 }
 
 /**
- * Optional Make Jandal yours step (#1855 part 3). Each card shows a live status read from the phone. Nothing here
+ * Optional Make VIER yours step (#1855 part 3). Each card shows a live status read from the phone. Nothing here
  * requests a permission or opens a page until its button is tapped.
  */
 @Composable
@@ -876,7 +876,7 @@ private fun MakeYoursStep(state: SetupWizardUiState, actions: MakeYoursActions) 
     val exactStatus = MakeYoursRows.exactAlarm(platform)
 
     StepHeading(
-        title = "Make Jandal yours",
+        title = "Make VIER yours",
         subtitle = "All optional. Change any of these later in Settings.",
     )
     HeyJandalCard(state, actions)
@@ -885,7 +885,7 @@ private fun MakeYoursStep(state: SetupWizardUiState, actions: MakeYoursActions) 
         icon = Icons.Outlined.AutoAwesome,
         title = "Default assistant",
         status = assistantStatus.toChipStatus(),
-        description = "Opens Jandal from your phone's assistant button or gesture. With this on, Hey Jandal also opens with the screen off or locked.",
+        description = "Opens VIER from your phone's assistant button or gesture. With this on, voice activation also opens with the screen off or locked.",
         primary = CardAction("Open settings", actions.onOpenDefaultAssistant)
             .takeIf { assistantStatus == MakeYoursStatus.Off },
         secondary = CardAction("Change", actions.onOpenDefaultAssistant)
@@ -923,22 +923,22 @@ private fun MakeYoursStatus.toChipStatus(): ChipStatus = when (this) {
 
 /** Why? text for a card: today's inline reason, plus the status note that row showed. */
 private fun defaultAssistantWhy(status: MakeYoursStatus): String = listOfNotNull(
-    "Makes Jandal the app that opens when you use your phone's assistant button or gesture. " +
-        "Hey Jandal listens most reliably with this set. Pick Jandal AI on the system page, then come back. " +
+    "Makes VIER the app that opens when you use your phone's assistant button or gesture. " +
+        "Voice activation works most reliably with this set. The wake phrase model still needs retraining for Тор and Китти. Pick VIER on the system page, then come back. " +
         "This row updates by itself.",
     "This phone has no default assistant setting.".takeIf { status == MakeYoursStatus.NotAvailable },
 ).joinToString(" ")
 
 private fun notificationsWhy(status: MakeYoursStatus): String = listOfNotNull(
-    "Lets Jandal show download progress, alarms and reminders. Downloads keep going either way.",
-    "If Android won't ask again, Jandal opens App info so you can turn it on there.".takeIf {
+    "Lets VIER show download progress, alarms and reminders. Downloads keep going either way.",
+    "If Android won't ask again, VIER opens App info so you can turn it on there.".takeIf {
         status == MakeYoursStatus.Off
     },
 ).joinToString(" ")
 
 private fun exactAlarmWhy(status: MakeYoursStatus): String = listOfNotNull(
     "So timers ring on time. Without this, Android can delay them.",
-    "Open Alarms & reminders, find Jandal AI, and turn on Allow. Then come back. This row updates by itself."
+    "Open Alarms & reminders, find VIER, and turn on Allow. Then come back. This row updates by itself."
         .takeIf { status == MakeYoursStatus.Off },
 ).joinToString(" ")
 
@@ -957,7 +957,7 @@ private fun HeyJandalCard(state: SetupWizardUiState, actions: MakeYoursActions) 
     SettingCard(
         id = "hey_jandal",
         icon = Icons.Outlined.Mic,
-        title = "Hey Jandal",
+        title = "Voice activation",
         status = card.status,
         description = card.description,
         caveat = card.caveat,
