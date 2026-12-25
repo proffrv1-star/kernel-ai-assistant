@@ -146,7 +146,7 @@ internal val welcomeExamplePrompts: List<WelcomeExamplePrompt> = listOf(
     WelcomeExamplePrompt("What's the weather?", needsAssistantFiles = false),
     WelcomeExamplePrompt("Add milk to my shopping list", needsAssistantFiles = false),
     WelcomeExamplePrompt("Set a 5 minute timer", needsAssistantFiles = false),
-    WelcomeExamplePrompt("Tell me a kiwi fact", needsAssistantFiles = true),
+    WelcomeExamplePrompt("Tell me an interesting fact", needsAssistantFiles = true),
 )
 
 /** Prompts that work in [download]. Until the assistant can chat, only quick-intent prompts are offered. */
@@ -203,7 +203,7 @@ internal fun ChatsWelcome(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Kia ora, I'm Jandal",
+            text = "Hello, I'm VIER",
             style = MaterialTheme.typography.headlineSmall,
             textAlign = TextAlign.Center,
             modifier = Modifier.semantics { heading() },
@@ -240,7 +240,7 @@ internal fun ChatsWelcome(
                 if (download.waitingForWifi) {
                     DownloadCard(
                         title = "Waiting for Wi-Fi",
-                        body = "Jandal can chat now. A better version (about ${formatBytesShort(download.model.approxSizeBytes)}) " +
+                        body = "VIER can chat now. A better version (about ${formatBytesShort(download.model.approxSizeBytes)}) " +
                             "downloads when Wi-Fi is available. Use mobile data changes the setting for all downloads.",
                         progress = null,
                         actionLabel = "Use mobile data",
@@ -248,8 +248,8 @@ internal fun ChatsWelcome(
                     )
                 } else {
                     DownloadCard(
-                        title = "Getting a better Jandal",
-                        body = "Jandal can chat now. A better version (about ${formatBytesShort(download.model.approxSizeBytes)}) " +
+                        title = "Getting a better VIER",
+                        body = "VIER can chat now. A better version (about ${formatBytesShort(download.model.approxSizeBytes)}) " +
                             "is downloading. Keep Wi-Fi on until it finishes.",
                         progress = download.progress,
                     )
@@ -258,7 +258,7 @@ internal fun ChatsWelcome(
                 if (download.waitingForWifi) {
                     DownloadCard(
                         title = "Waiting for Wi-Fi",
-                        body = "Jandal will download about ${formatBytesShort(download.model.approxSizeBytes)} " +
+                        body = "VIER will download about ${formatBytesShort(download.model.approxSizeBytes)} " +
                             "when Wi-Fi is available. Timers, weather and shopping lists already work.",
                         progress = null,
                         actionLabel = "Use mobile data",
@@ -266,19 +266,19 @@ internal fun ChatsWelcome(
                     )
                 } else {
                     DownloadCard(
-                        title = "Getting Jandal ready",
+                        title = "Getting VIER ready",
                         body = "Downloading about ${formatBytesShort(download.model.approxSizeBytes)}. " +
                             "Keep Wi-Fi on until it finishes. Timers, weather and shopping lists already work.",
                         progress = download.progress,
                     )
                 }
             is WelcomeDownload.Waiting -> DownloadCard(
-                title = if (download.failed) "Download failed" else "Getting Jandal ready",
+                title = if (download.failed) "Download failed" else "Getting VIER ready",
                 body = if (download.failed) {
-                    "Jandal couldn't finish downloading about ${formatBytesShort(download.model.approxSizeBytes)}. " +
+                    "VIER couldn't finish downloading about ${formatBytesShort(download.model.approxSizeBytes)}. " +
                         "Check your connection, then try again. Timers, weather and shopping lists already work."
                 } else {
-                    "Jandal needs to download about ${formatBytesShort(download.model.approxSizeBytes)} " +
+                    "VIER needs to download about ${formatBytesShort(download.model.approxSizeBytes)} " +
                         "before it can chat. Keep Wi-Fi on. Timers, weather and shopping lists already work."
                 },
                 progress = null,
@@ -328,7 +328,7 @@ internal fun ChatsWelcome(
                         hint = "Quick things like timers, reminders and weather, without starting a chat.",
                         prominent = true,
                     )
-                    TabHintRow(label = "Chats", hint = "Talk to Jandal in a full conversation.")
+                    TabHintRow(label = "Chats", hint = "Talk to VIER in a full conversation.")
                     TabHintRow(label = "Tools", hint = "Lists, notes, clock, conversions and settings, all in one place.")
                     if (!reopened) {
                         TextButton(
@@ -380,7 +380,7 @@ internal fun SetupWizardResumeCard(onFinishSetup: () -> Unit, modifier: Modifier
             modifier = Modifier.semantics { heading() },
         )
         Text(
-            text = "Finish setup to choose your voice and how Jandal gets its files.",
+            text = "Finish setup to choose your voice and how VIER gets its files.",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -536,9 +536,9 @@ internal fun chatsDownloadBanner(
     if (welcomeState != ChatsEmptyState.Plain || isInSelectionMode || showArchived) return null
     return when (readiness) {
         is ConversationModelReadiness.FallbackPreparing ->
-            downloadBanner("Getting a better Jandal", readiness.downloadingModel, readiness.progress, waitingForWifi)
+            downloadBanner("Getting a better VIER", readiness.downloadingModel, readiness.progress, waitingForWifi)
         is ConversationModelReadiness.Preparing ->
-            downloadBanner("Getting Jandal ready", readiness.downloadingModel, readiness.progress, waitingForWifi)
+            downloadBanner("Getting VIER ready", readiness.downloadingModel, readiness.progress, waitingForWifi)
         else -> null
     }
 }
