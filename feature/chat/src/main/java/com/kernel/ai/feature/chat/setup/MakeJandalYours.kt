@@ -74,7 +74,7 @@ internal object MakeYoursRows {
         extraBytes: Long,
     ): HeyJandalCard {
         val pending = choice != stored
-        val base = "Say \"Hey Jandal\" to start talking, hands-free."
+        val base = "Use voice activation to start talking hands-free."
         val sizeLine = if (extraBytes > 0L) {
             "Adds a ${formatBytesShort(extraBytes)} download. Uses a little battery."
         } else {
@@ -147,8 +147,8 @@ internal object MakeYoursRows {
     private const val STAYS_OFF = "Stays off until this is fixed."
 
     private fun heyJandalWhy(): String =
-        "Say \"Hey Jandal\" and Jandal starts listening, hands-free. Whisper tiny.en verifies the wake phrase. " +
-            "The mic stays on for the wake word, so it uses a little battery. It works most reliably once Jandal is " +
+        "Voice activation starts listening hands-free. The current wake phrase model has not yet been retrained for Тор and Китти. " +
+            "The microphone stays active for wake-word detection, so it uses a little battery. It works most reliably once VIER is " +
             "your default assistant, which is the next row."
 
     /** Default assistant: On when Jandal holds the role; Not available when the phone has no assistant role. */
