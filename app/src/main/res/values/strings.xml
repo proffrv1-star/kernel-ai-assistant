@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- VIER app branding -->
+    <!-- VIER app branding: user-facing identity replaces the upstream Jandal name. -->
     <string name="app_name">VIER</string>
     <string name="speech_stop_title">VIER is speaking</string>
     <string name="speech_stop_action">Stop</string>
