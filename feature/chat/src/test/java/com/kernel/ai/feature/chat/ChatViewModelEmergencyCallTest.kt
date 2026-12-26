@@ -133,7 +133,7 @@ class ChatViewModelEmergencyCallTest : ChatViewModelTestFixture() {
         vm.sendCallForHelpWhileGenerating()
         advanceUntilIdle()
         assertEquals(listOf<String?>("111"), contacts)
-        assertEquals("You: Call 111!\nJandal: Press call to ring 111.", vm.getConversationAsText())
+        assertEquals("You: Call 111!\nVIER: Press call to ring 111.", vm.getConversationAsText())
         verify(exactly = 0) { inferenceEngine.cancelGeneration() }
     }
 
@@ -149,7 +149,7 @@ class ChatViewModelEmergencyCallTest : ChatViewModelTestFixture() {
 
         assertEquals(listOf<String?>("111"), contacts)
         assertEquals(
-            "You: Turn on the torch and call 111\nJandal: Press call to ring 111. I haven't done the rest yet: turn on the torch. Ask me again.",
+            "You: Turn on the torch and call 111\nVIER: Press call to ring 111. I haven't done the rest yet: turn on the torch. Ask me again.",
             vm.getConversationAsText(),
         )
     }

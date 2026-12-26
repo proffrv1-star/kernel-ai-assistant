@@ -170,8 +170,9 @@ class HeyJandalCardTest {
     @Test
     fun `download size is named when extra bytes are needed`() {
         val c = card(stored = false, choice = false, extraBytes = 75_000_000L)
-        assertTrue(c.caveat!!.startsWith("Adds a "))
-        assertTrue(c.caveat!!.endsWith("download. Uses a little battery."))
+        assertTrue(c.caveat!!.startsWith("Дополнительная загрузка: "))
+        assertTrue(c.caveat!!.contains("75 МБ"))
+        assertTrue(c.caveat!!.endsWith("Немного расходует заряд батареи."))
     }
 
     @Test

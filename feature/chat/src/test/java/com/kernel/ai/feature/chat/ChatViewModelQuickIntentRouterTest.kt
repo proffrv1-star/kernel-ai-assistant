@@ -174,7 +174,7 @@ class ChatViewModelQuickIntentRouterTest : ChatViewModelTestFixture() {
         assertEquals(ChatViewModel.WeatherLocationState(), viewModel.weatherLocationState.value)
         val conversation = viewModel.getConversationAsText()
         assertEquals(1, conversation.lines().count { it.startsWith("You:") })
-        assertEquals(0, conversation.lines().count { it.startsWith("Jandal:") })
+        assertEquals(0, conversation.lines().count { it.startsWith("VIER:") })
         assertFalse(conversation.contains("Location access"))
     }
 
@@ -269,7 +269,7 @@ class ChatViewModelQuickIntentRouterTest : ChatViewModelTestFixture() {
         val conversation = viewModel.getConversationAsText()
         assertNull(viewModel.weatherLocationState.value)
         assertEquals(1, conversation.lines().count { it.startsWith("You:") })
-        assertEquals(1, conversation.lines().count { it.startsWith("Jandal:") })
+        assertEquals(1, conversation.lines().count { it.startsWith("VIER:") })
         assertTrue(viewModel.getConversationAsText().contains("partly cloudy"))
     }
 
