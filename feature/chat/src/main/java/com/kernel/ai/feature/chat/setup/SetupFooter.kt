@@ -47,7 +47,7 @@ internal fun SetupFooter(
     onPrimary: () -> Unit,
     onBack: () -> Unit,
     onSkip: () -> Unit,
-    backLabel: String = "Back",
+    backLabel: String = "Назад",
     actionsEnabled: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
@@ -75,7 +75,7 @@ internal fun SetupFooterButtons(
     onPrimary: () -> Unit,
     onBack: () -> Unit,
     onSkip: () -> Unit,
-    backLabel: String = "Back",
+    backLabel: String = "Назад",
     actionsEnabled: Boolean = true,
 ) {
     val accent = JandalTheme.colors.accent
@@ -107,7 +107,7 @@ internal fun SetupFooterButtons(
 
 /**
  * Step content that scrolls above the pinned footer. While more content lies below, a 48 dp fade to the page
- * background and a "More below" hint are drawn over the bottom edge. The overlay takes no touches and has no
+ * background and a "Ещё ниже" hint are drawn over the bottom edge. The overlay takes no touches and has no
  * semantics, so content stays reachable by swiping and TalkBack does not announce it.
  */
 @Composable
@@ -154,7 +154,7 @@ internal fun FadingScrollArea(
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = "More below",
+                        text = "Ещё ниже",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

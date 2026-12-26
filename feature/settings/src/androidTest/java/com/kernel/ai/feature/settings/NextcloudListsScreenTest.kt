@@ -60,7 +60,7 @@ class NextcloudListsScreenTest {
 
         composeTestRule.onNodeWithTag("nextcloud_needs_attention").assertIsDisplayed()
         composeTestRule.onNodeWithTag("nextcloud_needs_attention_reason").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Your Jandal lists are still available on this device.").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Your VIER lists are still available on this device.").assertIsDisplayed()
         composeTestRule.onNodeWithTag("nextcloud_reconnect").assertIsDisplayed()
         composeTestRule.onNodeWithTag("nextcloud_refresh").assertDoesNotExist()
     }
@@ -82,7 +82,7 @@ class NextcloudListsScreenTest {
         show(state = connectedState().copy(authenticationFailed = true))
 
         composeTestRule.onNodeWithText("Nextcloud connection needs attention").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Your Jandal lists are still available on this device.").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Your VIER lists are still available on this device.").assertIsDisplayed()
         composeTestRule.onNodeWithTag("nextcloud_reconnect").assertIsDisplayed()
         composeTestRule.onNodeWithTag("nextcloud_address_field").assertDoesNotExist()
     }
@@ -164,7 +164,7 @@ class NextcloudListsScreenTest {
             onSyncWithNextcloud = { synced = it },
         )
 
-        composeTestRule.onNodeWithText("Add to Jandal").assertIsDisplayed().performClick()
+        composeTestRule.onNodeWithText("Add to VIER").assertIsDisplayed().performClick()
         composeTestRule.onNodeWithText("Sync with Nextcloud").assertIsDisplayed().performClick()
 
         assertEquals("Work tasks", added?.displayName)

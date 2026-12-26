@@ -773,7 +773,7 @@ class ChatViewModelRetryStateMachineTest {
         // The assistant bubble is read from the message list while streaming (uiState is not Ready in this fixture).
         fun recordBubble() {
             val text = viewModel.getConversationAsText()
-            if (text.contains("Jandal: ")) bubbleContents += text.substringAfterLast("Jandal: ")
+            if (text.contains("VIER: ")) bubbleContents += text.substringAfterLast("VIER: ")
         }
         coEvery { inferenceEngine.generate(any()) } returns flow {
             emit(GenerationResult.Token("query_wikipedia("))
@@ -1909,7 +1909,7 @@ class ChatViewModelRetryStateMachineTest {
             val text = firstArg<String>()
             when {
                 text.contains("Run the load_skill native continuation probe.") -> 1_495
-                text.startsWith("You are Jandal") -> 2_400
+                text.startsWith("You are VIER") -> 2_400
                 else -> (text.length / 4).coerceAtLeast(1)
             }
         }

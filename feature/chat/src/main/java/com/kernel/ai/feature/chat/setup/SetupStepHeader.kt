@@ -29,11 +29,11 @@ internal fun SetupStepHeader(step: Int, total: Int = 4, modifier: Modifier = Mod
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clearAndSetSemantics { contentDescription = "Step $step of $total" },
+            .clearAndSetSemantics { contentDescription = "Шаг $step из $total" },
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
-            text = "Step $step of $total",
+            text = "Шаг $step из $total",
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

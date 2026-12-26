@@ -769,7 +769,7 @@ fun ChatScreen(
                         "Android will not show the Location permission prompt. Open system settings to allow local weather, " +
                             "or ask for weather in a named place instead."
                     } else {
-                        "Jandal can use approximate location to answer weather questions for where you are now. " +
+                        "VIER can use approximate location to answer weather questions for where you are now. " +
                             "You can also type a place instead."
                     },
                     actions = if (weatherState.isPermanentlyDenied) {
@@ -1006,7 +1006,7 @@ private fun ChatContent(
             TopAppBar(
                 title = {
                     Text(
-                        text = state.conversationTitle ?: "Jandal",
+                        text = state.conversationTitle ?: "VIER",
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -2114,7 +2114,7 @@ private fun InputBar(
                             draftValue = newValue
                             onTextChanged(newValue.text)
                         },
-                        placeholder = { Text("Message Jandal…") },
+                        placeholder = { Text("Message VIER…") },
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 5,
                         shape = RoundedCornerShape(12.dp),
@@ -2306,7 +2306,7 @@ private fun EmptyConversationHint(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.displayMedium,
             )
             Text(
-                text = "Kia ora. What can I do for ya?",
+                text = "Hello. How can I help?",
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(top = 8.dp),
             )
@@ -2380,7 +2380,7 @@ private fun LoadingContent() {
                 modifier = Modifier.padding(top = 8.dp),
             )
             Text(
-                text = "Still loading the on-device model. This can take a while after sleep or switching apps, so keep this screen open.",
+                text = "Модель ещё запускается. После сна или переключения приложений это может занять время. Оставьте экран открытым.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -2407,7 +2407,7 @@ internal fun ModelInitializationFailedContent(
             modifier = Modifier.padding(horizontal = 32.dp, vertical = 24.dp),
         ) {
             Text(
-                text = "Couldn't start the on-device model",
+                text = "Не удалось запустить локальную модель",
                 style = MaterialTheme.typography.headlineSmall,
                 textAlign = TextAlign.Center,
             )
@@ -2422,7 +2422,7 @@ internal fun ModelInitializationFailedContent(
                 onClick = onRetry,
                 modifier = Modifier.padding(top = 16.dp),
             ) {
-                Text("Retry model loading")
+                Text("Повторить запуск модели")
             }
         }
     }
@@ -2453,7 +2453,7 @@ internal fun OnboardingContent(
         ) {
             Text(text = "🩴", style = MaterialTheme.typography.displayLarge)
             Text(
-                text = "Kia ora, welcome to Jandal",
+                text = "Добро пожаловать в VIER",
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(top = 16.dp),
             )
@@ -2462,13 +2462,13 @@ internal fun OnboardingContent(
             when (conversationReadiness) {
                 is ConversationModelReadiness.ActionRequired -> {
                     Text(
-                        text = "Action Required",
+                        text = "Требуется действие",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(top = 12.dp),
                     )
                     Text(
-                        text = "Chat needs a conversation model before you can start talking to Jandal.",
+                        text = "Для общения с VIER необходимо загрузить модель ТОР.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -2477,14 +2477,14 @@ internal fun OnboardingContent(
                 }
                 is ConversationModelReadiness.Preparing -> {
                     Text(
-                        text = "Preparing conversation model",
+                        text = "Подготовка интеллекта ТОР",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(top = 12.dp),
                     )
                     Text(
-                        text = "Downloading ${conversationReadiness.downloadingModel.displayName}… " +
-                            "Chat will be available once it finishes.",
+                        text = "Загрузка: ${conversationReadiness.downloadingModel.displayName}… " +
+                            "Чат станет доступен после завершения загрузки.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -2496,14 +2496,14 @@ internal fun OnboardingContent(
                 }
                 is ConversationModelReadiness.FallbackActive -> {
                     Text(
-                        text = "Chat is available with ${KernelModel.GEMMA_4_E2B.displayName}.",
+                        text = "Чат доступен: ${KernelModel.GEMMA_4_E2B.displayName}.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 12.dp),
                     )
                     Text(
-                        text = "Download ${conversationReadiness.recommendedModel.displayName} for best performance on this device.",
+                        text = "Рекомендуем загрузить ${conversationReadiness.recommendedModel.displayName} для лучшей работы на этом устройстве.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -2512,15 +2512,15 @@ internal fun OnboardingContent(
                 }
                 is ConversationModelReadiness.FallbackPreparing -> {
                     Text(
-                    text = "Chat is available with ${conversationReadiness.fallbackModel.displayName}.",
+                    text = "Чат доступен: ${conversationReadiness.fallbackModel.displayName}.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 12.dp),
                     )
                     Text(
-                    text = "${conversationReadiness.downloadingModel.displayName} is downloading " +
-                            "for the best experience on this device.",
+                    text = "Загружается ${conversationReadiness.downloadingModel.displayName} " +
+                            "для лучшей работы на этом устройстве.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -2533,9 +2533,9 @@ internal fun OnboardingContent(
                 null, is ConversationModelReadiness.Ready -> {
                     Text(
                         text = if (isDownloading) {
-                            "Downloading AI models… please stay connected to Wi-Fi."
+                            "Загружаются модели ИИ… не отключайте Wi-Fi."
                         } else {
-                            "On-device AI models are required and will download automatically."
+                            "Необходимые модели ИИ загрузятся автоматически на устройство."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -2642,7 +2642,7 @@ internal fun OnboardingContent(
                 onClick = onNavigateToModelManagement,
                 modifier = Modifier.padding(top = 8.dp),
             ) {
-                Text("Manage models")
+                Text("Управление моделями")
             }
         }
     }
@@ -2657,8 +2657,8 @@ internal fun ConversationDownloadProgress(
     val progressModifier = Modifier
         .fillMaxWidth()
         .semantics {
-            contentDescription = "Download progress"
-            if (percent != null) stateDescription = "$percent percent"
+            contentDescription = "Ход загрузки"
+            if (percent != null) stateDescription = "$percent %"
         }
     if (progress != null && progress > 0f) {
         LinearProgressIndicator(
@@ -2687,15 +2687,15 @@ private fun ConversationModelRecoveryCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Conversation model required",
+                text = "Требуется модель ТОР",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.error,
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Recommended: ${recommendedModel.displayName} " +
+                text = "Рекомендуется: ${recommendedModel.displayName} " +
                     "(${formatBytesShort(recommendedModel.approxSizeBytes)}) — " +
-                    "best performance on this device.",
+                    "для лучшей работы на этом устройстве.",
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(12.dp))
@@ -2703,13 +2703,13 @@ private fun ConversationModelRecoveryCard(
                 onClick = { onDownload(recommendedModel) },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Download ${recommendedModel.displayName}")
+                Text("Загрузить ${recommendedModel.displayName}")
             }
             TermsOfUseLinkWithSheet(modifier = Modifier.padding(top = 8.dp))
             if (fallbackModel != recommendedModel) {
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    text = "or use the smaller fallback:",
+                    text = "или выберите более лёгкую версию:",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -2718,7 +2718,7 @@ private fun ConversationModelRecoveryCard(
                     onClick = { onDownload(fallbackModel) },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("Download ${fallbackModel.displayName} " +
+                    Text("Загрузить ${fallbackModel.displayName} " +
                         "(${formatBytesShort(fallbackModel.approxSizeBytes)})")
                 }
             }
@@ -2740,15 +2740,15 @@ private fun ConversationModelRecommendationCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Upgrade recommended",
+                text = "Рекомендуется обновление",
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.secondary,
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Download ${recommendedModel.displayName} " +
+                text = "Загрузить ${recommendedModel.displayName} " +
                     "(${formatBytesShort(recommendedModel.approxSizeBytes)}) " +
-                    "for the best experience on this device.",
+                    "для лучшей работы на этом устройстве.",
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(12.dp))
@@ -2756,7 +2756,7 @@ private fun ConversationModelRecommendationCard(
                 onClick = { onDownload(recommendedModel) },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Download ${recommendedModel.displayName}")
+                Text("Загрузить ${recommendedModel.displayName}")
             }
             TermsOfUseLinkWithSheet(modifier = Modifier.padding(top = 8.dp))
         }
@@ -2811,44 +2811,44 @@ private fun deriveBlockingBanner(
         when (availability) {
             is ModelAvailabilityState.ActionRequired -> when (val reason = availability.reason) {
                 is ActionReason.LicenseRequired -> return BlockingBannerData(
-                    title = "License required",
-                    message = "${item.model.displayName} needs a license to download. " +
-                        "Review it in Model Management to continue.",
-                    primaryActionLabel = "Review license in Model Management",
+                    title = "Требуется лицензия",
+                    message = "Для загрузки ${item.model.displayName} требуется лицензия. " +
+                        "Ознакомьтесь с ней в разделе управления моделями.",
+                    primaryActionLabel = "Открыть лицензию",
                     primaryAction = BlockingAction.OpenModelManagement,
                 )
                 is ActionReason.DownloadFailed -> return BlockingBannerData(
-                    title = "Download failed",
-                    message = "Failed to download ${item.model.displayName}.\n${reason.message}",
-                    primaryActionLabel = "Retry download",
+                    title = "Ошибка загрузки",
+                    message = "Не удалось загрузить ${item.model.displayName}.\n${reason.message}",
+                    primaryActionLabel = "Повторить загрузку",
                     primaryAction = BlockingAction.Retry(item.model),
                 )
                 is ActionReason.ApprovalPending -> return BlockingBannerData(
-                    title = "Approval pending",
-                    message = "Access request is pending for ${item.model.displayName}.",
-                    primaryActionLabel = "Check status in Model Management",
+                    title = "Ожидается одобрение",
+                    message = "Ожидается разрешение на доступ к ${item.model.displayName}.",
+                    primaryActionLabel = "Проверить статус",
                     primaryAction = BlockingAction.OpenModelManagement,
                 )
                 is ActionReason.AccessApprovalRequired -> return BlockingBannerData(
-                    title = "Additional access required",
-                    message = "${item.model.displayName} requires access approval from " +
+                    title = "Требуется дополнительный доступ",
+                    message = "Для ${item.model.displayName} требуется разрешение от " +
                         "${reason.providerName}.",
-                    primaryActionLabel = "Check in Model Management",
+                    primaryActionLabel = "Управление моделями",
                     primaryAction = BlockingAction.OpenModelManagement,
                 )
                 is ActionReason.InsufficientStorage -> return BlockingBannerData(
-                    title = "Insufficient storage",
-                    message = "Free up storage space to download ${item.model.displayName}.",
-                    primaryActionLabel = "Manage storage",
+                    title = "Недостаточно места",
+                    message = "Освободите место для загрузки ${item.model.displayName}.",
+                    primaryActionLabel = "Управление хранилищем",
                     primaryAction = BlockingAction.OpenModelManagement,
                 )
             }
             is ModelAvailabilityState.Unavailable -> when (val reason = availability.reason) {
                 is UnavailableReason.AccessDenied -> return BlockingBannerData(
-                    title = "Access denied",
-                    message = "Access to ${item.model.displayName} has been denied. " +
-                        "Check your access in Model Management.",
-                    primaryActionLabel = "Check in Model Management",
+                    title = "Доступ запрещён",
+                    message = "Доступ к ${item.model.displayName} запрещён. " +
+                        "Проверьте доступ в разделе управления моделями.",
+                    primaryActionLabel = "Управление моделями",
                     primaryAction = BlockingAction.OpenModelManagement,
                 )
                 else -> { /* Other unavailable reasons unrelated to gating */ }

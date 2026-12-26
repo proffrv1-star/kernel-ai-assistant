@@ -6354,10 +6354,10 @@ class QuickIntentRouter(
     fun isEmergencyCall(text: String, answerTo: String? = null): Boolean {
         if (answerTo != null && !EmergencyCall.mayCall(text)) return false
         if (answerTo in RouterLeads.PAYLOAD_SLOTS || answerTo in DICTATED_NAME_SLOTS) return EmergencyCall.isOnlyCall(text)
-        // A contact answer can be a spoken call target followed by arbitrary STT tail noise.
-        // Do not route the entire (possibly very long) slot as a fresh user turn: recognise
-        // the emergency target at the start, using the same guarded target parser.
-        if (answerTo == "contact") return EmergencyCall.commandAtStart(text) != null
+        // A very long contact answer can be a spoken call target followed by arbitrary STT tail noise.
+        // Avoid routing a paste as a fresh turn, but keep the ordinary emergency route for short
+        // replies so alternate call wording, conditions and take-backs are still understood.
+        if (answerTo == "contact" && text.length > RouterClauses.PASTE_CHARS) return EmergencyCall.commandAtStart(text) != null
         return when (val routed = route(text)) {
             is RouteResult.Clauses -> routed.emergencyCall != null
             is RouteResult.RegexMatch -> isEmergencyCall(routed.intent)

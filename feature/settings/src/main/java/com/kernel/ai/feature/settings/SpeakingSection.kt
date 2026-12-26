@@ -192,7 +192,7 @@ internal fun SpeakingSection(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
         )
         Text(
-            text = "Choose how Jandal speaks. Only the selected option speaks.",
+            text = "Choose how VIER speaks. Only the selected option speaks.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),

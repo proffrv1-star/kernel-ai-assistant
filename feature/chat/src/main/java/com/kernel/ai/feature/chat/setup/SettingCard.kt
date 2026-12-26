@@ -147,9 +147,9 @@ internal fun SettingCard(
                     secondary?.let { action -> AccentTextButton(action.label, action.onClick) }
                     if (why != null) {
                         AccentTextButton(
-                            label = "Why?",
+                            label = "Зачем?",
                             onClick = { showWhy = true },
-                            modifier = Modifier.semantics { contentDescription = "Why? $title" },
+                            modifier = Modifier.semantics { contentDescription = "Зачем? $title" },
                         )
                     }
                 }

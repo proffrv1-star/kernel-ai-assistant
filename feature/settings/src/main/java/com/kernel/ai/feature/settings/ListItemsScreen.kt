@@ -1007,7 +1007,7 @@ fun ListItemsScreen(
                                     },
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Export Jandal file") },
+                                    text = { Text("Export VIER file") },
                                     onClick = {
                                         showSortMenu = false
                                         showExportDialog = true
@@ -1125,7 +1125,7 @@ fun ListItemsScreen(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Tap + to add an item, or ask Jandal.",
+                        text = "Tap + to add an item, or ask VIER.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -1598,10 +1598,10 @@ fun ListItemsScreen(
     if (showExportDialog) {
         AlertDialog(
             onDismissRequest = { showExportDialog = false },
-            title = { Text("Export Jandal file?") },
+            title = { Text("Export VIER file?") },
             text = {
                 Text(
-                    "Jandal writes an encrypted package for this list that another Jandal app can " +
+                    "VIER writes an encrypted package for this list that another VIER app can " +
                         "import. The file carries its own key, so anyone you send it to can open and " +
                         "change the shared list.",
                 )
@@ -1613,7 +1613,7 @@ fun ListItemsScreen(
                         coroutineScope.launch {
                             runCatching { viewModel.exportPackageIntent(listId) }
                                 .onSuccess {
-                                    context.startActivity(Intent.createChooser(it, "Export Jandal file"))
+                                    context.startActivity(Intent.createChooser(it, "Export VIER file"))
                                 }
                                 .onFailure {
                                     snackbarHostState.showSnackbar("Could not export this list")

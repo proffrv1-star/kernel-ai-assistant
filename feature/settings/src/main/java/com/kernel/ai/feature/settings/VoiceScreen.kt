@@ -349,7 +349,7 @@ fun VoiceScreen(
     if (showMicRepairDialog) {
         PermissionOverlayDialog(
             title = "Microphone permission is blocked",
-            body = "Android will not show the Microphone permission prompt. Open system settings to allow voice input for Hey Jandal.",
+            body = "Android will not show the Microphone permission prompt. Open system settings to allow voice input for VIER.",
             actions = listOf(
                 PermissionDialogAction(
                     label = "Open Microphone permission settings",
@@ -385,7 +385,7 @@ fun VoiceScreen(
     if (showMicDurableRequiredDialog) {
         PermissionOverlayDialog(
             title = "Microphone access was removed",
-            body = "Hey Jandal was turned off because Android removed microphone access. Allow Microphone access again to use the wake word.",
+            body = "Voice activation was turned off because Android removed microphone access. Allow Microphone access again to use the wake word.",
             actions = listOf(
                 PermissionDialogAction(
                     label = "Open Microphone permission settings",
@@ -423,8 +423,8 @@ fun VoiceScreen(
     // user chose to enable Hey Jandal (or when Jandal was already enabled without the access).
     if (showUsageAccessDialog) {
         PermissionOverlayDialog(
-            title = "Allow Usage Access for Hey Jandal?",
-            body = "On this Honor device, Jandal needs Usage Access so it can pause wake-word " +
+            title = "Allow Usage Access for voice activation?",
+            body = "On this Honor device, VIER needs Usage Access so it can pause wake-word " +
                 "listening while the Camera is in use. App usage information is processed only " +
                 "on this device and is not stored or sent anywhere.",
             actions = listOf(
@@ -584,7 +584,7 @@ private fun VoiceScreenContent(
         ) {
             // ── Hey Jandal / Default Assistant ────────────────────────────────────
             Text(
-                text = "Hey Jandal",
+                text = "Voice activation",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
@@ -601,7 +601,7 @@ private fun VoiceScreenContent(
                     )
                 },
                 headlineContent = {
-                    Text(if (uiState.isDefaultAssistant) "Jandal is your default assistant" else "Set Jandal as default assistant")
+                    Text(if (uiState.isDefaultAssistant) "VIER is your default assistant" else "Set VIER as default assistant")
                 },
                 supportingContent = {
                     Text(
@@ -630,7 +630,7 @@ private fun VoiceScreenContent(
                         tint = if (uiState.heyJandalEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 },
-                headlineContent = { Text("Listen for \"Hey Jandal\"") },
+                headlineContent = { Text("Legacy wake-word detection") },
                 supportingContent = {
                     val sizeLine = if (uiState.isWakeWordModelAvailable && !uiState.heyJandalEnabled &&
                         uiState.heyJandalDownloadBytes > 0L
@@ -642,8 +642,8 @@ private fun VoiceScreenContent(
                     Text(
                         when {
                             !uiState.isWakeWordModelAvailable -> "Wake word model unavailable in this build: its assets are excluded pending licence resolution."
-                            !uiState.isDefaultAssistant -> "Set Jandal as default assistant first for reliable background mic access."
-                            else -> "Say \"Hey Jandal\" to start talking, hands-free."
+                            !uiState.isDefaultAssistant -> "Set VIER as default assistant first for reliable background mic access."
+                            else -> "The bundled legacy model is not trained for Tor or Kitty. Use the microphone button to speak to VIER."
                         } + sizeLine,
                     )
                 },

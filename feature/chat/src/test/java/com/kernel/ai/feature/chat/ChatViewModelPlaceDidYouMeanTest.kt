@@ -727,7 +727,7 @@ class ChatViewModelPlaceDidYouMeanTest {
         assertTrue(prompt.captured.contains("Do not call get_weather for it."), prompt.captured)
         awaitConversation(vm, "I couldn't find Game of Thrones for weather.")
         // Exactly one assistant reply, and no error bubble from the failed skill.
-        assertEquals(1, vm.getConversationAsText().lines().count { it.startsWith("Jandal:") })
+        assertEquals(1, vm.getConversationAsText().lines().count { it.startsWith("VIER:") })
         assertFalse(vm.getConversationAsText().contains("something went wrong"))
     }
 
@@ -750,7 +750,7 @@ class ChatViewModelPlaceDidYouMeanTest {
             prompt.captured,
         )
         awaitConversation(vm, "I couldn't find Brisbne for weather.")
-        assertEquals(1, vm.getConversationAsText().lines().count { it.startsWith("Jandal:") })
+        assertEquals(1, vm.getConversationAsText().lines().count { it.startsWith("VIER:") })
     }
 
     @Test
@@ -788,7 +788,7 @@ class ChatViewModelPlaceDidYouMeanTest {
             prompt.captured,
         )
         assertFalse(vm.getConversationAsText().contains("Could not parse date"))
-        assertEquals(1, vm.getConversationAsText().lines().count { it.startsWith("Jandal:") })
+        assertEquals(1, vm.getConversationAsText().lines().count { it.startsWith("VIER:") })
     }
 
     /** The weather skill runs on Dispatchers.Default in real time; wait for [count] runs before the next turn. */

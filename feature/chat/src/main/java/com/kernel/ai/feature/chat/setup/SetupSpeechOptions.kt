@@ -26,9 +26,9 @@ internal object SetupSpeechOptions {
         if (androidNativeReady) {
             null
         } else if (isRelease) {
-            "Android speech recognition isn't ready on this phone, so Automatic will use the offline asr4all model once it has downloaded."
+            "Распознавание речи Android пока недоступно. В автоматическом режиме будет использоваться офлайн-модель asr4all после загрузки."
         } else {
-            "Android's own listener can't be used on this phone, so Automatic is the one that works here."
+            "Встроенное распознавание речи Android недоступно на этом телефоне. Используйте автоматический режим."
         }
 
     /**

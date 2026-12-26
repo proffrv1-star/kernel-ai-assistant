@@ -119,12 +119,12 @@ private const val COMMAND_RETRY_PROMPT = "Sorry, I didn't catch that. Please try
 /** The error a re-ask capture reports when the reopened mic heard only Jandal's own prompt (#2508). */
 private const val ECHO_CAPTURE_MESSAGE = "No speech heard. Try again."
 /** Spoken for a voice hand-off to chat when Speak replies to voice questions is off; the answer then stays in chat (#2290). */
-private const val HANDOFF_ACK_AUTO_SPEAK_OFF = "Sending to Jandal. The answer will be in chat."
+private const val HANDOFF_ACK_AUTO_SPEAK_OFF = "Sending to VIER. The answer will be in chat."
 /** Spoken for a voice meal-planner hand-off when Speak replies to voice questions is off; the planner continues in chat. */
-private const val HANDOFF_MEAL_PLANNER_AUTO_SPEAK_OFF = "Opening Jandal for meal planning. It will continue in chat."
+private const val HANDOFF_MEAL_PLANNER_AUTO_SPEAK_OFF = "Opening VIER for meal planning. It will continue in chat."
 
 /** #2581 */
-private const val HANDOFF_FORGET_MEMORY_AUTO_SPEAK_OFF = "Opening Jandal to find that memory. It will continue in chat."
+private const val HANDOFF_FORGET_MEMORY_AUTO_SPEAK_OFF = "Opening VIER to find that memory. It will continue in chat."
 /** How long a cancelled reply's text identifies its late start (#2240). Late starts arrive within seconds. */
 private const val CANCELLED_SPEECH_TTL_MS = 10_000L
 /** Shortest identifying run of speech text; a reply shorter than this is matched whole (#2240). */
@@ -2679,7 +2679,7 @@ class ActionsViewModel @Inject constructor(
         val entity = QuickActionEntity(
             userQuery = query,
             skillName = "llm_fallthrough",
-            resultText = "Sending to Jandal for processing…",
+            resultText = "Sending to VIER for processing…",
             isSuccess = true,
         )
         quickActionDao.insert(entity)
@@ -2717,7 +2717,7 @@ class ActionsViewModel @Inject constructor(
         val entity = QuickActionEntity(
             userQuery = query,
             skillName = "meal_planner_handoff",
-            resultText = "Opening Jandal for meal planning…",
+            resultText = "Opening VIER for meal planning…",
             isSuccess = true,
         )
         quickActionDao.insert(entity)
@@ -2730,7 +2730,7 @@ class ActionsViewModel @Inject constructor(
         val entity = QuickActionEntity(
             userQuery = query,
             skillName = "forget_memory_handoff",
-            resultText = "Opening Jandal to find that memory…",
+            resultText = "Opening VIER to find that memory…",
             isSuccess = true,
         )
         quickActionDao.insert(entity)

@@ -477,7 +477,7 @@ class ChatViewModelVoiceTest {
         voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStarted("Hi back"))
         advanceUntilIdle()
 
-        assertEquals("You: Hello there\nJandal: Hi back", viewModel.getConversationAsText())
+        assertEquals("You: Hello there\nVIER: Hi back", viewModel.getConversationAsText())
         assertEquals(ChatViewModel.VoiceCaptureState.Idle, viewModel.voiceCaptureState.value)
         coVerify {
             voiceOutputController.openStreamingSession(any())
@@ -497,7 +497,7 @@ class ChatViewModelVoiceTest {
         viewModel.sendMessage()
         advanceUntilIdle()
 
-        assertEquals("You: Hello there\nJandal: Hi back", viewModel.getConversationAsText())
+        assertEquals("You: Hello there\nVIER: Hi back", viewModel.getConversationAsText())
         val state = viewModel.uiState.first { it is ChatUiState.Ready } as ChatUiState.Ready
         assertEquals("", state.inputText)
         assertEquals(1L, state.inputTextReplacementRevision)
@@ -569,7 +569,7 @@ class ChatViewModelVoiceTest {
         advanceUntilIdle()
 
         assertEquals(
-            "You: Convert 1 gallon to litres\nJandal: 1 gallon is 3.785411784 liters.",
+            "You: Convert 1 gallon to litres\nVIER: 1 gallon is 3.785411784 liters.",
             viewModel.getConversationAsText(),
         )
         assertEquals(listOf("1 gallon is 3.79 liters." to true), streamedChunks)
@@ -1744,7 +1744,7 @@ class ChatViewModelVoiceTest {
         advanceUntilIdle()
 
         assertEquals(
-            "You: Can you remember that I have a dog named Xena\nJandal: ✓ Saved: \"I have a dog named Xena\".",
+            "You: Can you remember that I have a dog named Xena\nVIER: ✓ Saved: \"I have a dog named Xena\".",
             viewModel.getConversationAsText(),
         )
         verify(exactly = 0) { inferenceEngine.generate(any()) }
@@ -1799,7 +1799,7 @@ class ChatViewModelVoiceTest {
         voiceInputEvents.emit(VoiceInputEvent.Transcript(VoiceCaptureMode.Dictation, "remember that", captureSessionId = 1L))
         advanceUntilIdle()
 
-        assertTrue(viewModel.getConversationAsText().contains("Jandal: I'll remember your birthday is 15 March."))
+        assertTrue(viewModel.getConversationAsText().contains("VIER: I'll remember your birthday is 15 March."))
         assertEquals(ChatViewModel.VoiceCaptureState.Idle, viewModel.voiceCaptureState.value)
         assertEquals(listOf("I'll remember your birthday is 15 March." to true), streamedChunks)
         verify(exactly = 0) { inferenceEngine.generate(any()) }
@@ -1854,7 +1854,7 @@ class ChatViewModelVoiceTest {
         voiceInputEvents.emit(VoiceInputEvent.Transcript(VoiceCaptureMode.Dictation, "can you remember that", captureSessionId = 1L))
         advanceUntilIdle()
 
-        assertTrue(viewModel.getConversationAsText().contains("Jandal: I'll remember your birthday is 15 March."))
+        assertTrue(viewModel.getConversationAsText().contains("VIER: I'll remember your birthday is 15 March."))
         assertEquals(listOf("I'll remember your birthday is 15 March." to true), streamedChunks)
         verify(exactly = 0) { inferenceEngine.generate(any()) }
     }
@@ -1915,7 +1915,7 @@ class ChatViewModelVoiceTest {
         voiceInputEvents.emit(VoiceInputEvent.Transcript(VoiceCaptureMode.Dictation, "remember that", captureSessionId = 1L))
         advanceUntilIdle()
 
-        assertTrue(viewModel.getConversationAsText().contains("Jandal: I'll remember your birthday is 15 March."))
+        assertTrue(viewModel.getConversationAsText().contains("VIER: I'll remember your birthday is 15 March."))
         assertEquals(listOf("I'll remember your birthday is 15 March." to true), streamedChunks)
         verify(exactly = 0) { inferenceEngine.generate(any()) }
     }
@@ -1963,7 +1963,7 @@ class ChatViewModelVoiceTest {
         voiceInputEvents.emit(VoiceInputEvent.Transcript(VoiceCaptureMode.Dictation, "remember that", captureSessionId = 1L))
         advanceUntilIdle()
 
-        assertTrue(viewModel.getConversationAsText().contains("Jandal: Could not save memory right now."))
+        assertTrue(viewModel.getConversationAsText().contains("VIER: Could not save memory right now."))
         assertEquals(listOf("Could not save memory right now." to true), streamedChunks)
         verify(exactly = 0) { inferenceEngine.generate(any()) }
     }
@@ -1999,7 +1999,7 @@ class ChatViewModelVoiceTest {
         voiceInputEvents.emit(VoiceInputEvent.Transcript(VoiceCaptureMode.Dictation, "yes", captureSessionId = 1L))
         advanceUntilIdle()
 
-        assertTrue(viewModel.getConversationAsText().contains("Jandal: Could not complete the confirmed action."))
+        assertTrue(viewModel.getConversationAsText().contains("VIER: Could not complete the confirmed action."))
         assertEquals(ChatViewModel.VoiceCaptureState.Idle, viewModel.voiceCaptureState.value)
         assertEquals(listOf("Could not complete the confirmed action." to true), streamedChunks)
         verify(exactly = 0) { inferenceEngine.generate(any()) }
@@ -2040,7 +2040,7 @@ class ChatViewModelVoiceTest {
         voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStopped)
         advanceUntilIdle()
 
-        assertEquals("You: Hello one shot\nJandal: Hi back", viewModel.getConversationAsText())
+        assertEquals("You: Hello one shot\nVIER: Hi back", viewModel.getConversationAsText())
         assertEquals(ChatViewModel.VoiceCaptureState.Idle, viewModel.voiceCaptureState.value)
         coVerify(exactly = 1) { voiceInputController.startListening(VoiceCaptureMode.Dictation) }
     }
@@ -2065,7 +2065,7 @@ class ChatViewModelVoiceTest {
         voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStopped)
         advanceUntilIdle()
 
-        assertEquals("You: Set it up\nJandal: Which room do you mean?", viewModel.getConversationAsText())
+        assertEquals("You: Set it up\nVIER: Which room do you mean?", viewModel.getConversationAsText())
         assertEquals(ChatViewModel.VoiceCaptureState.Idle, viewModel.voiceCaptureState.value)
         coVerify(exactly = 0) { voiceInputController.startListening(VoiceCaptureMode.Command) }
         coVerify(exactly = 0) { voiceInputController.startListening(VoiceCaptureMode.SlotReply) }
@@ -2128,7 +2128,7 @@ class ChatViewModelVoiceTest {
         voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStopped)
         advanceUntilIdle()
 
-        assertEquals("You: Hello loop\nJandal: Hi back", viewModel.getConversationAsText())
+        assertEquals("You: Hello loop\nVIER: Hi back", viewModel.getConversationAsText())
         assertEquals(ChatViewModel.VoiceCaptureState.Listening(), viewModel.voiceCaptureState.value)
         coVerify(exactly = 2) { voiceInputController.startListening(VoiceCaptureMode.Dictation) }
         coVerify(exactly = 1) {
@@ -2152,7 +2152,7 @@ class ChatViewModelVoiceTest {
         voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStopped)
         advanceUntilIdle()
 
-        assertEquals("You: Hello silent loop\nJandal: Hi back", viewModel.getConversationAsText())
+        assertEquals("You: Hello silent loop\nVIER: Hi back", viewModel.getConversationAsText())
         assertEquals(ChatViewModel.VoiceCaptureState.Listening(), viewModel.voiceCaptureState.value)
         coVerify(exactly = 2) { voiceInputController.startListening(VoiceCaptureMode.Dictation) }
     }
@@ -3554,7 +3554,7 @@ class ChatViewModelVoiceTest {
             conversationRepository.addMessage(
                 "conv-existing",
                 "assistant",
-                "I couldn't finish that in the background. Ask me again with Jandal open.",
+                "I couldn't finish that in the background. Ask me again with VIER open.",
                 any(),
                 any(), any()
             )
@@ -3562,7 +3562,7 @@ class ChatViewModelVoiceTest {
         assertTrue(streamedChunks.joinToString(" ") { it.first }.contains("couldn't finish that in the background"))
         verify(exactly = 0) { InferenceGenerationService.endVoiceHandoff(turnHandoffSeq) }
 
-        voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStarted("I couldn't finish that in the background. Ask me again with Jandal open."))
+        voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStarted("I couldn't finish that in the background. Ask me again with VIER open."))
         voiceOutputEvents.emit(VoiceOutputEvent.SpeakingStopped)
         advanceUntilIdle()
         verify(exactly = 1) { InferenceGenerationService.endVoiceHandoff(turnHandoffSeq) }
@@ -5032,7 +5032,7 @@ class ChatViewModelVoiceTest {
         voiceInputEvents.emit(VoiceInputEvent.Transcript(VoiceCaptureMode.Dictation, "Remember apples", captureSessionId = 1L))
         advanceUntilIdle()
 
-        assertEquals("You: Remember apples\nJandal: \u2713 Saved: \"apples\".", viewModel.getConversationAsText())
+        assertEquals("You: Remember apples\nVIER: \u2713 Saved: \"apples\".", viewModel.getConversationAsText())
         assertEquals(listOf("Saved. apples." to true), streamedChunks)
     }
 
@@ -5061,7 +5061,7 @@ class ChatViewModelVoiceTest {
             voiceInputEvents.emit(VoiceInputEvent.Transcript(VoiceCaptureMode.Dictation, "Set an alarm for 7", captureSessionId = 1L))
             advanceUntilIdle()
 
-            assertEquals("You: Set an alarm for 7\nJandal: Alarm set for 7 AM.", viewModel.getConversationAsText())
+            assertEquals("You: Set an alarm for 7\nVIER: Alarm set for 7 AM.", viewModel.getConversationAsText())
             assertEquals(listOf("Alarm set for 7 AM." to true), streamedChunks)
         }
 

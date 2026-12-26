@@ -1430,7 +1430,7 @@ internal fun DrawerContent(
     ) {
         // Header
         Text(
-            text = "Jandal",
+            text = "VIER",
             style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(horizontal = 28.dp, vertical = 16.dp),
         )

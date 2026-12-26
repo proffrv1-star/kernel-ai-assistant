@@ -63,7 +63,7 @@ class CapabilityRegistryTest {
     fun jandalAlarmsTimersAreInternalPlatformReadinessNotClockHandoff() {
         val definition = CapabilityRegistry.require(CapabilityKey.JandalAlarmsTimers)
 
-        assertTrue(definition.description.contains("Jandal-owned"))
+        assertTrue(definition.description.contains("VIER-owned"))
         assertFalse(definition.description.contains("Android Clock", ignoreCase = true))
         assertTrue(definition.hasRuntimePermission(Manifest.permission.POST_NOTIFICATIONS))
         assertTrue(definition.hasPlatformCapability(PlatformCapabilityKey.NotificationsEnabled))

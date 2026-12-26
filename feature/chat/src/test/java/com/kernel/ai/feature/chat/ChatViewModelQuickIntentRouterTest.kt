@@ -174,7 +174,7 @@ class ChatViewModelQuickIntentRouterTest : ChatViewModelTestFixture() {
         assertEquals(ChatViewModel.WeatherLocationState(), viewModel.weatherLocationState.value)
         val conversation = viewModel.getConversationAsText()
         assertEquals(1, conversation.lines().count { it.startsWith("You:") })
-        assertEquals(0, conversation.lines().count { it.startsWith("Jandal:") })
+        assertEquals(0, conversation.lines().count { it.startsWith("VIER:") })
         assertFalse(conversation.contains("Location access"))
     }
 
@@ -269,7 +269,7 @@ class ChatViewModelQuickIntentRouterTest : ChatViewModelTestFixture() {
         val conversation = viewModel.getConversationAsText()
         assertNull(viewModel.weatherLocationState.value)
         assertEquals(1, conversation.lines().count { it.startsWith("You:") })
-        assertEquals(1, conversation.lines().count { it.startsWith("Jandal:") })
+        assertEquals(1, conversation.lines().count { it.startsWith("VIER:") })
         assertTrue(viewModel.getConversationAsText().contains("partly cloudy"))
     }
 
@@ -376,7 +376,7 @@ class ChatViewModelQuickIntentRouterTest : ChatViewModelTestFixture() {
 
         assertNull(viewModel.weatherLocationState.value)
         val text = viewModel.getConversationAsText()
-        assertTrue(text.contains("I need contact access to do that. Turn it on in Jandal Settings, under App Permissions."))
+        assertTrue(text.contains("I need contact access to do that. Turn it on in VIER Settings, under App Permissions."))
         assertFalse(text.contains("Permission required"))
     }
 
@@ -393,7 +393,7 @@ class ChatViewModelQuickIntentRouterTest : ChatViewModelTestFixture() {
         advanceUntilIdle()
 
         val text = viewModel.getConversationAsText()
-        assertTrue(text.contains("I need Do Not Disturb access to do that. Turn it on in Jandal Settings, under App Permissions."))
+        assertTrue(text.contains("I need Do Not Disturb access to do that. Turn it on in VIER Settings, under App Permissions."))
         assertFalse(text.contains("toggle_dnd_off"))
         assertEquals("Open App Permissions", viewModel.settingsActionState.value?.actions?.single()?.label)
         assertEquals(APP_PERMISSIONS_DESTINATION, viewModel.settingsActionState.value?.actions?.single()?.deepLink?.destination)
@@ -411,7 +411,7 @@ class ChatViewModelQuickIntentRouterTest : ChatViewModelTestFixture() {
         viewModel.sendMessage()
         advanceUntilIdle()
 
-        assertTrue(viewModel.getConversationAsText().contains("Choose Jandal in Android Settings."))
+        assertTrue(viewModel.getConversationAsText().contains("Choose VIER in Android Settings."))
         assertNull(viewModel.settingsActionState.value)
     }
 

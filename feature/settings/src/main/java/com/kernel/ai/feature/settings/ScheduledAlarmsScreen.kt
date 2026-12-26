@@ -135,7 +135,7 @@ fun ScheduledAlarmsScreen(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Alarms scheduled via Jandal for a specific date appear here. You can also create alarms here using the + button.",
+                    text = "Alarms scheduled via VIER for a specific date appear here. You can also create alarms here using the + button.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

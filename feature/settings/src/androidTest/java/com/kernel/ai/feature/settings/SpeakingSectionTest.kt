@@ -640,10 +640,10 @@ class SpeakingSectionTest {
             ),
         )
 
-        composeTestRule.onNode(hasText("Kokoro (experimental)") and hasAnyAncestor(hasTestTag(kokoroCardTag)))
+        composeTestRule.onNode(hasText("Kokoro (экспериментальный)") and hasAnyAncestor(hasTestTag(kokoroCardTag)))
             .assertExists()
         composeTestRule.onNode(
-            hasText("Kokoro-82M speech on this device.", substring = true) and hasAnyAncestor(hasTestTag(kokoroCardTag)),
+            hasText("синтез речи Kokoro-82M на телефоне.", substring = true) and hasAnyAncestor(hasTestTag(kokoroCardTag)),
         ).assertExists()
     }
 
@@ -808,8 +808,8 @@ class SpeakingSectionTest {
             ),
         )
 
-        composeTestRule.onNodeWithContentDescription("Hear a sample of Kokoro (Heart)").performScrollTo().assertExists()
-        composeTestRule.onAllNodesWithContentDescription("Hear a sample of Kokoro (Emma)").assertCountEquals(0)
+        composeTestRule.onNodeWithContentDescription("Послушать образец: Kokoro (Heart)").performScrollTo().assertExists()
+        composeTestRule.onAllNodesWithContentDescription("Послушать образец: Kokoro (Emma)").assertCountEquals(0)
     }
 
     @Test
@@ -952,7 +952,7 @@ class SpeakingSectionTest {
 
     /** The sample button on a downloaded Piper card, found by the voice name it announces (#2173). */
     private fun piperSampleNode(voice: SherpaPiperVoice) = composeTestRule.onNode(
-        hasContentDescription("Hear a sample of ${voice.displayName}") and hasAnyAncestor(hasTestTag(piperCardTag(voice))),
+        hasContentDescription("Послушать образец: ${voice.displayName}") and hasAnyAncestor(hasTestTag(piperCardTag(voice))),
         useUnmergedTree = true,
     )
 

@@ -690,7 +690,7 @@ class ChatViewModelMultiClauseTest : ChatViewModelTestFixture() {
 
         // The turn may ask the model twice; the first ask carries the context block.
         assertTrue(
-            prompts.any { it.contains("[Context: previous exchange]\nUser: my favourite colour is blue\nJandal: Noted.") },
+            prompts.any { it.contains("[Context: previous exchange]\nUser: my favourite colour is blue\nVIER: Noted.") },
             "the context block must be the exchange before this turn",
         )
     }

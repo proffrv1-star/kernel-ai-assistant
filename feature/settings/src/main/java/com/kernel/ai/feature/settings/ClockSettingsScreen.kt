@@ -384,7 +384,7 @@ fun MaxAutoSnoozeSetting(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "When an alarm rings and you don't respond, Jandal can snooze it automatically. After this many auto-snoozes, the next unattended ring stops.",
+                text = "When an alarm rings and you don't respond, VIER can snooze it automatically. After this many auto-snoozes, the next unattended ring stops.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -304,6 +304,19 @@ class QuickIntentRouterEmergencyCallTest {
     }
 
     @ParameterizedTest
+    @CsvSource(
+        delimiter = '|',
+        value = [
+            "please call 111|true", "give the police a buzz|true", "give 112 a ring|true",
+            "turn on the torch and call 111|true", "Call 111. No, don't.|false",
+            "if it gets worse call 111|false", "give aroha a buzz|false", "call 111 2345|false",
+        ],
+    )
+    fun `short contact answers keep the ordinary emergency routing rules`(phrase: String, expected: Boolean) {
+        assertEquals(expected, router.isEmergencyCall(phrase, answerTo = "contact"), phrase)
+    }
+
+    @ParameterizedTest
     @ValueSource(strings = ["111", "911", "000", "nine eleven", "triple zero", "one one one", "triple one", "emergency", "Emergency!", "pasta", "call Mum", "7pm", "yes", ""])
     fun `an ordinary answer is not an emergency call`(answer: String) {
         for (slot in listOf("contact", "item", "message", "time", "list_name")) assertFalse(router.isEmergencyCall(answer, answerTo = slot), slot)

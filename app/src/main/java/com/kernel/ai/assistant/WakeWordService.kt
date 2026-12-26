@@ -1361,10 +1361,10 @@ class WakeWordService : Service() {
         nm.createNotificationChannel(
             NotificationChannel(
                 WAKE_OVERLAY_CHANNEL_ID,
-                "Hey Jandal voice overlay",
+                "VIER voice overlay",
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply {
-                description = "Opens the Hey Jandal voice overlay after a wake word"
+                description = "Opens the VIER voice overlay after a wake word"
                 setShowBadge(false)
                 setSound(null, null)
                 enableVibration(false)
@@ -1380,7 +1380,7 @@ class WakeWordService : Service() {
             WAKE_OVERLAY_NOTIFICATION_ID,
             Notification.Builder(this, WAKE_OVERLAY_CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_btn_speak_now)
-                .setContentTitle("Hey Jandal")
+                .setContentTitle("VIER voice activation")
                 .setContentText("Tap to continue")
                 .setContentIntent(pending)
                 .setAutoCancel(true)
@@ -1646,7 +1646,7 @@ class WakeWordService : Service() {
         ).build()
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
-            .setContentTitle("Hey Jandal")
+            .setContentTitle("VIER voice activation")
             .setContentText(text)
             .setContentIntent(tapIntent)
             .addAction(toggleAction)
@@ -1692,8 +1692,8 @@ class WakeWordService : Service() {
                 PAUSED_NOTICE_NOTIFICATION_ID,
                 Notification.Builder(context, CHANNEL_ID)
                     .setSmallIcon(android.R.drawable.ic_btn_speak_now)
-                    .setContentTitle("Hey Jandal")
-                    .setContentText("Open Jandal to turn Hey Jandal back on")
+                    .setContentTitle("VIER voice activation")
+                    .setContentText("Open VIER to turn voice activation back on")
                     .setContentIntent(openApp)
                     .setAutoCancel(true)
                     .build(),
@@ -1707,7 +1707,7 @@ class WakeWordService : Service() {
         /** The Hey Jandal channel: quiet, shared by the ongoing notification and the paused notice. */
         private fun createWakeNotificationChannel(nm: NotificationManager) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "Hey Jandal", NotificationManager.IMPORTANCE_LOW).apply {
+                NotificationChannel(CHANNEL_ID, "VIER voice activation", NotificationManager.IMPORTANCE_LOW).apply {
                     description = "Always-on wake word detection"
                     setShowBadge(false)
                 },

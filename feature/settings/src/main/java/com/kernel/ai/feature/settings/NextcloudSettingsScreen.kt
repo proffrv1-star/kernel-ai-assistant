@@ -276,7 +276,7 @@ internal fun NextcloudListsContent(
                 if (sections.nextcloudOnly.isNotEmpty()) {
                     NextcloudSectionHeader("nextcloud_only", NextcloudListSection.NEXTCLOUD_ONLY.title)
                     sections.nextcloudOnly.forEach { item ->
-                        UnboundListRow(item, actionLabel = "Add to Jandal") { onAddToJandal(item) }
+                        UnboundListRow(item, actionLabel = "Add to VIER") { onAddToJandal(item) }
                     }
                 }
                 if (sections.jandalOnly.isNotEmpty()) {
@@ -299,7 +299,7 @@ internal fun NextcloudListsContent(
             title = { Text("Stop syncing \u201C${item.displayName}\u201D with Nextcloud?") },
             text = {
                 Text(
-                    "The list will remain in Jandal and the existing copy will remain in Nextcloud. " +
+                    "The list will remain in VIER and the existing copy will remain in Nextcloud. " +
                         "Changes will no longer sync between them.",
                 )
             },
@@ -333,7 +333,7 @@ private fun CredentialEntry(
         val pendingName = state.pendingListName
         Text(
             text = if (pendingName == null) {
-                "Sign in through your Nextcloud browser session. Jandal stores only the app-specific " +
+                "Sign in through your Nextcloud browser session. VIER stores only the app-specific " +
                     "credential returned by Nextcloud."
             } else {
                 "Connect a Nextcloud account to sync \u201C$pendingName\u201D."
@@ -463,7 +463,7 @@ private fun AccountNeedsAttention(
             Text(reason, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("nextcloud_needs_attention_reason"))
         }
         Text(
-            "Your Jandal lists are still available on this device.",
+            "Your VIER lists are still available on this device.",
             style = MaterialTheme.typography.bodyMedium,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -555,7 +555,7 @@ private fun UnboundListRow(item: NextcloudListItem, actionLabel: String, onActio
         supportingContent = {
             Text(
                 if (item.section == NextcloudListSection.NEXTCLOUD_ONLY) {
-                    "Not in Jandal"
+                    "Not in VIER"
                 } else {
                     "Only on this device"
                 },

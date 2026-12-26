@@ -298,7 +298,7 @@ class InferenceGenerationService : Service() {
 
     private fun buildNotification(): Notification =
         Notification.Builder(this, CHANNEL_ID)
-            .setContentTitle("Jandal is responding…")
+            .setContentTitle("VIER is responding…")
             .setSmallIcon(android.R.drawable.ic_popup_sync)
             .setOngoing(true)
             .build()
@@ -310,7 +310,7 @@ class InferenceGenerationService : Service() {
             CHANNEL_ID,
             "AI Response",
             NotificationManager.IMPORTANCE_LOW,
-        ).apply { description = "Shown while Jandal is generating a response" }
+        ).apply { description = "Shown while VIER is generating a response" }
         nm.createNotificationChannel(channel)
     }
 

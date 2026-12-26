@@ -1056,7 +1056,7 @@ internal fun StopwatchDashboard(
             SectionHeader(
                 title = "Active stopwatch",
                 supportingText = when (stopwatch.status) {
-                    StopwatchStatus.IDLE -> "Jandal currently keeps one app-owned stopwatch active at a time."
+                    StopwatchStatus.IDLE -> "VIER currently keeps one app-owned stopwatch active at a time."
                     StopwatchStatus.RUNNING -> {
                         val lapCount = stopwatch.laps.size
                         if (lapCount == 0) "1 stopwatch running now" else "1 stopwatch running now · $lapCount ${if (lapCount == 1) "lap" else "laps"} recorded"

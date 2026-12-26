@@ -100,7 +100,7 @@ fun ContactAliasesScreen(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Tap + to map a nickname (e.g. \"mum\") to a contact so Jandal can call them by name.",
+                    text = "Tap + to map a nickname (e.g. \"mum\") to a contact so VIER can call them by name.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -164,7 +164,7 @@ fun ContactAliasesScreen(
 
 private const val SPELLING_HINT =
     "Add nicknames like \"wife\" or \"Mum\" so you can say \"call Mum\".\n" +
-        "Tip: add sound-alike spellings, like \"laurel\" for Laurelle, so Jandal understands how you say names."
+        "Tip: add sound-alike spellings, like \"laurel\" for Laurelle, so VIER understands how you say names."
 
 @Composable
 private fun AliasRow(

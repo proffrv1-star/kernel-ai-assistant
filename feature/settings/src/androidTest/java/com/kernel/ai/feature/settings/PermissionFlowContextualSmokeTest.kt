@@ -62,7 +62,7 @@ class PermissionFlowContextualSmokeTest {
             Log.w("PERMISSION_FLOW", "Tag 'permission_dialog_hands_free_calling' not exposed; using text fallback")
         }
         harness.assertTextVisible("Allow hands-free calling?")
-        harness.assertTextContainsVisible("Jandal needs Phone permission")
+        harness.assertTextContainsVisible("VIER needs Phone permission")
         harness.assertTextVisible("Open dialer this time")
         harness.assertTextVisible("Allow hands-free calling")
         harness.assertTextVisible("Not now")
@@ -95,7 +95,7 @@ class PermissionFlowContextualSmokeTest {
 
         // Assert initial hands-free calling dialog (app-owned).
         harness.assertTextVisible("Allow hands-free calling?")
-        harness.assertTextContainsVisible("Jandal needs Phone permission")
+        harness.assertTextContainsVisible("VIER needs Phone permission")
         harness.assertTextVisible("Open dialer this time")
         harness.assertTextVisible("Allow hands-free calling")
         harness.assertTextVisible("Not now")
@@ -185,7 +185,7 @@ class PermissionFlowContextualSmokeTest {
             if (showsInitialRationale) {
                 harness.assertTextContainsVisible("Allow Jandal to control Do Not Disturb")
                 harness.assertTextContainsVisible(
-                    "Android requires special access before Jandal can turn Do Not Disturb on or off.",
+                    "Android requires special access before VIER can turn Do Not Disturb on or off.",
                 )
                 harness.assertTextContainsVisible("Open DND access settings")
                 harness.assertTextContainsVisible("Not now")
@@ -206,7 +206,7 @@ class PermissionFlowContextualSmokeTest {
             if (hasBlockedState) {
                 harness.assertTextContainsVisible("Jandal still needs Do Not Disturb access")
                 harness.assertTextContainsVisible(
-                    "Grant Do Not Disturb access in Android settings, then return to Jandal to continue.",
+                    "Grant Do Not Disturb access in Android settings, then return to VIER to continue.",
                 )
                 harness.assertTextContainsVisible("Open DND access settings")
                 harness.assertTextNotVisible("Do Not Disturb is on")
@@ -256,7 +256,7 @@ class PermissionFlowContextualSmokeTest {
             if (showsInitialRationale) {
                 harness.assertTextContainsVisible("Allow Jandal to modify system settings")
                 harness.assertTextContainsVisible(
-                    "Android requires special access before Jandal can change settings such as screen brightness.",
+                    "Android requires special access before VIER can change settings such as screen brightness.",
                 )
                 harness.assertTextContainsVisible("Open settings access")
                 harness.assertTextContainsVisible("Not now")
@@ -278,7 +278,7 @@ class PermissionFlowContextualSmokeTest {
             if (hasBlockedState) {
                 harness.assertTextContainsVisible("Jandal still needs settings access")
                 harness.assertTextContainsVisible(
-                    "Jandal still does not have access to modify system settings.",
+                    "VIER still does not have access to modify system settings.",
                 )
                 harness.assertTextContainsVisible("Open settings access")
                 harness.assertTextNotVisible("Brightness set to")

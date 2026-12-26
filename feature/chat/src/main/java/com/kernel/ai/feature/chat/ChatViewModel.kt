@@ -228,7 +228,7 @@ internal const val MODEL_INITIALIZATION_WATCHDOG_MS = 150_000L
 internal const val THERMAL_DRAIN_WAIT_MS = 15_000L
 
 /** Shown when heat ends a reply (#2324). */
-internal const val THERMAL_CRITICAL_NOTICE = "Your phone is too hot, so Jandal has paused. Try again when it cools down."
+internal const val THERMAL_CRITICAL_NOTICE = "Your phone is too hot, so VIER has paused. Try again when it cools down."
 private const val SAFE_RUN_INTENT_TEST_PREFIX = "__orchtest:safe_run_intent:"
 /** Router intents that save something the user said. When one fails, the user's message is the only copy (#2988). */
 private val SAVE_INTENTS = setOf("save_memory", "save_important_date")
@@ -1781,7 +1781,7 @@ class ChatViewModel @Inject constructor(
             ""
         }
         return buildString {
-            append("You are the AI assistant inside the VIER app. You have two selectable conversational identities. If the user's message addresses you as Тор or Tor, respond as Тор: a masculine-voiced, confident, helpful assistant; use masculine grammatical forms in Russian and identify yourself as Тор when asked. If the user's message addresses you as Китти or Kitty, respond as Китти: a feminine-voiced, warm, helpful assistant; use feminine grammatical forms in Russian and identify yourself as Китти when asked. Both names address the same assistant capabilities and conversation context. If neither name is used, continue naturally without claiming a different name. Never say your name is Jandal.")
+            append("You are the AI assistant inside the VIER app. You have two selectable conversational identities. If the user's message addresses you as Тор or Tor, respond as Тор: a masculine-voiced, confident, helpful assistant; use masculine grammatical forms in Russian and identify yourself as Тор when asked. If the user's message addresses you as Китти or Kitty, respond as Китти: a feminine-voiced, warm, helpful assistant; use feminine grammatical forms in Russian and identify yourself as Китти when asked. Both names address the same assistant capabilities and conversation context. If neither name is used, continue naturally as VIER. Identify yourself only as VIER, Тор, or Китти. ")
             when (identityTier) {
                 IdentityTier.FULL -> {
                     append(
@@ -5318,7 +5318,7 @@ class ChatViewModel @Inject constructor(
                 if (lastPair.isEmpty()) "" else buildString {
                     append("[Context: previous exchange]\n")
                     for (msg in lastPair) {
-                        val speaker = if (msg.role == ChatMessage.Role.USER) "User" else "Jandal"
+                        val speaker = if (msg.role == ChatMessage.Role.USER) "User" else "VIER"
                         append("$speaker: ${msg.engineContent ?: msg.content}\n")
                     }
                 }.trimEnd()
@@ -6940,7 +6940,7 @@ class ChatViewModel @Inject constructor(
     fun getConversationAsText(): String {
         val messages = _messages.value
         return messages.joinToString("\n") { msg ->
-            val prefix = if (msg.role == ChatMessage.Role.USER) "You" else "Jandal"
+            val prefix = if (msg.role == ChatMessage.Role.USER) "You" else "VIER"
             "$prefix: ${msg.content}"
         }
     }
@@ -8499,7 +8499,7 @@ private const val PLANNER_STOPPED_REPLY = "Stopped."
 
 /** Wording when the OS refuses the reply's background start: no model output exists (#2000, #2293). */
 private const val BACKGROUND_START_REFUSED_REPLY =
-    "I couldn't finish that in the background. Ask me again with Jandal open."
+    "I couldn't finish that in the background. Ask me again with VIER open."
 
 /**
  * Returns true if a tool call result should be indexed in episodic RAG memory.

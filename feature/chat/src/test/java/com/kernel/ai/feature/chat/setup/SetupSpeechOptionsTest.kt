@@ -25,7 +25,7 @@ class SetupSpeechOptionsTest {
     @Test
     fun `the reason is shown only when Android's listener is not offered`() {
         assertNull(SetupSpeechOptions.inputReason(androidNativeReady = true))
-        assertTrue(SetupSpeechOptions.inputReason(androidNativeReady = false)!!.contains("Automatic"))
+        assertTrue(SetupSpeechOptions.inputReason(androidNativeReady = false)!!.contains("автоматический режим"))
     }
 
     @Test
@@ -33,7 +33,7 @@ class SetupSpeechOptionsTest {
         assertNull(SetupSpeechOptions.inputReason(androidNativeReady = true, isRelease = true))
         val reason = SetupSpeechOptions.inputReason(androidNativeReady = false, isRelease = true)!!
         assertTrue(reason.contains("asr4all"))
-        assertTrue(reason.contains("once it has downloaded"))
+        assertTrue(reason.contains("после загрузки"))
     }
 
     @Test

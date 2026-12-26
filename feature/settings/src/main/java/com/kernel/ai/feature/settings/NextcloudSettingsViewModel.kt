@@ -30,7 +30,7 @@ enum class NextcloudListFilter(val label: String) {
     ALL("All"),
     CONNECTED("Connected"),
     NEXTCLOUD_ONLY("Nextcloud only"),
-    JANDAL_ONLY("Jandal only"),
+    JANDAL_ONLY("VIER only"),
     NEEDS_ATTENTION("Needs attention"),
 }
 
@@ -38,7 +38,7 @@ enum class NextcloudListFilter(val label: String) {
 enum class NextcloudListSection(val title: String) {
     CONNECTED("Connected lists"),
     NEXTCLOUD_ONLY("Nextcloud only"),
-    JANDAL_ONLY("Jandal only"),
+    JANDAL_ONLY("VIER only"),
 }
 
 /** One row of the Nextcloud lists screen; a list appears in exactly one section. */
@@ -481,7 +481,7 @@ class NextcloudSettingsViewModel @Inject constructor(
             _state.value = _state.value.copy(busy = true, feedback = null)
             adapter.importCollection(collection).fold(
                 onSuccess = {
-                    _state.value = _state.value.copy(busy = false, feedback = "List added to Jandal")
+                    _state.value = _state.value.copy(busy = false, feedback = "List added to VIER")
                 },
                 onFailure = { error ->
                     _state.value = _state.value.copy(busy = false, feedback = safeMessage(error))

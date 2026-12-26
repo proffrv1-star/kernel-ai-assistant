@@ -129,7 +129,7 @@ internal fun aggregateKokoroSpeedRuns(
 
 /** Fixed passage, one sentence per entry: a reply is phonemised one sentence at a time, so the test is too. */
 internal val KOKORO_SPEED_TEST_SENTENCES: List<String> = listOf(
-    "Jandal reads replies aloud on this phone.",
+    "VIER reads replies aloud on this phone.",
     "Speech should keep pace with the words, so the first sentence starts quickly and the rest follows without a gap.",
     "Longer replies are split into sentences, and each sentence is made while the previous one plays.",
 )

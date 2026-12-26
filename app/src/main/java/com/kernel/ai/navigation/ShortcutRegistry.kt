@@ -106,7 +106,7 @@ object ShortcutRegistry {
     /** Learn catalogue shortcut (recordable from Tools, not favourite-eligible). */
     val learn = ShortcutDef(
         id = "learn",
-        label = "Learn what Jandal can do",
+        label = "Learn what VIER can do",
         icon = Icons.AutoMirrored.Filled.MenuBook,
         route = ROUTE_TOOLS_LEARN,
         canFavourite = false,

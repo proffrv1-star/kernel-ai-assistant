@@ -108,7 +108,7 @@ class SpeechRecognitionSectionTest {
         }
         composeTestRule
             .onNode(
-                hasText("Read the Terms of Use") and
+                hasText("Прочитать условия использования") and
                     hasAnyAncestor(hasTestTag(speechEngineTestTag(VoiceInputEngine.Asr4all))),
                 useUnmergedTree = true,
             )

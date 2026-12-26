@@ -128,7 +128,7 @@ fun LegalPrivacyScreen(
                     .fillMaxWidth()
                     .clickable(onClick = onOpenSourceLicenses),
                 headlineContent = { Text("Open-source licences") },
-                supportingContent = { Text("Licences for third-party software in Jandal") },
+                supportingContent = { Text("Licences for third-party software in VIER") },
                 trailingContent = { Icon(Icons.Default.ChevronRight, contentDescription = null) },
             )
             HorizontalDivider()
@@ -143,7 +143,7 @@ fun LegalPrivacyScreen(
             ListItem(
                 modifier = Modifier.fillMaxWidth().clickable(onClick = onOpenDataPrivacySummary),
                 headlineContent = { Text("Data & Privacy Summary") },
-                supportingContent = { Text("How Jandal handles your data") },
+                supportingContent = { Text("How VIER handles your data") },
                 trailingContent = { Icon(Icons.Default.ChevronRight, contentDescription = null) },
             )
             HorizontalDivider()

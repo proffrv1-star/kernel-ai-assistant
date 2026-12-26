@@ -20,13 +20,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
 /** Label of the Terms of Use checkbox. Tests and the setup step look it up by this text (#1998). */
-const val TERMS_CHECKBOX_LABEL = "I agree to the Terms of Use"
+const val TERMS_CHECKBOX_LABEL = "Я принимаю условия использования"
 
 /** Label of the link that opens the Terms of Use sheet. */
-const val TERMS_LINK_LABEL = "Read the Terms of Use"
+const val TERMS_LINK_LABEL = "Прочитать условия использования"
 
 /**
- * "I agree to the Terms of Use" checkbox with a link that opens the Terms sheet (#1998). Tapping the label or the
+ * "Я принимаю условия использования" checkbox with a link that opens the Terms sheet (#1998). Tapping the label or the
  * box toggles the checkbox; the link is a separate control so opening the Terms never changes the checkbox.
  */
 @Composable

@@ -20,8 +20,8 @@ object ModelRoleCopy {
 
     /** One line under the role title. */
     fun roleSummary(role: ModelRole): String = when (role) {
-        ModelRole.CHAT_BRAIN -> "Jandal needs one of these to chat."
-        ModelRole.MEMORY_SEARCH -> "Required. Jandal can't remember things without it."
+        ModelRole.CHAT_BRAIN -> "VIER needs one of these to chat."
+        ModelRole.MEMORY_SEARCH -> "Required. VIER can't remember things without it."
         ModelRole.QUICK_COMMANDS -> "Built in. Nothing to download."
     }
 
@@ -48,7 +48,7 @@ object ModelRoleCopy {
     fun purpose(model: KernelModel): String = when (model) {
         KernelModel.GEMMA_4_E4B -> "Answers your questions and chats, with more detail."
         KernelModel.GEMMA_4_E2B -> "Fast chat model that runs on any supported phone."
-        KernelModel.ARCTIC_EMBED_M_V1_5 -> "Helps Jandal remember and find things you've told it."
+        KernelModel.ARCTIC_EMBED_M_V1_5 -> "Helps VIER remember and find things you've told it."
         KernelModel.ARCTIC_EMBED_V1_5_VOCAB -> "Vocabulary that memory search needs alongside Arctic Embed."
         KernelModel.MINI_LM -> "Recognises common requests like alarms and timers, offline."
         else -> model.displayName
@@ -91,11 +91,11 @@ object ModelRoleCopy {
     // ── Delete confirmation ─────────────────────────────────────────────────
     const val DELETE_WARNING_TITLE = "Delete a required model?"
     fun deleteWarningBody(model: KernelModel): String =
-        "Jandal needs ${model.displayName} to work. Until it is downloaded again, chat or memory search may stop."
+        "VIER needs ${model.displayName} to work. Until it is downloaded again, chat or memory search may stop."
 
     // ── Still needed card ───────────────────────────────────────────────────
     const val STILL_NEEDED_TITLE = "Still needed"
-    const val ALL_SET_TEXT = "All set: Jandal has everything it needs"
+    const val ALL_SET_TEXT = "All set: VIER has everything it needs"
 
     fun stillNeededLabel(item: StillNeededItem): String {
         val name = roleTitle(item.role)

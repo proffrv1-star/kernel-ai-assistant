@@ -37,12 +37,12 @@ internal fun TermsPromptBanner(
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
             Text(
-                text = "Please review Jandal's Terms of Use",
+                text = "Please review VIER's Terms of Use",
                 style = MaterialTheme.typography.titleSmall,
             )
             Text(
                 text = "The asr4all speech model needs the Terms accepted. " +
-                    "Until you accept, Jandal uses your phone's own speech recognition.",
+                    "Until you accept, VIER uses your phone's own speech recognition.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

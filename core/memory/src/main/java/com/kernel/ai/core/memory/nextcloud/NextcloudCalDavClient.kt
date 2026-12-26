@@ -211,7 +211,7 @@ class OkHttpCalDavTransport internal constructor(
 
         fun insecureUrlFailure() = NextcloudConnectionException(
             NextcloudFailure.Code.INSECURE_URL,
-            "Nextcloud requires HTTPS. Reconnect this account with an https:// address; your Jandal " +
+            "Nextcloud requires HTTPS. Reconnect this account with an https:// address; your VIER " +
                 "lists stay on this device.",
         )
 

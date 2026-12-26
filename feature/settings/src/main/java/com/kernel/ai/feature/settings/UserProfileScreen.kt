@@ -135,7 +135,7 @@ fun UserProfileScreen(
             Spacer(Modifier.height(4.dp))
 
             Text(
-                text = "Tell Jandal about yourself. This is injected into every conversation so Jandal always has context about you.",
+                text = "Tell VIER about yourself. This is injected into every conversation so VIER always has context about you.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

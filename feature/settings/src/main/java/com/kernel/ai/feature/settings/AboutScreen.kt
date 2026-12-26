@@ -144,7 +144,7 @@ fun AboutScreen(
             ListItem(
                 modifier = Modifier.fillMaxWidth(),
                 headlineContent = { Text("Version") },
-                supportingContent = { Text("Jandal AI 🩴 · v$versionName ($versionCode)") },
+                supportingContent = { Text("VIER · v$versionName ($versionCode)") },
             )
             HorizontalDivider()
 

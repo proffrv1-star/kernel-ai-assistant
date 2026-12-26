@@ -85,7 +85,7 @@ object CapabilityRegistry {
         CapabilityDefinition(
             key = CapabilityKey.VoiceInput,
             label = "Voice input",
-            description = "Listen for a user voice command through Jandal's on-device voice path.",
+            description = "Listen for a user voice command through VIER's on-device voice path.",
             requirements = listOf(
                 CapabilityRequirement.RuntimePermission(Manifest.permission.RECORD_AUDIO),
                 CapabilityRequirement.PlatformCapability(PlatformCapabilityKey.ForegroundMicrophoneService),
@@ -114,7 +114,7 @@ object CapabilityRegistry {
                 CapabilityFallback(
                     action = CapabilityFallbackAction.ProfileLocation,
                     label = "Use saved profile location",
-                    description = "Use a location the user has saved in their Jandal profile.",
+                    description = "Use a location the user has saved in their VIER profile.",
                 ),
                 CapabilityFallback(
                     action = CapabilityFallbackAction.HomeLocation,
@@ -141,7 +141,7 @@ object CapabilityRegistry {
         CapabilityDefinition(
             key = CapabilityKey.HandsFreeCalling,
             label = "Hands-free calling",
-            description = "Place calls directly when the user explicitly asks Jandal to call someone.",
+            description = "Place calls directly when the user explicitly asks VIER to call someone.",
             requirements = listOf(
                 CapabilityRequirement.RuntimePermission(Manifest.permission.CALL_PHONE),
             ),
@@ -164,14 +164,14 @@ object CapabilityRegistry {
                 CapabilityFallback(
                     action = CapabilityFallbackAction.ManualImportantDateEntry,
                     label = "Add important dates manually",
-                    description = "Let the user save birthdays and important dates directly in Jandal.",
+                    description = "Let the user save birthdays and important dates directly in VIER.",
                 ),
             ),
         ),
         CapabilityDefinition(
             key = CapabilityKey.CalendarWrite,
             label = "Calendar events",
-            description = "Add events to your default calendar when you ask Jandal to schedule something. " +
+            description = "Add events to your default calendar when you ask VIER to schedule something. " +
                 "Needs both calendar read and write, because the default calendar is chosen from the calendars on the phone.",
             requirements = listOf(
                 CapabilityRequirement.RuntimePermission(Manifest.permission.READ_CALENDAR),
@@ -189,7 +189,7 @@ object CapabilityRegistry {
                 CapabilityFallback(
                     action = CapabilityFallbackAction.ExplainLimitation,
                     label = "Explain limitation",
-                    description = "Tell the user Android requires notification policy access before Jandal can control DND.",
+                    description = "Tell the user Android requires notification policy access before VIER can control DND.",
                 ),
             ),
         ),
@@ -204,7 +204,7 @@ object CapabilityRegistry {
                 CapabilityFallback(
                     action = CapabilityFallbackAction.ExplainLimitation,
                     label = "Explain limitation",
-                    description = "Tell the user Android requires special access before Jandal can change these settings.",
+                    description = "Tell the user Android requires special access before VIER can change these settings.",
                 ),
             ),
         ),
@@ -218,14 +218,14 @@ object CapabilityRegistry {
             fallbacks = listOf(
                 CapabilityFallback(
                     action = CapabilityFallbackAction.ManualAppLaunch,
-                    label = "Open Jandal manually",
-                    description = "The user can launch Jandal directly when the assistant role is not configured.",
+                    label = "Open VIER manually",
+                    description = "The user can launch VIER directly when the assistant role is not configured.",
                 ),
             ),
         ),
         CapabilityDefinition(
             key = CapabilityKey.HeyJandal,
-            label = "Hey Jandal",
+            label = "Voice activation",
             description = "Enable wake-word and assistant-style voice activation when role and microphone readiness are satisfied.",
             requirements = listOf(
                 CapabilityRequirement.Role(RoleRequirementKey.Assistant),
@@ -236,14 +236,14 @@ object CapabilityRegistry {
                 CapabilityFallback(
                     action = CapabilityFallbackAction.DisabledUntilSetupComplete,
                     label = "Keep disabled until setup is complete",
-                    description = "Do not enable Hey Jandal until the assistant role and microphone path are ready.",
+                    description = "Do not enable voice activation until the assistant role and microphone path are ready.",
                 ),
             ),
         ),
         CapabilityDefinition(
             key = CapabilityKey.JandalAlarmsTimers,
-            label = "Jandal alarms, timers, and reminders",
-            description = "Schedule and present Jandal-owned alarms, timers, reminders, and due-date alerts inside the app.",
+            label = "VIER alarms, timers, and reminders",
+            description = "Schedule and present VIER-owned alarms, timers, reminders, and due-date alerts inside the app.",
             requirements = listOf(
                 CapabilityRequirement.RuntimePermission(Manifest.permission.POST_NOTIFICATIONS),
                 CapabilityRequirement.PlatformCapability(PlatformCapabilityKey.NotificationsEnabled),
@@ -255,7 +255,7 @@ object CapabilityRegistry {
                 CapabilityFallback(
                     action = CapabilityFallbackAction.DegradedAlarmTimerAlert,
                     label = "Create with explicit degraded behaviour",
-                    description = "Only proceed when Jandal can clearly explain any notification, exact-alarm, full-screen, or boot-restore limitation.",
+                    description = "Only proceed when VIER can clearly explain any notification, exact-alarm, full-screen, or boot-restore limitation.",
                 ),
             ),
         ),

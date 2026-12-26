@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.kernel.ai.core.ui.theme.JandalTheme
 
 /**
- * "Hear a sample", or "Stop sample" while this voice plays (#2174). Shared by setup and Settings › Voice. A second
+ * "Послушать образец", or "Остановить" while this voice plays (#2174). Shared by setup and Settings › Voice. A second
  * tap stops the sample; the caller decides what starting one stops.
  */
 @Composable
@@ -37,8 +37,8 @@ fun VoiceSampleButton(
             .heightIn(min = 48.dp)
             .semantics {
                 // The label is the same for every voice, so the description names the voice for screen readers.
-                contentDescription = if (playing) "Stop sample of $voiceName" else "Hear a sample of $voiceName"
-                if (playing) stateDescription = "Playing"
+                contentDescription = if (playing) "Остановить образец: $voiceName" else "Послушать образец: $voiceName"
+                if (playing) stateDescription = "Воспроизводится"
             },
         colors = ButtonDefaults.outlinedButtonColors(contentColor = JandalTheme.colors.accent),
     ) {
@@ -47,6 +47,6 @@ fun VoiceSampleButton(
             contentDescription = null,
             modifier = Modifier.size(18.dp),
         )
-        Text(text = if (playing) "Stop sample" else "Hear a sample", modifier = Modifier.padding(start = 8.dp))
+        Text(text = if (playing) "Остановить" else "Послушать образец", modifier = Modifier.padding(start = 8.dp))
     }
 }

@@ -3,7 +3,7 @@ package com.kernel.ai.core.permissions
 /** Destination id for Jandal's App Permissions screen. The app's nav host maps it to a route. */
 const val APP_PERMISSIONS_DESTINATION = "app_permissions"
 
-private const val APP_PERMISSIONS_TAIL = "Turn it on in Jandal Settings, under App Permissions."
+private const val APP_PERMISSIONS_TAIL = "Turn it on in VIER Settings, under App Permissions."
 
 /**
  * Plain-language reply when this capability is missing. Chat, the widget and Quick Actions all
@@ -20,7 +20,7 @@ fun CapabilityKey.requiredReply(): String = when (this) {
         "I need calendar access to do that. $APP_PERMISSIONS_TAIL"
     CapabilityKey.VoiceInput, CapabilityKey.HeyJandal ->
         "I need microphone access to do that. $APP_PERMISSIONS_TAIL"
-    CapabilityKey.DefaultAssistant -> "I need to be your default assistant to do that. Choose Jandal in Android Settings."
+    CapabilityKey.DefaultAssistant -> "I need to be your default assistant to do that. Choose VIER in Android Settings."
     CapabilityKey.JandalAlarmsTimers -> "I need permission to set alarms and timers. Allow it in Android Settings."
 }
 

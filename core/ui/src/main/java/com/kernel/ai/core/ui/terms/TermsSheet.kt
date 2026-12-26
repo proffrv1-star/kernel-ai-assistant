@@ -62,12 +62,12 @@ fun TermsSheet(termsText: String?, onDismiss: () -> Unit) {
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(text = "Terms of Use", style = MaterialTheme.typography.titleLarge)
+            Text(text = "Условия использования", style = MaterialTheme.typography.titleLarge)
             Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopStart) {
                 when {
                     termsText == null -> CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
                     termsText.isBlank() -> Text(
-                        text = "The Terms of Use could not be loaded. Try again after restarting Jandal.",
+                        text = "Не удалось загрузить условия использования. Перезапустите VIER и попробуйте снова.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     else -> Column(
@@ -83,7 +83,7 @@ fun TermsSheet(termsText: String?, onDismiss: () -> Unit) {
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
             ) {
-                Text("Done")
+                Text("Готово")
             }
         }
     }

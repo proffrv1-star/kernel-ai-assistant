@@ -7311,7 +7311,7 @@ class NativeIntentHandlerTest {
 
             assertInstanceOf(SkillResult.Failure::class.java, result)
             val error = (result as SkillResult.Failure).error
-            assertTrue(error.startsWith("Jandal could not turn Do Not Disturb on."))
+            assertTrue(error.startsWith("VIER could not turn Do Not Disturb on."))
             assertFalse(error.contains("unchanged"))
         }
 
@@ -7326,7 +7326,7 @@ class NativeIntentHandlerTest {
 
             assertInstanceOf(SkillResult.Failure::class.java, result)
             val error = (result as SkillResult.Failure).error
-            assertTrue(error.contains("Jandal turned off its own Do Not Disturb"))
+            assertTrue(error.contains("VIER turned off its own Do Not Disturb"))
             assertTrue(error.contains("another mode or schedule is still keeping it on (priority only)"))
             assertFalse(error.contains("unchanged"))
         }

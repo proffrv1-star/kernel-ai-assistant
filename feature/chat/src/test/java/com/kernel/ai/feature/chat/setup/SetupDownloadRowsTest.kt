@@ -27,7 +27,7 @@ class SetupDownloadRowsTest {
         val rows = downloadRows(models, voices)
 
         assertEquals(
-            listOf("Chat and answers", "Memory and search", "Offline speech recognition", "Cori natural voice"),
+            listOf("Чат и ответы", "Память и поиск", "Офлайн-распознавание речи", "Естественный голос Cori"),
             rows.map { it.plainName },
         )
         assertEquals(KernelModel.GEMMA_4_E4B.displayName, rows.first().technicalName)
@@ -40,7 +40,7 @@ class SetupDownloadRowsTest {
     fun `a mid-range plan names E-2B as chat and answers`() {
         val rows = downloadRows(listOf(KernelModel.GEMMA_4_E2B) + arctic, emptyList())
 
-        assertEquals("Chat and answers", rows.first().plainName)
+        assertEquals("Чат и ответы", rows.first().plainName)
         assertEquals(KernelModel.GEMMA_4_E2B.displayName, rows.first().technicalName)
         assertEquals(KernelModel.GEMMA_4_E2B.approxSizeBytes, rows.first().bytes)
     }
@@ -50,7 +50,7 @@ class SetupDownloadRowsTest {
         // Gemma and Cori are on the phone, so the view model leaves them out of the plan.
         val rows = downloadRows(arctic, emptyList())
 
-        assertEquals(listOf("Memory and search"), rows.map { it.plainName })
+        assertEquals(listOf("Память и поиск"), rows.map { it.plainName })
     }
 
     @Test
@@ -69,7 +69,7 @@ class SetupDownloadRowsTest {
 
         val rows = downloadRows(models, voices)
 
-        assertEquals(listOf("Chat and answers", "Cori natural voice", "Inflect Micro"), rows.map { it.plainName })
+        assertEquals(listOf("Чат и ответы", "Естественный голос Cori", "Inflect Micro"), rows.map { it.plainName })
         assertEquals(inflect.sumOf { it.approxSizeBytes }, rows.last().bytes)
         assertEquals(total(models, voices), rows.sumOf { it.bytes })
     }

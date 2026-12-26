@@ -69,7 +69,7 @@ fun ModelSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("🩴 Model Settings") },
+                title = { Text("Настройки моделей") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -86,7 +86,7 @@ fun ModelSettingsScreen(
         ) {
             uiState.e2bSettings?.let { settings ->
                 ModelSettingsCard(
-                    modelName = "Gemma 4 E-2B",
+                    modelName = KernelModel.GEMMA_4_E2B.displayName,
                     settings = settings,
                     capabilities = KernelModel.GEMMA_4_E2B.capabilities,
                     state = uiState.e2bAvailability,
@@ -100,7 +100,7 @@ fun ModelSettingsScreen(
 
             uiState.e4bSettings?.let { settings ->
                 ModelSettingsCard(
-                    modelName = "Gemma 4 E-4B",
+                    modelName = KernelModel.GEMMA_4_E4B.displayName,
                     settings = settings,
                     capabilities = KernelModel.GEMMA_4_E4B.capabilities,
                     state = uiState.e4bAvailability,
@@ -263,7 +263,7 @@ private fun ModelSettingsCard(
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
-                        text = "Multi-Token Prediction for faster responses. Only effective on Gemma 4 models. Requires app restart.",
+                        text = "Ускорение ответов ТОР с помощью предсказания нескольких токенов. Требуется перезапуск приложения.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -435,7 +435,7 @@ private fun ModelSettingsScreenPreview() {
             speculativeDecodingEnabled = false,
         )
         ModelSettingsCard(
-            modelName = "Gemma 4 E-2B",
+            modelName = KernelModel.GEMMA_4_E2B.displayName,
             settings = sampleSettings,
             capabilities = KernelModel.GEMMA_4_E2B.capabilities,
             contextCapTokens = 8000,

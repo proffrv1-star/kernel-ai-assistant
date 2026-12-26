@@ -10,19 +10,19 @@ import java.util.concurrent.ConcurrentHashMap
 /** Home-screen items the app can offer to pin (#2194). */
 enum class HomeItem(val title: String, val description: String, val fallbackHowTo: String) {
     JANDAL_WIDGET(
-        title = "Jandal widget",
-        description = "Voice and text quick actions for Jandal",
-        fallbackHowTo = "Long-press an empty spot on your home screen, tap Widgets, then pick Jandal.",
+        title = "VIER widget",
+        description = "Voice and text quick actions for VIER",
+        fallbackHowTo = "Long-press an empty spot on your home screen, tap Widgets, then pick VIER.",
     ),
     LISTS_WIDGET(
         title = "Lists widget",
         description = "Items from one of your lists at a glance",
-        fallbackHowTo = "Long-press an empty spot on your home screen, tap Widgets, pick Jandal, then Lists.",
+        fallbackHowTo = "Long-press an empty spot on your home screen, tap Widgets, pick VIER, then Lists.",
     ),
     LISTS_SHORTCUT(
         title = "Lists shortcut",
         description = "Open Lists straight from a home-screen icon",
-        fallbackHowTo = "Long-press the Jandal icon in your app drawer and drag Lists onto your home screen.",
+        fallbackHowTo = "Long-press the VIER icon in your app drawer and drag Lists onto your home screen.",
     ),
 }
 
