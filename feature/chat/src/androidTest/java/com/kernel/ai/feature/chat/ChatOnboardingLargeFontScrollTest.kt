@@ -21,7 +21,7 @@ import org.junit.Test
 
 /**
  * Chat onboarding at font scale 2.0 in a 360 dp wide window (#2111). With enough model rows the content is taller
- * than the screen, so "Manage models" must start outside the viewport and be reachable by scrolling.
+ * than the screen, so "Управление моделями" must start outside the viewport and be reachable by scrolling.
  *
  * The forced-size test host has no system bars, so this test cannot check the system-bar inset padding; that is
  * verified on the S23U capture instead.
@@ -63,7 +63,7 @@ class ChatOnboardingLargeFontScrollTest {
             }
         }
 
-        composeRule.onNodeWithText("Manage models").assertIsNotDisplayed()
-        composeRule.onNodeWithText("Manage models").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Управление моделями").assertIsNotDisplayed()
+        composeRule.onNodeWithText("Управление моделями").performScrollTo().assertIsDisplayed()
     }
 }

@@ -166,7 +166,7 @@ fun SettingsScreen(
                     .fillMaxWidth()
                     .clickable { onNavigateToModelSettings() },
                 headlineContent = { Text("Model settings") },
-                supportingContent = { Text("Inference parameters for Gemma 4 models") },
+                supportingContent = { Text("Параметры работы моделей ТОР") },
                 leadingContent = { Icon(Icons.Default.Tune, contentDescription = null) },
                 trailingContent = { Icon(Icons.Default.ChevronRight, contentDescription = null) },
             )
@@ -353,7 +353,7 @@ private fun SettingsScreenPreview() {
             ) {
                 ListItem(
                     headlineContent = { Text("Preferred model") },
-                    supportingContent = { Text("Gemma 4 E-4B · GPU · FLAGSHIP") },
+                    supportingContent = { Text("ТОР (расширенная версия) · GPU") },
                     leadingContent = { Icon(Icons.Default.SmartToy, contentDescription = null) },
                 )
                 HorizontalDivider()

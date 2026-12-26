@@ -25,9 +25,9 @@ class ChatScreenModelInitFailureTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Couldn't start the on-device model").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Не удалось запустить локальную модель").assertIsDisplayed()
         composeTestRule.onNodeWithText("Failed to load AI model: GPU context lost").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Retry model loading").assertIsDisplayed().performClick()
+        composeTestRule.onNodeWithText("Повторить запуск модели").assertIsDisplayed().performClick()
 
         assertEquals(1, retryCount)
     }

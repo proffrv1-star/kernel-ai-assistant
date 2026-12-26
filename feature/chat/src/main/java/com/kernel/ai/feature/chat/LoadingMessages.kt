@@ -1,12 +1,12 @@
 package com.kernel.ai.feature.chat
 
 /**
- * Fun themed loading messages for Jandal AI.
+ * Russian themed loading messages for VIER.
  *
  * Model loading uses 3-step narrative sequences. Call [randomTheme] on each init to pick a theme,
  * then display step 1, 2, 3 sequentially as the engine warms up.
  *
- * Tone: casual, playful, slightly Kiwi (New Zealand).
+ * Tone: casual and playful.
  */
 internal object LoadingMessages {
 
@@ -14,122 +14,122 @@ internal object LoadingMessages {
     val themes: List<Triple<String, String, String>> = listOf(
         // 🏗️ Digital Construction
         Triple(
-            "Gathering the stray pixels…",
-            "Building the logic bridge…",
-            "Painting the interface gold.",
+            "Собираем разбежавшиеся пиксели…",
+            "Строим логический мост…",
+            "Завершаем настройку интерфейса.",
         ),
         // 💎 Gemologist (Gemma Theme)
         Triple(
-            "Mining the raw weights…",
-            "Faceting the neural network…",
-            "Setting the gems in the crown.",
+            "Подготавливаем веса модели…",
+            "Настраиваем нейросеть…",
+            "Последние штрихи.",
         ),
         // 🍳 Kernel Kitchen
         Triple(
-            "Preheating the GPU…",
-            "Seasoning the data points…",
-            "Letting the tokens simmer.",
+            "Разогреваем графический процессор…",
+            "Подготавливаем данные…",
+            "Обрабатываем токены.",
         ),
         // 💾 Retro Hardware
         Triple(
-            "Adjusting the rabbit ear antennas…",
-            "Inserting Disc 2 of 4…",
-            "Tapping the side of the monitor.",
+            "Настраиваем антенны…",
+            "Загружаем данные…",
+            "Проверяем экран.",
         ),
         // 🧙 Techno-Wizard
         Triple(
-            "Casting the initialization spell…",
-            "Summoning the hidden layers…",
-            "Binding the spirit to the silicon.",
+            "Произносим заклинание запуска…",
+            "Вызываем скрытые слои…",
+            "Оживляем кремний.",
         ),
         // 🦆 Duck Pond
         Triple(
-            "Rounding up the ducks…",
-            "Convincing them to stand in a row…",
-            "Giving them tiny little hats.",
+            "Собираем уток…",
+            "Выстраиваем их в ряд…",
+            "Раздаём маленькие шляпы.",
         ),
         // 🛸 Sci-Fi Reboot
         Triple(
-            "Recalibrating the flux capacitors…",
-            "Diverting power from life support to logic…",
-            "Engaging the hyper-drive.",
+            "Калибруем конденсаторы…",
+            "Перенаправляем питание…",
+            "Включаем гипердвигатель.",
         ),
         // 🖖 Chief Engineer (Star Trek)
         Triple(
-            "Re-aligning the dilithium crystals…",
-            "Venting drive plasma from the nacelles…",
-            "Overclocking the warp core (Don't tell the Captain).",
+            "Настраиваем кристаллы…",
+            "Стабилизируем ядро…",
+            "Проверяем системы.",
         ),
         // 🚀 Transporter Room
         Triple(
-            "Energizing the pattern buffers…",
-            "Compensating for annular confinement beam drift…",
-            "Materializing the neural network.",
+            "Запускаем буферы…",
+            "Компенсируем помехи…",
+            "Материализуем нейросеть.",
         ),
         // 📡 Sensor Sweep
         Triple(
-            "Adjusting the lateral sensor array…",
-            "Filtering out subspace interference…",
-            "Locking onto the Gemma signal.",
+            "Настраиваем датчики…",
+            "Фильтруем помехи…",
+            "Ловим сигнал ТОР.",
         ),
         // ⚕️ Sickbay
         Triple(
-            "Please state the nature of the medical emergency…",
-            "Calibrating the cortical monitors…",
-            "Stimulating the synaptic pathways.",
+            "Проверяем системы…",
+            "Калибруем датчики…",
+            "Активируем нейронные связи.",
         ),
         // 🧊 Borg Collective
         Triple(
-            "Assimilating local datasets…",
-            "Harmonizing the hive mind…",
-            "Resistance is futile (but loading is mandatory).",
+            "Подготавливаем локальные данные…",
+            "Синхронизируем систему…",
+            "Завершаем загрузку.",
         ),
         // 🪐 Technobabble Special
         Triple(
-            "Modulating the phase variance…",
-            "Reversing the polarity of the neutron flow…",
-            "Rerouting auxiliary power to the logic sub-routines.",
+            "Настраиваем фазы…",
+            "Проверяем питание…",
+            "Запускаем логические модули.",
         ),
         // 🥝 Kiwi Warmup
         Triple(
-            "Sharpening my rugby knowledge…",
-            "Checking the weather in Wellington…",
-            "Dusting off my Māori vocab.",
+            "Освежаем знания…",
+            "Проверяем готовность…",
+            "Подготавливаем словарь.",
         ),
         // 🧠 Neural Wrangling
         Triple(
-            "Wrangling the neural weights…",
-            "Asking the kiwi birds for wisdom…",
-            "Loading up on pavlova energy.",
+            "Настраиваем нейронные веса…",
+            "Собираем идеи…",
+            "Набираемся энергии.",
         ),
         // ☕ Flat White Fuel
         Triple(
-            "Running on pure flat white fuel…",
-            "Tuning the model, mate…",
-            "Almost there — just like waiting for a pie to cool.",
+            "Заряжаемся энергией…",
+            "Настраиваем модель…",
+            "Ещё немного.",
         ),
         // 🍪 Biscuit Break
         Triple(
-            "Your AI is having a quick biscuit…",
-            "Brushing the crumbs off the keyboard…",
-            "Back on deck, sweet as.",
+            "ИИ делает короткую паузу…",
+            "Приводим систему в порядок…",
+            "Снова в строю.",
         ),
     )
 
     /** Shown when something goes sideways — Scotty/McCoy energy. */
     val errorMessages: List<String> = listOf(
-        "Dammit Jim, I'm an AI, not a miracle worker!",
-        "I'm givin' her all she's got, Captain!",
+        "Не всё получилось. Попробуем ещё раз!",
+        "Делаю всё возможное!",
     )
 
     /** Short messages shown in the typing indicator while the model is streaming a response. */
     val generating: List<String> = listOf(
-        "On it…",
-        "Mull it over…",
-        "She's processing…",
-        "Churning through it…",
-        "Noodling on that…",
-        "Brain going brrr…",
+        "Уже работаю…",
+        "Обдумываю…",
+        "Обрабатываю запрос…",
+        "Анализирую…",
+        "Готовлю ответ…",
+        "Думаю…",
     )
 
     /** Picks a random 3-step theme for this loading session. */

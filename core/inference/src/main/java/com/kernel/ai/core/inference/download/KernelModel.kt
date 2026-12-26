@@ -60,7 +60,7 @@ enum class KernelModel(
     val sha256: String? = null,
 ) {
     GEMMA_4_E2B(
-        displayName = "Gemma 4 E-2B",
+        displayName = "ТОР (лёгкая версия)",
         fileName = "gemma-4-E2B-it.litertlm",
         downloadUrl = "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it.litertlm",
         approxSizeBytes = 2_481_831_936L,
@@ -72,7 +72,7 @@ enum class KernelModel(
     ),
 
     GEMMA_4_E4B(
-        displayName = "Gemma 4 E-4B",
+        displayName = "ТОР (расширенная версия)",
         fileName = "gemma-4-E4B-it.litertlm",
         downloadUrl = "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e/gemma-4-E4B-it.litertlm",
         approxSizeBytes = 3_486_040_064L,
@@ -86,7 +86,7 @@ enum class KernelModel(
     // Installed apps check this hash. The asset at model-arctic-embed-m-v1.5-current must never be replaced: a new
     // model file gets a new tag and an app change (see models/README.md). This replaces the approach in #1559, where a later asset could come from the same URL.
     ARCTIC_EMBED_M_V1_5(
-        displayName = "Arctic Embed M v1.5",
+        displayName = "КИТТИ — память и поиск",
         fileName = "arctic-embed-m-v1.5-int8.tflite",
         downloadUrl = "https://github.com/NickMonrad/kernel-ai-assistant/releases/download/model-arctic-embed-m-v1.5-current/arctic-embed-m-v1.5-int8.tflite",
         approxSizeBytes = 113_850_784L,
@@ -97,7 +97,7 @@ enum class KernelModel(
     ),
 
     ARCTIC_EMBED_V1_5_VOCAB(
-        displayName = "Arctic Embed v1.5 vocabulary",
+        displayName = "КИТТИ — словарь",
         fileName = "arctic-embed-m-v1.5-vocab.txt",
         downloadUrl = "https://github.com/NickMonrad/kernel-ai-assistant/releases/download/model-arctic-embed-m-v1.5-current/arctic-embed-m-v1.5-vocab.txt",
         approxSizeBytes = 231_508L,

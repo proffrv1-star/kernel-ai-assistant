@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
  * Maps [ModelAvailabilityState] to the appropriate icon and color scheme.
  *
  * @param state The availability state to render.
- * @param waitingForWifi True when a Preparing download is queued until Wi-Fi; shows "Waiting".
+ * @param waitingForWifi True when a Preparing download is queued until Wi-Fi; shows "Ожидание".
  * @param modifier Modifier for the chip.
  */
 @Composable
@@ -40,24 +40,24 @@ fun StateBadge(
 ) {
     val (label, icon, containerColor, contentColor) = when (state) {
         is ModelAvailabilityState.Ready -> BadgeValues(
-            label = "Ready",
+            label = "Готово",
             icon = Icons.Default.CheckCircle,
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         )
         is ModelAvailabilityState.Preparing -> BadgeValues(
-            label = if (state.isAutoQueued || waitingForWifi) "Waiting" else "Downloading",
+            label = if (state.isAutoQueued || waitingForWifi) "Ожидание" else "Загрузка",
             icon = Icons.Default.HourglassEmpty,
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         )
         is ModelAvailabilityState.ActionRequired -> BadgeValues(
             label = when (state.reason) {
-                is ActionReason.LicenseRequired -> "License"
-                is ActionReason.ApprovalPending -> "Pending"
-                is ActionReason.AccessApprovalRequired -> "Access"
-                is ActionReason.InsufficientStorage -> "Storage"
-                is ActionReason.DownloadFailed -> "Failed"
+                is ActionReason.LicenseRequired -> "Лицензия"
+                is ActionReason.ApprovalPending -> "Ожидание"
+                is ActionReason.AccessApprovalRequired -> "Доступ"
+                is ActionReason.InsufficientStorage -> "Место"
+                is ActionReason.DownloadFailed -> "Ошибка"
             },
             icon = Icons.Default.WarningAmber,
             containerColor = MaterialTheme.colorScheme.errorContainer,
@@ -65,11 +65,11 @@ fun StateBadge(
         )
         is ModelAvailabilityState.Unavailable -> BadgeValues(
             label = when (state.reason) {
-                is UnavailableReason.AccessDenied -> "Denied"
-                is UnavailableReason.ProviderUnavailable -> "Unavailable"
-                is UnavailableReason.ModelRemoved -> "Removed"
-                is UnavailableReason.UnsupportedDevice -> "Unsupported"
-                is UnavailableReason.NotBundled -> "Not available"
+                is UnavailableReason.AccessDenied -> "Отказано"
+                is UnavailableReason.ProviderUnavailable -> "Недоступно"
+                is UnavailableReason.ModelRemoved -> "Удалено"
+                is UnavailableReason.UnsupportedDevice -> "Не поддерживается"
+                is UnavailableReason.NotBundled -> "Недоступно"
             },
             icon = Icons.Default.Block,
             containerColor = MaterialTheme.colorScheme.surfaceVariant,

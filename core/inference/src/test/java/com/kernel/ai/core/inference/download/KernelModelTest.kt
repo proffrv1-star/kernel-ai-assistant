@@ -8,6 +8,14 @@ import org.junit.jupiter.api.Test
 class KernelModelTest {
 
     @Test
+    fun `VIER model names are user facing aliases`() {
+        assertEquals("ТОР (лёгкая версия)", KernelModel.GEMMA_4_E2B.displayName)
+        assertEquals("ТОР (расширенная версия)", KernelModel.GEMMA_4_E4B.displayName)
+        assertEquals("КИТТИ — память и поиск", KernelModel.ARCTIC_EMBED_M_V1_5.displayName)
+        assertEquals("КИТТИ — словарь", KernelModel.ARCTIC_EMBED_V1_5_VOCAB.displayName)
+    }
+
+    @Test
     fun `isDeprecated defaults to false for all current models`() {
         KernelModel.entries.forEach { model ->
             assertFalse(model.isDeprecated, "Unexpected deprecated model ${model.name}")

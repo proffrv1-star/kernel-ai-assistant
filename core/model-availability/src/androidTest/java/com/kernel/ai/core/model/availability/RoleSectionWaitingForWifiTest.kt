@@ -19,7 +19,7 @@ import org.junit.Test
  * Instrumented Compose tests for the "Waiting for Wi-Fi" state on a queued model row.
  *
  * A queued Wi-Fi-only download is a Preparing state that is not auto-queued. With
- * `waitingForWifi` set, the row must read "Waiting" and offer the mobile-data shortcut.
+ * `waitingForWifi` set, the row must read "Ожидание" and offer the mobile-data shortcut.
  */
 class RoleSectionWaitingForWifiTest {
 
@@ -68,8 +68,8 @@ class RoleSectionWaitingForWifiTest {
         }
 
         composeRule.onNodeWithText(ModelRoleCopy.WAITING_FOR_WIFI).assertIsDisplayed()
-        composeRule.onNodeWithText("Waiting").assertIsDisplayed()
-        composeRule.onAllNodesWithText("Downloading").assertCountEquals(0)
+        composeRule.onNodeWithText("Ожидание").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Загрузка").assertCountEquals(0)
         composeRule.onNodeWithContentDescription(shortcutDescription).assertIsDisplayed().performClick()
 
         assertEquals(1, shortcutTaps)
@@ -95,6 +95,6 @@ class RoleSectionWaitingForWifiTest {
 
         composeRule.onAllNodesWithText(ModelRoleCopy.WAITING_FOR_WIFI).assertCountEquals(0)
         composeRule.onAllNodesWithContentDescription(shortcutDescription).assertCountEquals(0)
-        composeRule.onNodeWithText("Downloading").assertIsDisplayed()
+        composeRule.onNodeWithText("Загрузка").assertIsDisplayed()
     }
 }

@@ -55,7 +55,7 @@ class ModelCardCompactLargeFontTest {
 
         assertTrue("title should wrap onto 2+ lines, was ${layout.lineCount}", layout.lineCount >= 2)
         assertFalse("title must not visually overflow", layout.hasVisualOverflow)
-        composeRule.onNodeWithText("Ready").assertIsDisplayed()
+        composeRule.onNodeWithText("Готово").assertIsDisplayed()
     }
 
     @Test
@@ -84,6 +84,6 @@ class ModelCardCompactLargeFontTest {
 
         assertTrue("description should wrap onto 2+ lines, was ${layout.lineCount}", layout.lineCount >= 2)
         assertFalse("description must not visually overflow", layout.hasVisualOverflow)
-        composeRule.onNodeWithText("Ready").assertIsDisplayed()
+        composeRule.onNodeWithText("Готово").assertIsDisplayed()
     }
  }

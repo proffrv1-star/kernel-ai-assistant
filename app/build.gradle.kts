@@ -225,7 +225,7 @@ val releaseSigningProperties = releaseSigningPropertiesFile
         properties
     }
 
-val baseVersionName = "9.3"
+val baseVersionName = "9.4"
 // Release outputs append the CI-assigned versionCode to the VIER major.minor version.
 val releaseVersionPrefix = baseVersionName
 
